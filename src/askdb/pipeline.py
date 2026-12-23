@@ -23,8 +23,14 @@ class Answer(NamedTuple):
     rows: list[tuple]
 
 
-def answer(question: str) -> Answer:
-    """Turn the question into SQL, run it read-only and return the result."""
+class Clarification(NamedTuple):
+    """The question is ambiguous. Each interpretation is a full question that can be asked instead."""
+
+    interpretations: list[str]
+
+
+def answer(question: str) -> Answer | Clarification:
+    """Turn the question into SQL, run it read-only and return the result. Ambiguous questions are not run."""
     try:
         conn = connect()
     except SQLAlchemyError as error:
@@ -33,6 +39,8 @@ def answer(question: str) -> Answer:
     with conn:
         system = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
         reply = generate_sql(system, question)
+        if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
+            return Clarification(reply.interpretations)
         # shortcut: unchecked SQL, no row limit or timeout; Stage 2 guardrails go here, before any UI.
         try:
             result = run_sql(conn, reply.sql)
@@ -44,11 +52,20 @@ def answer(question: str) -> Answer:
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
+    choices: dict[str, str] = {}
     while question := input("\nQuestion (Enter to quit): ").strip():
+        question = choices.get(question, question)
+        choices = {}
         try:
             result = answer(question)
         except (LLMError, QueryError) as error:
             print(error)
+            continue
+        if isinstance(result, Clarification):
+            choices = {str(number): text for number, text in enumerate(result.interpretations, 1)}
+            print("\nThat question can mean different things. Type a number, or reword the question:")
+            for number, text in choices.items():
+                print(f"{number}. {text}")
             continue
         reply = result.reply
         print(f"\n{reply.sql}\n\n{reply.explanation}")
