@@ -1,12 +1,16 @@
 """Settings: limits, timeout, model names."""
-from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parents[2] / "data" / "chinook.sqlite"
+DB_HOST = "127.0.0.1"
+DB_PORT = 5432
+DB_NAME = "chinook"
+DB_USER = "askdb_readonly"
+DB_CONNECT_TIMEOUT_SECONDS = 5
 
 # Personal data: never included in the schema, whichever table it appears in.
+# The database denies the same columns to DB_USER in db/init/02_readonly_role.sql.
 HIDDEN_COLUMNS = {
-    "Address", "PostalCode", "Phone", "Fax", "Email", "BirthDate",
-    "BillingAddress", "BillingPostalCode",
+    "address", "postal_code", "phone", "fax", "email", "birth_date",
+    "billing_address", "billing_postal_code",
 }
 
 GROQ_MODEL = "openai/gpt-oss-120b"

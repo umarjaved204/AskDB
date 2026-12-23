@@ -28,13 +28,13 @@ Question → schema filter → prompt → LLM (structured) → **guardrails** �
 
 Finish each phase before the next. No features outside this list. The user runs all Git commits.
 
-Already built on SQLite: read-only connection, schema extraction without personal columns, prompt, Groq call with Gemini fallback, terminal pipeline, tests. Phase 0 moves these to PostgreSQL.
+Built before this plan and moved to PostgreSQL in 0.2: read-only connection, schema extraction without personal columns, prompt, Groq call with Gemini fallback, terminal pipeline, tests.
 
-- [ ] **0. Setup.**
+- [x] **0. Setup.**
   Done when: the app connects as the read-only role and one SELECT works, while a write attempt fails.
   - [x] Repo, virtual environment, CLAUDE.md, PLAN.md, `.env`, both LLM keys
   - [x] 0.1 docker-compose with PostgreSQL, seeded Chinook, SELECT-only role without access to personal columns
-  - [ ] 0.2 Move `db.py`, the pipeline and tests to PostgreSQL; `schema.py` with SQLAlchemy; remove the SQLite file
+  - [x] 0.2 Move `db.py`, the pipeline and tests to PostgreSQL; `schema.py` with SQLAlchemy; remove the SQLite file
 - [ ] **1. Schema-aware prompt engine.**
   Done when: questions return valid, explained SQL, and an ambiguous question triggers a clarification.
   - [ ] 1.1 Sample values for categorical columns, `glossary.yml`, 3-5 example queries in the prompt
