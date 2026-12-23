@@ -15,7 +15,7 @@ log = logging.getLogger(__name__)
 
 
 class QueryError(Exception):
-    """The database gave no result. The message is safe to show in the UI."""
+    """The question has no result. The message is safe to show in the UI."""
 
 
 class Answer(NamedTuple):
@@ -44,6 +44,8 @@ def answer(question: str) -> Answer | Clarification:
         except Exception:  # for example, the model could not be downloaded: the whole schema works too
             log.exception("Schema filter failed, using the whole schema")
         reply = generate_sql(build_system_prompt(*context), question)
+        if not reply.answerable:
+            raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             return Clarification(reply.interpretations)
         # shortcut: unchecked SQL, no row limit or timeout; Stage 2 guardrails go here, before any UI.

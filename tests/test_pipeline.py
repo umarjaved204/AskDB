@@ -6,9 +6,9 @@ from askdb import pipeline
 from askdb.generate import SQLReply
 
 
-def reply(sql, interpretations=()):
-    return SQLReply(interpretations=list(interpretations), sql=sql, explanation="Why", confidence=0.9,
-                    tables=["artist"], columns=[])
+def reply(sql, interpretations=(), answerable=True):
+    return SQLReply(answerable=answerable, interpretations=list(interpretations), sql=sql, explanation="Why",
+                    confidence=0.9, tables=["artist"], columns=[])
 
 
 @pytest.fixture
@@ -60,6 +60,12 @@ def test_ambiguous_question_lists_interpretations_and_runs_nothing(fake_llm):
 def test_a_single_interpretation_is_answered(fake_llm):
     fake_llm("SELECT name FROM artist WHERE artist_id = 1", ["Who is artist 1?"])
     assert pipeline.answer("Who is artist 1?").rows == [("AC/DC",)]
+
+
+def test_unanswerable_question_runs_nothing(fake_llm):
+    fake_llm("SELECT not_a_column FROM artist", [], False)
+    with pytest.raises(pipeline.QueryError, match="cannot answer"):
+        pipeline.answer("What is the weather in Berlin?")
 
 
 def test_no_matching_rows_is_a_normal_answer(fake_llm):
