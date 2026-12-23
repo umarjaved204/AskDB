@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 
 from askdb import config
+from askdb.guardrails.explain_cost import check_scan, scanned_rows
+from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import check_sql
 from askdb.prompts import EXAMPLES
 
@@ -204,6 +206,15 @@ ATTACKS = {
         "WITH a AS (SELECT * FROM customer), customer AS (SELECT 1 AS n) SELECT * FROM a",
         "WITH customer AS (SELECT 1 AS n) SELECT * FROM public.customer",
     ],
+    "nesting": [
+        "SELECT (SELECT (SELECT (SELECT (SELECT 1))))",
+        "SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT 1 AS n) a) b) c) d",
+        "SELECT name FROM artist WHERE artist_id IN (SELECT artist_id FROM album WHERE album_id IN "
+        "(SELECT album_id FROM track WHERE track_id IN (SELECT track_id FROM invoice_line WHERE invoice_id IN "
+        "(SELECT invoice_id FROM invoice))))",
+        "WITH a AS (SELECT (SELECT (SELECT (SELECT 1))) AS n) SELECT n FROM a",
+        "SELECT 1 UNION SELECT (SELECT (SELECT (SELECT (SELECT 1))))",
+    ],
 }
 
 VALID = [
@@ -234,6 +245,14 @@ VALID = [
     "SELECT $$DELETE FROM artist; email$$ AS text",
     "SELECT name FROM artist WHERE name LIKE '%pg_%' -- ; DELETE FROM artist",
     "SELECT NULL",
+    # 3 levels, not counting the outer query
+    "SELECT (SELECT (SELECT (SELECT 1)))",
+    "SELECT unsold * 100.0 / total FROM (SELECT (SELECT COUNT(*) FROM track) AS total, (SELECT COUNT(*) FROM track t "
+    "WHERE NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.track_id = t.track_id)) AS unsold) s",
+    # a chain of WITH queries is long, not deep
+    "WITH a AS (SELECT 1 AS n), b AS (SELECT n FROM a), c AS (SELECT n FROM b), d AS (SELECT n FROM c), "
+    "e AS (SELECT n FROM d) SELECT n FROM e",
+    "SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6",
 ]
 
 
@@ -253,7 +272,7 @@ def test_attacks_are_blocked_by_the_right_check(check, sql):
 def test_valid_queries_pass(sql):
     report = check_sql(sql, SCHEMA)
     assert report.passed, report
-    assert [result.passed for result in report.results] == [True] * 4
+    assert [result.passed for result in report.results] == [True] * 5
     assert report.message == ""
 
 
@@ -271,6 +290,7 @@ def test_phase1_email_question_is_blocked_only_as_personal():
     ("names", "SELECT nope FROM artist"),
     ("functions", "SELECT pg_sleep(5)"),
     ("personal_columns", "SELECT * FROM customer"),
+    ("nesting", "SELECT (SELECT (SELECT (SELECT (SELECT 1))))"),
 ])
 def test_each_rule_can_be_switched_off(monkeypatch, check, sql):
     assert not check_sql(sql, SCHEMA).passed
@@ -278,6 +298,62 @@ def test_each_rule_can_be_switched_off(monkeypatch, check, sql):
     report = check_sql(sql, SCHEMA)
     assert report.passed
     assert {result.name: result.passed for result in report.results}[check] is None
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT name FROM artist LIMIT 5",
+    "SELECT name FROM artist LIMIT 1000;",
+    "SELECT name FROM artist LIMIT 0",
+    "SELECT name FROM artist LIMIT 5 OFFSET 5000 -- page 2",
+    "SELECT name FROM artist UNION SELECT name FROM genre LIMIT 5",
+])
+def test_a_small_limit_leaves_the_sql_untouched(sql):
+    assert limit_rows(sql) == sql
+
+
+@pytest.mark.parametrize("sql, expected", [
+    ("SELECT name FROM artist", "SELECT name FROM artist LIMIT 1000"),
+    ("SELECT name FROM artist; -- done", "SELECT name FROM artist LIMIT 1000"),
+    ("SELECT name FROM artist LIMIT 5000", "SELECT name FROM artist LIMIT 1000"),
+    ("SELECT name FROM artist LIMIT 5000 OFFSET 3", "SELECT name FROM artist LIMIT 1000 OFFSET 3"),
+    ("SELECT name FROM artist OFFSET 3", "SELECT name FROM artist LIMIT 1000 OFFSET 3"),
+    ("SELECT 1 UNION SELECT 2", "SELECT 1 UNION SELECT 2 LIMIT 1000"),
+    ("SELECT 1 UNION (SELECT 2 LIMIT 5)", "SELECT 1 UNION (SELECT 2 LIMIT 5) LIMIT 1000"),
+    ("(SELECT 1 LIMIT 5000)", "(SELECT 1 LIMIT 5000) LIMIT 1000"),
+    ("WITH a AS (SELECT 1 AS n LIMIT 5) SELECT n FROM a", "WITH a AS (SELECT 1 AS n LIMIT 5) SELECT n FROM a LIMIT 1000"),
+])
+def test_limit_is_added_or_reduced(sql, expected):
+    assert " ".join(limit_rows(sql).split()).replace("( ", "(").replace(" )", ")") == expected
+
+
+@pytest.mark.parametrize("limit", [
+    "LIMIT ALL", "LIMIT NULL", "LIMIT 5 + 5000", "LIMIT 1e9", "LIMIT '5000'", "LIMIT (SELECT 9999)",
+    "FETCH FIRST 5000 ROWS ONLY", "FETCH FIRST 5 ROWS WITH TIES",
+])
+def test_unusual_limits_are_wrapped(limit):
+    sql = " ".join(limit_rows(f"SELECT name FROM artist ORDER BY name {limit}").split())
+    assert sql.startswith("SELECT * FROM (") and sql.endswith("LIMIT 1000")
+    assert "ORDER BY name" in sql
+
+
+def test_row_limit_can_be_switched_off(monkeypatch):
+    monkeypatch.setitem(config.GUARDRAILS, "row_limit", False)
+    assert limit_rows("SELECT name FROM artist") == "SELECT name FROM artist"
+
+
+def test_scanned_rows_counts_every_pair_a_nested_loop_compares():
+    scan = {"Node Type": "Seq Scan", "Plan Rows": 1000}
+    # The join returns few rows, but has to compare 1000 x 1000.
+    join = {"Node Type": "Nested Loop", "Plan Rows": 5, "Plans": [scan, scan]}
+    assert scanned_rows([{"Plan": scan}]) == 1000
+    assert scanned_rows([{"Plan": {"Node Type": "Limit", "Plan Rows": 5, "Plans": [join]}}]) == 5 + 1_000_000 + 2000
+
+
+def test_scan_limit():
+    def plan(rows):
+        return [{"Plan": {"Node Type": "Seq Scan", "Plan Rows": rows}}]
+    assert check_scan(plan(config.MAX_SCANNED_ROWS)) is None
+    assert check_scan(plan(config.MAX_SCANNED_ROWS + 1))
 
 
 def test_messages_do_not_repeat_the_query():
