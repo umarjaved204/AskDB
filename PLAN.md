@@ -30,7 +30,7 @@ Finish each stage before the next. No new features in stages 4-6. The user runs 
   Done when: 10 hand-typed questions return sensible answers.
   - [x] 1.1 `db.py`: read-only connection, schema extraction without sensitive columns, tests
   - [x] 1.2 `prompts.py` and `llm.py`: schema prompt, Groq call, Gemini fallback, both keys proven
-  - [ ] 1.3 `pipeline.py`: question → SQL → run → printed result in the terminal, test with a fake LLM
+  - [x] 1.3 `pipeline.py`: question → SQL → run → printed result in the terminal, test with a fake LLM
   - [ ] 1.4 Ask 10 questions, fix the prompt where answers are wrong
 - [ ] **2. Guardrails.** SELECT only, one statement, tables and columns exist, row limit, timeout, read-only connection. Retry once with the error message. Tests first.
   Done when: destructive prompts such as "delete all customers" are blocked with a reason.

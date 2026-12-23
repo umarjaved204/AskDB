@@ -1,1 +1,45 @@
-"""Pipeline tests."""
+"""Pipeline tests. No network: the LLM is replaced with a fake."""
+import pytest
+
+from askdb import pipeline
+
+
+@pytest.fixture
+def fake_llm(monkeypatch):
+    def reply_with(sql):
+        monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: sql)
+    return reply_with
+
+
+def test_llm_gets_schema_and_question(monkeypatch):
+    calls = []
+    monkeypatch.setattr(pipeline, "generate_sql", lambda *args: calls.append(args) or "SELECT 1")
+    pipeline.answer("How many artists?")
+    [(system, question)] = calls
+    assert "Artist(ArtistId INTEGER" in system
+    assert question == "How many artists?"
+
+
+def test_answer_has_sql_columns_and_rows(fake_llm):
+    sql = "SELECT ArtistId AS id, Name FROM Artist WHERE ArtistId = 1"
+    fake_llm(sql)
+    assert pipeline.answer("Who is artist 1?") == (sql, ["id", "Name"], [(1, "AC/DC")])
+
+
+def test_no_matching_rows_is_a_normal_answer(fake_llm):
+    fake_llm("SELECT Name FROM Artist WHERE ArtistId = -1")
+    result = pipeline.answer("Who is artist -1?")
+    assert (result.columns, result.rows) == (["Name"], [])
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT secret_detail FROM Artist",
+    "DELETE FROM Artist -- secret_detail",
+    "SELECT 1; SELECT 'secret_detail'",
+    "I cannot answer: secret_detail",
+])
+def test_failed_sql_gives_a_friendly_error(fake_llm, sql):
+    fake_llm(sql)
+    with pytest.raises(pipeline.QueryError) as error:
+        pipeline.answer("anything")
+    assert "secret_detail" not in str(error.value)
