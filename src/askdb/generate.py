@@ -9,7 +9,13 @@ from askdb.llm import ask_llm
 class SQLReply(BaseModel):
     """The SQL that answers the question, and how it does so."""
 
-    sql: str = Field(description="One PostgreSQL SELECT statement, without markdown")
+    interpretations: list[str] = Field(description=(
+        "Empty when the question has one clear meaning. When it is ambiguous, 2 to 4 rewritten questions, "
+        "each complete on its own and with only one meaning"
+    ))
+    sql: str = Field(description=(
+        "One PostgreSQL SELECT statement, without markdown. For an ambiguous question, answer the first interpretation"
+    ))
     explanation: str = Field(description="What the SQL does, in one or two plain sentences for a non-programmer")
     confidence: float = Field(ge=0, le=1, description="How likely the SQL is to answer the question correctly, 0 to 1")
     tables: list[str] = Field(description="Every table the SQL uses")

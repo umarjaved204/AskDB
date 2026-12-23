@@ -6,14 +6,15 @@ from askdb import pipeline
 from askdb.generate import SQLReply
 
 
-def reply(sql):
-    return SQLReply(sql=sql, explanation="Why", confidence=0.9, tables=["artist"], columns=[])
+def reply(sql, interpretations=()):
+    return SQLReply(interpretations=list(interpretations), sql=sql, explanation="Why", confidence=0.9,
+                    tables=["artist"], columns=[])
 
 
 @pytest.fixture
 def fake_llm(monkeypatch):
-    def reply_with(sql):
-        monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: reply(sql))
+    def reply_with(*args):
+        monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: reply(*args))
     return reply_with
 
 
@@ -30,6 +31,16 @@ def test_answer_has_sql_columns_and_rows(fake_llm):
     sql = "SELECT artist_id AS id, name FROM artist WHERE artist_id = 1"
     fake_llm(sql)
     assert pipeline.answer("Who is artist 1?") == (reply(sql), ["id", "name"], [(1, "AC/DC")])
+
+
+def test_ambiguous_question_lists_interpretations_and_runs_nothing(fake_llm):
+    fake_llm("SELECT not_a_column FROM artist", ["Who spent the most?", "Who ordered the most?"])
+    assert pipeline.answer("Who is best?") == pipeline.Clarification(["Who spent the most?", "Who ordered the most?"])
+
+
+def test_a_single_interpretation_is_answered(fake_llm):
+    fake_llm("SELECT name FROM artist WHERE artist_id = 1", ["Who is artist 1?"])
+    assert pipeline.answer("Who is artist 1?").rows == [("AC/DC",)]
 
 
 def test_no_matching_rows_is_a_normal_answer(fake_llm):
