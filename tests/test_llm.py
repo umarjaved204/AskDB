@@ -15,7 +15,8 @@ from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
 
 def reply(sql):
-    return {"interpretations": [], "sql": sql, "explanation": "Why", "confidence": 0.9, "tables": [], "columns": []}
+    return {"answerable": True, "interpretations": [], "sql": sql, "explanation": "Why", "confidence": 0.9,
+            "tables": [], "columns": []}
 
 
 @pytest.fixture

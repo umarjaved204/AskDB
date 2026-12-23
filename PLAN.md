@@ -35,13 +35,13 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] Repo, virtual environment, CLAUDE.md, PLAN.md, `.env`, both LLM keys
   - [x] 0.1 docker-compose with PostgreSQL, seeded Chinook, SELECT-only role without access to personal columns
   - [x] 0.2 Move `db.py`, the pipeline and tests to PostgreSQL; `schema.py` with SQLAlchemy; remove the SQLite file
-- [ ] **1. Schema-aware prompt engine.**
+- [x] **1. Schema-aware prompt engine.**
   Done when: questions return valid, explained SQL, and an ambiguous question triggers a clarification.
   - [x] 1.1 Sample values for categorical columns, `glossary.yml`, 3-5 example queries in the prompt
   - [x] 1.2 instructor output: SQL, explanation, confidence, tables and columns used; syntax check
   - [x] 1.3 Clarification request that lists the interpretations of an ambiguous question
   - [x] 1.4 Schema filter by embedding similarity
-  - [ ] 1.5 Ask 10 questions, fix the prompt where answers are wrong
+  - [x] 1.5 Ask 10 questions, fix the prompt where answers are wrong
 - [ ] **2. Safety layer.** Tests first.
   Done when: every destructive or oversized query is blocked and logged, and valid queries run.
   - [ ] 2.1 SELECT only, one statement, tables and columns exist and are not hidden
