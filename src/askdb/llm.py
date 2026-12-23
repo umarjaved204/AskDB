@@ -66,10 +66,10 @@ def generate_sql(system: str, question: str) -> str:
 if __name__ == "__main__":  # live check of both keys: python -m askdb.llm
     from askdb.db import connect
     from askdb.prompts import build_system_prompt
-    from askdb.schema import get_foreign_keys, get_schema
+    from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
     with connect() as conn:
-        prompt = build_system_prompt(get_schema(conn), get_foreign_keys(conn))
+        prompt = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
     for ask in (ask_groq, ask_gemini):
         try:
             print(f"{ask.__name__}: OK\n{clean_sql(ask(prompt, 'How many tracks are there?'))}\n")

@@ -3,9 +3,9 @@ import pytest
 
 from askdb import llm
 from askdb.config import HIDDEN_COLUMNS
-from askdb.db import connect
-from askdb.prompts import build_system_prompt
-from askdb.schema import get_foreign_keys, get_schema
+from askdb.db import connect, run_sql
+from askdb.prompts import EXAMPLES, build_system_prompt
+from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
 
 def fake(result):
@@ -19,10 +19,27 @@ def fake(result):
 
 def test_prompt_has_schema_and_joins_but_no_hidden_columns():
     with connect() as conn:
-        prompt = build_system_prompt(get_schema(conn), get_foreign_keys(conn))
+        prompt = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
     assert "artist(artist_id INTEGER, name VARCHAR(120))" in prompt
     assert "album.artist_id = artist.artist_id" in prompt
     assert not [column for column in HIDDEN_COLUMNS if f"{column} " in prompt]
+    assert "genre.name: 'Alternative', " in prompt
+    assert "support rep: the employee" in prompt
+    assert "Question: What was the revenue per year?" in prompt
+
+
+@pytest.mark.parametrize("question, sql", EXAMPLES)
+def test_example_queries_run_and_return_rows(question, sql):
+    with connect() as conn:
+        rows = run_sql(conn, sql).all()
+    assert rows and None not in rows[0]
+
+
+def test_both_revenue_formulas_in_the_glossary_agree():
+    with connect() as conn:
+        by_invoice = run_sql(conn, "SELECT SUM(total) FROM invoice").scalar()
+        by_line = run_sql(conn, "SELECT SUM(unit_price * quantity) FROM invoice_line").scalar()
+    assert by_invoice == by_line
 
 
 @pytest.mark.parametrize("reply, sql", [

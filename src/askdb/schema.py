@@ -1,7 +1,8 @@
 """Schema extraction."""
 from sqlalchemy import Connection, inspect
 
-from askdb.config import HIDDEN_COLUMNS
+from askdb.config import HIDDEN_COLUMNS, SAMPLE_COLUMNS
+from askdb.db import run_sql
 
 
 def get_schema(conn: Connection) -> dict[str, dict[str, str]]:
@@ -26,3 +27,13 @@ def get_foreign_keys(conn: Connection) -> list[tuple[str, str, str, str]]:
         for key in inspector.get_foreign_keys(table)
         for column, referred in zip(key["constrained_columns"], key["referred_columns"])
     ]
+
+
+def get_sample_values(conn: Connection) -> dict[str, list[str]]:
+    """Return {"table.column": every distinct value} for the columns in SAMPLE_COLUMNS."""
+    return {
+        f"{table}.{column}": list(run_sql(
+            conn, f"SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL ORDER BY 1"
+        ).scalars())
+        for table, column in SAMPLE_COLUMNS
+    }
