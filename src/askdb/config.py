@@ -13,8 +13,15 @@ HIDDEN_COLUMNS = {
     "billing_address", "billing_postal_code",
 }
 
-# Checks that generated SQL must pass before it runs. False switches a check off.
-GUARDRAILS = {"statement": True, "names": True, "functions": True, "personal_columns": True}
+# Rules for generated SQL. False switches a rule off.
+GUARDRAILS = {
+    "statement": True, "names": True, "functions": True, "personal_columns": True,
+    "nesting": True, "row_limit": True, "scan": True, "timeout": True,
+}
+MAX_ROWS = 1000
+MAX_NESTING = 3  # subqueries inside each other, not counting the outer query
+MAX_SCANNED_ROWS = 1_000_000  # estimated by EXPLAIN
+QUERY_TIMEOUT_SECONDS = 5
 
 # Functions that generated SQL may not call, in lower case.
 DENIED_FUNCTIONS = {"set_config", "current_setting", "nextval", "setval", "ts_stat", "ts_rewrite"}

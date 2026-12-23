@@ -7,6 +7,8 @@ from sqlalchemy.exc import DBAPIError
 
 from askdb.config import HIDDEN_COLUMNS
 from askdb.db import connect, run_sql
+from askdb.guardrails.explain_cost import check_scan
+from askdb.guardrails.limits import limit_rows
 from askdb.schema import get_foreign_keys, get_schema
 from test_guardrails import SCHEMA
 
@@ -73,8 +75,16 @@ def test_guardrail_schema_has_every_column(conn):
 
 @pytest.mark.parametrize("query", [q for q in PHASE1 if q["expects"] == "rows"], ids=lambda q: q["question"])
 def test_phase1_queries_return_the_expected_rows(conn, query):
-    rows = [[None if value is None else str(value) for value in row] for row in run_sql(conn, query["sql"])]
-    assert rows == query["rows"]
+    for sql in (query["sql"], limit_rows(query["sql"])):  # the row limit rewrites the SQL, not the result
+        rows = [[None if value is None else str(value) for value in row] for row in run_sql(conn, sql)]
+        assert rows == query["rows"]
+        assert check_scan(run_sql(conn, f"EXPLAIN (FORMAT JSON) {sql}").scalar_one()) is None
+
+
+@pytest.mark.parametrize("limit", ["LIMIT ALL", "LIMIT NULL", "LIMIT 5 + 5000", "FETCH FIRST 5000 ROWS WITH TIES"])
+def test_unusual_limits_still_run_in_order(conn, limit):
+    rows = run_sql(conn, limit_rows(f"SELECT track_id FROM track ORDER BY track_id DESC {limit}")).scalars().all()
+    assert len(rows) == 1000 and rows == sorted(rows, reverse=True)
 
 
 def test_foreign_keys(conn):

@@ -2,10 +2,14 @@
 import logging
 from typing import NamedTuple
 
+from psycopg.errors import QueryCanceled
 from sqlalchemy.exc import SQLAlchemyError
 
+from askdb.config import GUARDRAILS, MAX_ROWS, QUERY_TIMEOUT_SECONDS
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
+from askdb.guardrails.explain_cost import check_scan
+from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import check_sql
 from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt
@@ -20,7 +24,7 @@ class QueryError(Exception):
 
 
 class Answer(NamedTuple):
-    reply: SQLReply
+    reply: SQLReply  # its SQL is what ran, with the row limit
     columns: list[str]
     rows: list[tuple]
 
@@ -29,6 +33,12 @@ class Clarification(NamedTuple):
     """The question is ambiguous. Each interpretation is a full question that can be asked instead."""
 
     interpretations: list[str]
+
+
+def _block_if(reason: str | None, sql: str) -> None:
+    if reason:
+        log.warning("Blocked: %s SQL: %s", reason, sql)
+        raise QueryError(f"This query was blocked. {reason}")
 
 
 def answer(question: str) -> Answer | Clarification:
@@ -49,16 +59,19 @@ def answer(question: str) -> Answer | Clarification:
             raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             return Clarification(reply.interpretations)
-        report = check_sql(reply.sql, get_schema(conn, include_hidden=True))
-        if not report.passed:
-            log.warning("Blocked: %s SQL: %s", report.message, reply.sql)
-            raise QueryError(report.message)
-        # shortcut: no row limit, cost limit or timeout; milestone 2.2 adds them, before any UI.
+        _block_if(check_sql(reply.sql, get_schema(conn, include_hidden=True)).message, reply.sql)
+        reply.sql = limit_rows(reply.sql)
         try:
+            if GUARDRAILS["timeout"]:
+                run_sql(conn, f"SET LOCAL statement_timeout = {int(QUERY_TIMEOUT_SECONDS * 1000)}")  # milliseconds
+            if GUARDRAILS["scan"]:
+                _block_if(check_scan(run_sql(conn, f"EXPLAIN (FORMAT JSON) {reply.sql}").scalar_one()), reply.sql)
             result = run_sql(conn, reply.sql)
             rows = [tuple(row) for row in result]
         except SQLAlchemyError as error:
             log.exception("Query failed: %s", reply.sql)
+            if isinstance(getattr(error, "orig", None), QueryCanceled):
+                raise QueryError("That query took too long and was stopped. Try a narrower question.") from error
             raise QueryError("That question produced a query that did not run. Try rewording it.") from error
         return Answer(reply, list(result.keys()), rows)
 
@@ -87,3 +100,5 @@ if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
         for row in result.rows[:20]:
             print(" | ".join(map(str, row)))
         print(f"({len(result.rows)} rows, first 20 shown)" if len(result.rows) > 20 else f"({len(result.rows)} rows)")
+        if len(result.rows) == MAX_ROWS:
+            print(f"Results stop at {MAX_ROWS} rows, so there may be more.")

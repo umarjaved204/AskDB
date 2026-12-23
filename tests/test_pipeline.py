@@ -2,7 +2,7 @@
 import pytest
 from sqlalchemy.exc import OperationalError
 
-from askdb import pipeline
+from askdb import config, pipeline
 from askdb.config import HIDDEN_COLUMNS
 from askdb.generate import SQLReply
 
@@ -48,7 +48,7 @@ def test_whole_schema_is_used_when_the_filter_fails(monkeypatch):
 
 
 def test_answer_has_sql_columns_and_rows(fake_llm):
-    sql = "SELECT artist_id AS id, name FROM artist WHERE artist_id = 1"
+    sql = "SELECT artist_id AS id, name FROM artist WHERE artist_id = 1 LIMIT 1"
     fake_llm(sql)
     assert pipeline.answer("Who is artist 1?") == (reply(sql), ["id", "name"], [(1, "AC/DC")])
 
@@ -99,6 +99,54 @@ def test_blocked_sql_never_runs(monkeypatch, fake_llm, sql):
     monkeypatch.setattr(pipeline, "run_sql", lambda conn, sql: pytest.fail("the SQL ran"))
     with pytest.raises(pipeline.QueryError, match="blocked"):
         pipeline.answer("anything")
+
+
+def test_large_results_are_cut_and_the_sql_that_ran_is_shown(monkeypatch, fake_llm):
+    fake_llm("SELECT track_id FROM track")
+    result = pipeline.answer("List all tracks")
+    assert len(result.rows) == 1000 and "LIMIT 1000" in result.reply.sql
+    monkeypatch.setitem(config.GUARDRAILS, "row_limit", False)
+    assert len(pipeline.answer("List all tracks").rows) == 3503
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT COUNT(*) FROM track a, track b, track c",
+    "SELECT COUNT(*) FROM track a, track b, track c WHERE a.bytes + b.bytes = c.bytes",
+    "SELECT COUNT(*) FROM generate_series(1, 1000000000)",
+])
+def test_oversized_queries_are_blocked_before_they_run(monkeypatch, fake_llm, sql):
+    fake_llm(sql)
+    ran = []
+    run_sql = pipeline.run_sql
+    monkeypatch.setattr(pipeline, "run_sql", lambda conn, sql: ran.append(sql) or run_sql(conn, sql))
+    with pytest.raises(pipeline.QueryError, match="too much data"):
+        pipeline.answer("anything")
+    assert all(sql.startswith(("SET LOCAL", "EXPLAIN (FORMAT JSON)")) for sql in ran)
+
+
+# Endless, but the estimate is small, so only the timeout stops it.
+ENDLESS = "WITH RECURSIVE n AS (SELECT 1 AS i UNION ALL SELECT 1 FROM n) SELECT COUNT(*) FROM n"
+
+
+def test_slow_queries_are_stopped(monkeypatch, fake_llm):
+    monkeypatch.setattr(pipeline, "QUERY_TIMEOUT_SECONDS", 0.2)
+    fake_llm(ENDLESS)
+    with pytest.raises(pipeline.QueryError, match="too long"):
+        pipeline.answer("anything")
+
+
+@pytest.mark.parametrize("rule, start", [("scan", "EXPLAIN"), ("timeout", "SET LOCAL")])
+def test_database_limits_can_be_switched_off(monkeypatch, fake_llm, rule, start):
+    fake_llm("SELECT 1 AS n LIMIT 1")
+    ran = []
+    run_sql = pipeline.run_sql
+    monkeypatch.setattr(pipeline, "run_sql", lambda conn, sql: ran.append(sql) or run_sql(conn, sql))
+    pipeline.answer("anything")
+    assert any(sql.startswith(start) for sql in ran)
+    ran.clear()
+    monkeypatch.setitem(config.GUARDRAILS, rule, False)
+    pipeline.answer("anything")
+    assert ran and not any(sql.startswith(start) for sql in ran)
 
 
 def test_llm_never_gets_personal_columns(monkeypatch):

@@ -8,6 +8,7 @@ from sqlglot.errors import SqlglotError
 
 from askdb.config import GUARDRAILS
 from askdb.guardrails.functions import check_functions
+from askdb.guardrails.limits import check_nesting
 from askdb.guardrails.schema_check import Schema, check_names, check_personal_columns
 from askdb.guardrails.statement import check_statement
 
@@ -30,12 +31,12 @@ class GuardrailReport(NamedTuple):
     @property
     def message(self) -> str:
         """The first reason for a block, safe to show in the UI. Empty when nothing is blocked."""
-        return next((f"This query was blocked. {result.reason}" for result in self.results if result.passed is False), "")
+        return next((result.reason for result in self.results if result.passed is False), "")
 
 
 def check_sql(sql: str, schema: Schema) -> GuardrailReport:
     """Check SQL before it runs. The schema is the full one, with hidden columns."""
-    names = ["statement", "names", "functions", "personal_columns"]
+    names = ["statement", "names", "functions", "personal_columns", "nesting"]
     try:
         # A comment after the last semicolon is parsed as an empty statement.
         statements = [s for s in sqlglot.parse(sql, dialect="postgres") if s and not isinstance(s, exp.Semicolon)]
@@ -51,6 +52,7 @@ def check_sql(sql: str, schema: Schema) -> GuardrailReport:
         lambda: each(check_names, schema),
         lambda: each(check_functions),
         lambda: each(check_personal_columns, schema),
+        lambda: each(check_nesting),
     ]
     results: list[CheckResult] = []
     for name, check in zip(names, checks):
