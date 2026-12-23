@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
+      READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:?Set it in .env}
+    ports:
+      - "127.0.0.1:5432:5432" # this PC only
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro # runs only when the data volume is empty
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, because the server that runs the init scripts only listens on a socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:

@@ -1,0 +1,2 @@
+# Run inside a Linux container, so keep Linux line endings.
+db/init/* text eol=lf
