@@ -1,20 +1,66 @@
-"""Prompt and LLM tests. No network: the providers are replaced with fakes."""
-import pytest
+"""Prompt and LLM tests. No network: a local server stands in for the providers."""
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
 
-from askdb import llm
+import pytest
+from pydantic import ValidationError
+
 from askdb.config import HIDDEN_COLUMNS
 from askdb.db import connect, run_sql
+from askdb.generate import SQLReply, generate_sql
+from askdb.llm import LLMError
 from askdb.prompts import EXAMPLES, build_system_prompt
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
 
-def fake(result):
-    def ask(system, question):
-        if isinstance(result, Exception):
-            raise result
-        return result
-    ask.__name__ = "fake"
-    return ask
+def reply(sql):
+    return {"sql": sql, "explanation": "Why", "confidence": 0.9, "tables": [], "columns": []}
+
+
+@pytest.fixture
+def providers(monkeypatch):
+    """A local server in place of both providers. It sends the queued replies; an int is an HTTP error."""
+    queues, requests = {"groq": [], "gemini": []}, []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            name = "groq" if "chat/completions" in self.path else "gemini"
+            requests.append((name, self.rfile.read(int(self.headers["Content-Length"])).decode()))
+            args = queues[name].pop(0)
+            if isinstance(args, int):
+                status, body = args, {"error": {"message": "secret detail", "code": args}}
+            elif name == "groq":
+                call = {"id": "1", "type": "function",
+                        "function": {"name": "SQLReply", "arguments": json.dumps(args)}}
+                status, body = 200, {
+                    "id": "1", "object": "chat.completion", "created": 0, "model": "m",
+                    "choices": [{"index": 0, "finish_reason": "tool_calls",
+                                 "message": {"role": "assistant", "content": None, "tool_calls": [call]}}],
+                }
+            else:
+                part = {"functionCall": {"name": "SQLReply", "args": args}}
+                status, body = 200, {"candidates": [
+                    {"content": {"role": "model", "parts": [part]}, "finishReason": "STOP"}
+                ]}
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(body).encode())
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}"
+    monkeypatch.setenv("GROQ_BASE_URL", url)
+    monkeypatch.setenv("GOOGLE_GEMINI_BASE_URL", url)
+    monkeypatch.setenv("GROQ_API_KEY", "fake")
+    monkeypatch.setenv("GEMINI_API_KEY", "fake")
+    yield queues, requests
+    server.shutdown()
+    server.server_close()
 
 
 def test_prompt_has_schema_and_joins_but_no_hidden_columns():
@@ -42,34 +88,39 @@ def test_both_revenue_formulas_in_the_glossary_agree():
     assert by_invoice == by_line
 
 
-@pytest.mark.parametrize("reply, sql", [
-    ("SELECT 1", "SELECT 1"),
-    ("```sql\nSELECT 1\n```", "SELECT 1"),
-    ("```postgresql\nSELECT 1\n```", "SELECT 1"),
-    ("```\nSELECT 1\n```", "SELECT 1"),
-    ("```SELECT 1```", "SELECT 1"),
-    ("```\nSELECT\n1\n```", "SELECT\n1"),
-    ("Here it is:\n```sql\nSELECT 1\n```\nEnjoy", "SELECT 1"),
-    (None, ""),
+BROKEN = reply("SELECT FROM WHERE (")
+
+
+@pytest.mark.parametrize("groq, gemini, expected, calls", [
+    ([reply("SELECT 1")], [], "SELECT 1", ["groq"]),
+    ([BROKEN, reply("SELECT 1")], [], "SELECT 1", ["groq", "groq"]),
+    ([429], [reply("SELECT 2")], "SELECT 2", ["groq", "gemini"]),
+    ([BROKEN, BROKEN], [reply("SELECT 2")], "SELECT 2", ["groq", "groq", "gemini"]),
+    ([429], [BROKEN, reply("SELECT 2")], "SELECT 2", ["groq", "gemini", "gemini"]),
 ])
-def test_clean_sql(reply, sql):
-    assert llm.clean_sql(reply) == sql
+def test_one_retry_for_bad_sql_then_gemini(providers, groq, gemini, expected, calls):
+    queues, requests = providers
+    queues.update(groq=groq, gemini=gemini)
+    result = generate_sql("the system prompt", "the question")
+    assert (result.sql, result.explanation, result.confidence) == (expected, "Why", 0.9)
+    assert [name for name, _ in requests] == calls
+    assert all("the system prompt" in body and "the question" in body for _, body in requests)
+    assert all(json.loads(body).get("generationConfig", json.loads(body))["temperature"] == 0 for _, body in requests)
 
 
-@pytest.mark.parametrize("groq_result, expected", [
-    ("SELECT 'groq'", "SELECT 'groq'"),
-    (RuntimeError("rate limit"), "SELECT 'gemini'"),
-    ("", "SELECT 'gemini'"),
-])
-def test_gemini_is_used_only_when_groq_gives_nothing(monkeypatch, groq_result, expected):
-    monkeypatch.setattr(llm, "ask_groq", fake(groq_result))
-    monkeypatch.setattr(llm, "ask_gemini", fake("SELECT 'gemini'"))
-    assert llm.generate_sql("system", "question") == expected
-
-
-def test_error_hides_details_when_both_fail(monkeypatch):
-    monkeypatch.setattr(llm, "ask_groq", fake(RuntimeError("secret detail")))
-    monkeypatch.setattr(llm, "ask_gemini", fake(RuntimeError("secret detail")))
-    with pytest.raises(llm.LLMError) as error:
-        llm.generate_sql("system", "question")
+def test_error_hides_details_when_both_fail(providers):
+    providers[0].update(groq=[429], gemini=[400])
+    with pytest.raises(LLMError) as error:
+        generate_sql("system", "question")
     assert "secret detail" not in str(error.value)
+
+
+@pytest.mark.parametrize("change", [
+    {"sql": "I cannot answer: that is not in the data"},
+    {"sql": "```sql\nSELECT 1\n```"},
+    {"sql": " "},
+    {"confidence": 1.5},
+])
+def test_bad_replies_are_rejected(change):
+    with pytest.raises(ValidationError):
+        SQLReply(**reply("SELECT 1") | change)

@@ -38,7 +38,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
 - [ ] **1. Schema-aware prompt engine.**
   Done when: questions return valid, explained SQL, and an ambiguous question triggers a clarification.
   - [x] 1.1 Sample values for categorical columns, `glossary.yml`, 3-5 example queries in the prompt
-  - [ ] 1.2 instructor output: SQL, explanation, confidence, tables and columns used; syntax check
+  - [x] 1.2 instructor output: SQL, explanation, confidence, tables and columns used; syntax check
   - [ ] 1.3 Clarification request that lists the interpretations of an ambiguous question
   - [ ] 1.4 Schema filter by embedding similarity
   - [ ] 1.5 Ask 10 questions, fix the prompt where answers are wrong

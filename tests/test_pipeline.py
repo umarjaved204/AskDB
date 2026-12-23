@@ -3,18 +3,23 @@ import pytest
 from sqlalchemy.exc import OperationalError
 
 from askdb import pipeline
+from askdb.generate import SQLReply
+
+
+def reply(sql):
+    return SQLReply(sql=sql, explanation="Why", confidence=0.9, tables=["artist"], columns=[])
 
 
 @pytest.fixture
 def fake_llm(monkeypatch):
     def reply_with(sql):
-        monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: sql)
+        monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: reply(sql))
     return reply_with
 
 
 def test_llm_gets_schema_and_question(monkeypatch):
     calls = []
-    monkeypatch.setattr(pipeline, "generate_sql", lambda *args: calls.append(args) or "SELECT 1")
+    monkeypatch.setattr(pipeline, "generate_sql", lambda *args: calls.append(args) or reply("SELECT 1"))
     pipeline.answer("How many artists?")
     [(system, question)] = calls
     assert "artist(artist_id INTEGER" in system
@@ -24,7 +29,7 @@ def test_llm_gets_schema_and_question(monkeypatch):
 def test_answer_has_sql_columns_and_rows(fake_llm):
     sql = "SELECT artist_id AS id, name FROM artist WHERE artist_id = 1"
     fake_llm(sql)
-    assert pipeline.answer("Who is artist 1?") == (sql, ["id", "name"], [(1, "AC/DC")])
+    assert pipeline.answer("Who is artist 1?") == (reply(sql), ["id", "name"], [(1, "AC/DC")])
 
 
 def test_no_matching_rows_is_a_normal_answer(fake_llm):
@@ -42,7 +47,6 @@ def test_percent_and_colon_in_sql_are_kept(fake_llm):
     "SELECT secret_detail FROM artist",
     "DELETE FROM artist -- secret_detail",
     "SELECT 1; SELECT 'secret_detail'",
-    "I cannot answer: secret_detail",
 ])
 def test_failed_sql_gives_a_friendly_error(fake_llm, sql):
     fake_llm(sql)
