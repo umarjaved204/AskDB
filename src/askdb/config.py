@@ -13,6 +13,15 @@ HIDDEN_COLUMNS = {
     "billing_address", "billing_postal_code",
 }
 
+# Columns whose values go in the prompt. Listed by hand so that names of people never do.
+SAMPLE_COLUMNS = [
+    ("customer", "country"),
+    ("employee", "title"),
+    ("genre", "name"),
+    ("invoice", "billing_country"),
+    ("media_type", "name"),
+]
+
 GROQ_MODEL = "openai/gpt-oss-120b"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 LLM_TIMEOUT_SECONDS = 20

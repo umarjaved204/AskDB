@@ -1,0 +1,8 @@
+# Business terms for the prompt. Each entry is "term: how to compute it".
+revenue, sales, amount spent: SUM(invoice.total). When split by track, album, artist or genre, use SUM(invoice_line.unit_price * invoice_line.quantity) instead, because joining invoice_line repeats invoice.total.
+best-selling, most popular, units sold: SUM(invoice_line.quantity), not revenue
+order, purchase: one row in invoice
+track length, duration: track.milliseconds; divide by 60000.0 for minutes
+support rep: the employee whose employee_id is customer.support_rep_id
+manager: the employee whose employee_id is employee.reports_to
+customer location: customer.country, city and state; invoice.billing_country is where one order was billed

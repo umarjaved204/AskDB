@@ -7,7 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from askdb.db import connect, run_sql
 from askdb.llm import LLMError, generate_sql
 from askdb.prompts import build_system_prompt
-from askdb.schema import get_foreign_keys, get_schema
+from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
 log = logging.getLogger(__name__)
 
@@ -30,7 +30,8 @@ def answer(question: str) -> Answer:
         log.exception("Database connection failed")
         raise QueryError("The database is unavailable right now. Please try again in a minute.") from error
     with conn:
-        sql = generate_sql(build_system_prompt(get_schema(conn), get_foreign_keys(conn)), question)
+        system = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
+        sql = generate_sql(system, question)
         # shortcut: unchecked SQL, no row limit or timeout; Stage 2 guardrails go here, before any UI.
         try:
             result = run_sql(conn, sql)
