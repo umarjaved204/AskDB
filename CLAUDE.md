@@ -19,6 +19,7 @@ PLAN.md is the source of truth for scope.
 
 ## Workflow
 - At the start of each stage, write a short plan and wait for "go". Split it into small milestones in PLAN.md if needed, each one working, checked and committed separately. Stop after each milestone.
+- One branch per milestone, off an up-to-date `main`, named `stage-1.1-database`. Merge it into `main` before starting the next. Give the branch and merge commands each time.
 - After each milestone, 3-5 lines: what exists, how to run it, what to check, git commands.
 - Stage 2: write tests first from the attack cases, then the checks.
 - Stage 4: follow the user's design brief. Build every state: loading, empty, success, error, blocked.
