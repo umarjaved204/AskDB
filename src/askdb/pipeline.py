@@ -9,6 +9,7 @@ from askdb.generate import SQLReply, generate_sql
 from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
+from askdb.schema_filter import filter_schema
 
 log = logging.getLogger(__name__)
 
@@ -37,8 +38,12 @@ def answer(question: str) -> Answer | Clarification:
         log.exception("Database connection failed")
         raise QueryError("The database is unavailable right now. Please try again in a minute.") from error
     with conn:
-        system = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
-        reply = generate_sql(system, question)
+        context = get_schema(conn), get_foreign_keys(conn), get_sample_values(conn)
+        try:
+            context = filter_schema(question, *context)
+        except Exception:  # for example, the model could not be downloaded: the whole schema works too
+            log.exception("Schema filter failed, using the whole schema")
+        reply = generate_sql(build_system_prompt(*context), question)
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             return Clarification(reply.interpretations)
         # shortcut: unchecked SQL, no row limit or timeout; Stage 2 guardrails go here, before any UI.

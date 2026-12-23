@@ -27,6 +27,25 @@ def test_llm_gets_schema_and_question(monkeypatch):
     assert question == "How many artists?"
 
 
+def test_llm_gets_only_the_filtered_schema(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(pipeline, "filter_schema", lambda question, schema, keys, samples: (
+        {"artist": schema["artist"]}, [], {}))
+    monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: prompts.append(system) or reply("SELECT 1"))
+    pipeline.answer("How many artists?")
+    assert "artist(artist_id" in prompts[0] and "employee(employee_id" not in prompts[0]
+
+
+def test_whole_schema_is_used_when_the_filter_fails(monkeypatch):
+    def fail(*args):
+        raise OSError("no model")
+    prompts = []
+    monkeypatch.setattr(pipeline, "filter_schema", fail)
+    monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: prompts.append(system) or reply("SELECT 1"))
+    pipeline.answer("How many artists?")
+    assert "artist(artist_id" in prompts[0] and "employee(employee_id" in prompts[0]
+
+
 def test_answer_has_sql_columns_and_rows(fake_llm):
     sql = "SELECT artist_id AS id, name FROM artist WHERE artist_id = 1"
     fake_llm(sql)
