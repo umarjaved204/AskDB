@@ -5,14 +5,14 @@ from askdb.config import HIDDEN_COLUMNS, SAMPLE_COLUMNS
 from askdb.db import run_sql
 
 
-def get_schema(conn: Connection) -> dict[str, dict[str, str]]:
-    """Return {table: {column: type}} without hidden columns."""
+def get_schema(conn: Connection, include_hidden: bool = False) -> dict[str, dict[str, str]]:
+    """Return {table: {column: type}}. Hidden columns are for the guardrails only, never for the prompt."""
     inspector = inspect(conn)
     return {
         table: {
             column["name"]: str(column["type"])
             for column in inspector.get_columns(table)
-            if column["name"] not in HIDDEN_COLUMNS
+            if include_hidden or column["name"] not in HIDDEN_COLUMNS
         }
         for table in sorted(inspector.get_table_names())
     }
