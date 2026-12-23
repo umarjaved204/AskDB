@@ -33,7 +33,7 @@ Already built on SQLite: read-only connection, schema extraction without persona
 - [ ] **0. Setup.**
   Done when: the app connects as the read-only role and one SELECT works, while a write attempt fails.
   - [x] Repo, virtual environment, CLAUDE.md, PLAN.md, `.env`, both LLM keys
-  - [ ] 0.1 docker-compose with PostgreSQL, seeded Chinook, SELECT-only role without access to personal columns
+  - [x] 0.1 docker-compose with PostgreSQL, seeded Chinook, SELECT-only role without access to personal columns
   - [ ] 0.2 Move `db.py`, the pipeline and tests to PostgreSQL; `schema.py` with SQLAlchemy; remove the SQLite file
 - [ ] **1. Schema-aware prompt engine.**
   Done when: questions return valid, explained SQL, and an ambiguous question triggers a clarification.
