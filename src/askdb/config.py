@@ -25,3 +25,4 @@ SAMPLE_COLUMNS = [
 GROQ_MODEL = "openai/gpt-oss-120b"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 LLM_TIMEOUT_SECONDS = 20
+LLM_RETRIES = 1  # when a reply fails validation, before trying the next provider

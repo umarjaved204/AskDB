@@ -10,7 +10,7 @@ GLOSSARY = yaml.safe_load(
 RULES = """You translate questions into SQL for a PostgreSQL database.
 
 Rules:
-- Reply with one SELECT statement and nothing else: no explanation, no markdown.
+- Write one SELECT statement.
 - Use only the tables and columns in the schema below.
 - Follow the glossary for business terms, and use the listed values exactly as written.
 - Select only the columns the question needs, never SELECT *, with clear aliases for calculated ones.

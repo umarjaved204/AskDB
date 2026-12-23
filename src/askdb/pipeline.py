@@ -5,7 +5,8 @@ from typing import NamedTuple
 from sqlalchemy.exc import SQLAlchemyError
 
 from askdb.db import connect, run_sql
-from askdb.llm import LLMError, generate_sql
+from askdb.generate import SQLReply, generate_sql
+from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
@@ -17,7 +18,7 @@ class QueryError(Exception):
 
 
 class Answer(NamedTuple):
-    sql: str
+    reply: SQLReply
     columns: list[str]
     rows: list[tuple]
 
@@ -31,15 +32,15 @@ def answer(question: str) -> Answer:
         raise QueryError("The database is unavailable right now. Please try again in a minute.") from error
     with conn:
         system = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
-        sql = generate_sql(system, question)
+        reply = generate_sql(system, question)
         # shortcut: unchecked SQL, no row limit or timeout; Stage 2 guardrails go here, before any UI.
         try:
-            result = run_sql(conn, sql)
+            result = run_sql(conn, reply.sql)
             rows = [tuple(row) for row in result]
         except SQLAlchemyError as error:
-            log.exception("Query failed: %s", sql)
+            log.exception("Query failed: %s", reply.sql)
             raise QueryError("That question produced a query that did not run. Try rewording it.") from error
-        return Answer(sql, list(result.keys()), rows)
+        return Answer(reply, list(result.keys()), rows)
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
@@ -49,7 +50,11 @@ if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
         except (LLMError, QueryError) as error:
             print(error)
             continue
-        print(f"\n{result.sql}\n\n{' | '.join(result.columns)}")
+        reply = result.reply
+        print(f"\n{reply.sql}\n\n{reply.explanation}")
+        print(f"Confidence: {reply.confidence:.0%} (the model's own estimate)")
+        print(f"Tables: {', '.join(reply.tables)}\nColumns: {', '.join(reply.columns)}")
+        print(f"\n{' | '.join(result.columns)}")
         for row in result.rows[:20]:
             print(" | ".join(map(str, row)))
         print(f"({len(result.rows)} rows, first 20 shown)" if len(result.rows) > 20 else f"({len(result.rows)} rows)")

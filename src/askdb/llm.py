@@ -1,13 +1,14 @@
-"""Groq client with Gemini fallback."""
+"""Groq client with Gemini fallback. Replies are validated against a pydantic model."""
 import logging
 import os
-import re
 
 import groq
+import instructor
 from dotenv import load_dotenv
 from google import genai
+from pydantic import BaseModel
 
-from askdb.config import GEMINI_MODEL, GROQ_MODEL, LLM_TIMEOUT_SECONDS
+from askdb.config import GEMINI_MODEL, GROQ_MODEL, LLM_RETRIES, LLM_TIMEOUT_SECONDS
 
 load_dotenv()
 log = logging.getLogger(__name__)
@@ -17,47 +18,43 @@ class LLMError(Exception):
     """No provider returned an answer. The message is safe to show in the UI."""
 
 
-def ask_groq(system: str, question: str) -> str | None:
-    # No retries: falling back to Gemini is faster than waiting out a rate limit.
-    client = groq.Groq(timeout=LLM_TIMEOUT_SECONDS, max_retries=0)
-    reply = client.chat.completions.create(
+def ask_groq[T: BaseModel](system: str, question: str, reply_type: type[T]) -> T:
+    # The client does not retry: falling back to Gemini is faster than waiting out a rate limit.
+    client = instructor.from_groq(groq.Groq(timeout=LLM_TIMEOUT_SECONDS, max_retries=0))
+    return client.chat.completions.create(
         model=GROQ_MODEL,
         temperature=0,
+        max_retries=LLM_RETRIES,
+        response_model=reply_type,
         messages=[
             {"role": "system", "content": system},
             {"role": "user", "content": question},
         ],
     )
-    return reply.choices[0].message.content
 
 
-def ask_gemini(system: str, question: str) -> str | None:
-    client = genai.Client(
+def ask_gemini[T: BaseModel](system: str, question: str, reply_type: type[T]) -> T:
+    client = instructor.from_genai(genai.Client(
         api_key=os.getenv("GEMINI_API_KEY"),
         http_options={"timeout": LLM_TIMEOUT_SECONDS * 1000},  # milliseconds
-    )
-    reply = client.models.generate_content(
+    ))
+    return client.chat.completions.create(
         model=GEMINI_MODEL,
-        contents=question,
-        config={"system_instruction": system, "temperature": 0},
+        temperature=0,
+        max_retries=LLM_RETRIES,
+        response_model=reply_type,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": question},
+        ],
     )
-    return reply.text
 
 
-def clean_sql(reply: str | None) -> str:
-    """Return the SQL without the markdown fence models sometimes add."""
-    text = reply or ""
-    fenced = re.search(r"```(?:postgresql|postgres|sql)?(.*?)```", text, re.DOTALL | re.IGNORECASE)
-    return (fenced[1] if fenced else text).strip()
-
-
-def generate_sql(system: str, question: str) -> str:
-    """Return unchecked SQL from the first provider that answers."""
+def ask_llm[T: BaseModel](system: str, question: str, reply_type: type[T]) -> T:
+    """Return a valid reply from the first provider that gives one."""
     for ask in (ask_groq, ask_gemini):
         try:
-            if sql := clean_sql(ask(system, question)):
-                return sql
-            log.warning("%s returned an empty reply", ask.__name__)
+            return ask(system, question, reply_type)
         except Exception:  # any provider failure means: try the next one
             log.exception("%s failed", ask.__name__)
     raise LLMError("The AI service is unavailable right now. Please try again in a minute.")
@@ -65,6 +62,7 @@ def generate_sql(system: str, question: str) -> str:
 
 if __name__ == "__main__":  # live check of both keys: python -m askdb.llm
     from askdb.db import connect
+    from askdb.generate import SQLReply
     from askdb.prompts import build_system_prompt
     from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 
@@ -72,6 +70,6 @@ if __name__ == "__main__":  # live check of both keys: python -m askdb.llm
         prompt = build_system_prompt(get_schema(conn), get_foreign_keys(conn), get_sample_values(conn))
     for ask in (ask_groq, ask_gemini):
         try:
-            print(f"{ask.__name__}: OK\n{clean_sql(ask(prompt, 'How many tracks are there?'))}\n")
+            print(f"{ask.__name__}: OK\n{ask(prompt, 'How many tracks are there?', SQLReply)}\n")
         except Exception as error:
             print(f"{ask.__name__}: FAILED\n{type(error).__name__}: {error}\n")

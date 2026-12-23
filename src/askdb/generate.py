@@ -1,0 +1,33 @@
+"""Structured SQL generation."""
+import sqlglot
+from pydantic import BaseModel, Field, field_validator
+from sqlglot.errors import SqlglotError
+
+from askdb.llm import ask_llm
+
+
+class SQLReply(BaseModel):
+    """The SQL that answers the question, and how it does so."""
+
+    sql: str = Field(description="One PostgreSQL SELECT statement, without markdown")
+    explanation: str = Field(description="What the SQL does, in one or two plain sentences for a non-programmer")
+    confidence: float = Field(ge=0, le=1, description="How likely the SQL is to answer the question correctly, 0 to 1")
+    tables: list[str] = Field(description="Every table the SQL uses")
+    columns: list[str] = Field(description="Every column the SQL uses, as table.column")
+
+    @field_validator("sql")
+    @classmethod
+    def check_syntax(cls, sql: str) -> str:
+        """Syntax only. The message goes back to the LLM for its one retry."""
+        try:
+            statements = sqlglot.parse(sql, dialect="postgres")
+        except SqlglotError as error:
+            raise ValueError(f"Invalid PostgreSQL syntax: {error}") from error
+        if not any(statements):
+            raise ValueError("The SQL is empty")
+        return sql.strip()
+
+
+def generate_sql(system: str, question: str) -> SQLReply:
+    """Return SQL with valid syntax. Whether it is safe to run is not checked here."""
+    return ask_llm(system, question, SQLReply)
