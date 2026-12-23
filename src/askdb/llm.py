@@ -47,7 +47,7 @@ def ask_gemini(system: str, question: str) -> str | None:
 def clean_sql(reply: str | None) -> str:
     """Return the SQL without the markdown fence models sometimes add."""
     text = reply or ""
-    fenced = re.search(r"```(?:sqlite|sql)?(.*?)```", text, re.DOTALL | re.IGNORECASE)
+    fenced = re.search(r"```(?:postgresql|postgres|sql)?(.*?)```", text, re.DOTALL | re.IGNORECASE)
     return (fenced[1] if fenced else text).strip()
 
 
@@ -64,12 +64,11 @@ def generate_sql(system: str, question: str) -> str:
 
 
 if __name__ == "__main__":  # live check of both keys: python -m askdb.llm
-    from contextlib import closing
-
-    from askdb.db import connect, get_foreign_keys, get_schema
+    from askdb.db import connect
     from askdb.prompts import build_system_prompt
+    from askdb.schema import get_foreign_keys, get_schema
 
-    with closing(connect()) as conn:
+    with connect() as conn:
         prompt = build_system_prompt(get_schema(conn), get_foreign_keys(conn))
     for ask in (ask_groq, ask_gemini):
         try:
