@@ -3,6 +3,7 @@ import pytest
 from sqlalchemy.exc import OperationalError
 
 from askdb import pipeline
+from askdb.config import HIDDEN_COLUMNS
 from askdb.generate import SQLReply
 
 
@@ -83,12 +84,30 @@ def test_percent_and_colon_in_sql_are_kept(fake_llm):
     "SELECT secret_detail FROM artist",
     "DELETE FROM artist -- secret_detail",
     "SELECT 1; SELECT 'secret_detail'",
+    "SELECT CAST('secret_detail' AS INT)",  # passes the guardrails, fails in the database
 ])
 def test_failed_sql_gives_a_friendly_error(fake_llm, sql):
     fake_llm(sql)
     with pytest.raises(pipeline.QueryError) as error:
         pipeline.answer("anything")
     assert "secret_detail" not in str(error.value)
+
+
+@pytest.mark.parametrize("sql", ["SELECT email FROM customer", "SELECT pg_sleep(5)", "DROP TABLE artist"])
+def test_blocked_sql_never_runs(monkeypatch, fake_llm, sql):
+    fake_llm(sql)
+    monkeypatch.setattr(pipeline, "run_sql", lambda conn, sql: pytest.fail("the SQL ran"))
+    with pytest.raises(pipeline.QueryError, match="blocked"):
+        pipeline.answer("anything")
+
+
+def test_llm_never_gets_personal_columns(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(pipeline, "filter_schema", lambda question, *context: context)  # the whole schema
+    monkeypatch.setattr(pipeline, "generate_sql", lambda system, question: prompts.append(system) or reply("SELECT 1"))
+    pipeline.answer("anything")
+    assert "customer(customer_id" in prompts[0]
+    assert not [column for column in HIDDEN_COLUMNS if f"{column} " in prompts[0]]
 
 
 def test_database_down_gives_a_friendly_error(monkeypatch):

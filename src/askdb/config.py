@@ -13,6 +13,18 @@ HIDDEN_COLUMNS = {
     "billing_address", "billing_postal_code",
 }
 
+# Checks that generated SQL must pass before it runs. False switches a check off.
+GUARDRAILS = {"statement": True, "names": True, "functions": True, "personal_columns": True}
+
+# Functions that generated SQL may not call, in lower case.
+DENIED_FUNCTIONS = {"set_config", "current_setting", "nextval", "setval", "ts_stat", "ts_rewrite"}
+# Whole families: server files, sleep and process control, large objects, other databases,
+# and the XML exports, which run SQL passed as text.
+DENIED_FUNCTION_PREFIXES = (
+    "pg_", "lo_", "dblink",
+    "query_to_xml", "cursor_to_xml", "table_to_xml", "schema_to_xml", "database_to_xml",
+)
+
 # Columns whose values go in the prompt. Listed by hand so that names of people never do.
 SAMPLE_COLUMNS = [
     ("customer", "country"),

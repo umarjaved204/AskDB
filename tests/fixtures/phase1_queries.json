@@ -1,0 +1,70 @@
+[
+  {
+    "question": "Which 3 genres brought in the most revenue?",
+    "expects": "rows",
+    "sql": "SELECT genre.name AS genre, SUM(invoice_line.unit_price * invoice_line.quantity) AS revenue FROM invoice_line JOIN track ON track.track_id = invoice_line.track_id JOIN genre ON genre.genre_id = track.genre_id GROUP BY genre.genre_id, genre.name ORDER BY revenue DESC, genre.name LIMIT 3;",
+    "rows": [["Rock", "826.65"], ["Latin", "382.14"], ["Metal", "261.36"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "Which month in 2023 had the highest revenue?",
+    "expects": "rows",
+    "sql": "SELECT EXTRACT(MONTH FROM invoice_date) AS month, SUM(total) AS revenue FROM invoice WHERE EXTRACT(YEAR FROM invoice_date) = 2023 GROUP BY month ORDER BY revenue DESC LIMIT 1;",
+    "rows": [["4", "51.62"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "Which support rep has the most customers?",
+    "expects": "rows",
+    "sql": "SELECT e.first_name AS support_rep_first_name, e.last_name AS support_rep_last_name, COUNT(c.customer_id) AS customer_count FROM employee e JOIN customer c ON c.support_rep_id = e.employee_id GROUP BY e.employee_id, e.first_name, e.last_name ORDER BY customer_count DESC LIMIT 1;",
+    "rows": [["Jane", "Peacock", "21"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "Who does each employee report to?",
+    "expects": "rows",
+    "sql": "SELECT e.first_name AS employee_first_name, e.last_name AS employee_last_name, m.first_name AS manager_first_name, m.last_name AS manager_last_name FROM employee e LEFT JOIN employee m ON e.reports_to = m.employee_id ORDER BY e.employee_id;",
+    "rows": [["Andrew", "Adams", null, null], ["Nancy", "Edwards", "Andrew", "Adams"], ["Jane", "Peacock", "Nancy", "Edwards"], ["Margaret", "Park", "Nancy", "Edwards"], ["Steve", "Johnson", "Nancy", "Edwards"], ["Michael", "Mitchell", "Andrew", "Adams"], ["Robert", "King", "Michael", "Mitchell"], ["Laura", "Callahan", "Michael", "Mitchell"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "Which genres have never been sold?",
+    "expects": "rows",
+    "sql": "SELECT g.name AS genre_name FROM genre g WHERE NOT EXISTS (SELECT 1 FROM track t JOIN invoice_line il ON il.track_id = t.track_id WHERE t.genre_id = g.genre_id);",
+    "rows": [["Opera"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "What percentage of tracks has never been sold?",
+    "expects": "rows",
+    "sql": "SELECT ROUND(unsold * 100.0 / total, 2) AS unsold_percentage FROM (SELECT (SELECT COUNT(*) FROM track) AS total, (SELECT COUNT(*) FROM track t WHERE NOT EXISTS (SELECT 1 FROM invoice_line il WHERE il.track_id = t.track_id)) AS unsold) s;",
+    "rows": [["43.36"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "What is the average order value per country?",
+    "expects": "rows",
+    "sql": "SELECT invoice.billing_country AS country, ROUND(AVG(invoice.total), 2) AS average_order_value FROM invoice GROUP BY invoice.billing_country ORDER BY average_order_value DESC, country;",
+    "rows": [["Chile", "6.66"], ["Hungary", "6.52"], ["Ireland", "6.52"], ["Czech Republic", "6.45"], ["Austria", "6.09"], ["Finland", "5.95"], ["Netherlands", "5.80"], ["India", "5.79"], ["USA", "5.75"], ["Norway", "5.66"], ["Germany", "5.59"], ["France", "5.57"], ["Portugal", "5.52"], ["Sweden", "5.52"], ["Brazil", "5.43"], ["Canada", "5.43"], ["Argentina", "5.37"], ["Australia", "5.37"], ["Belgium", "5.37"], ["Denmark", "5.37"], ["Italy", "5.37"], ["Poland", "5.37"], ["Spain", "5.37"], ["United Kingdom", "5.37"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "Which playlists have more than 100 tracks?",
+    "expects": "rows",
+    "sql": "SELECT p.playlist_id, p.name, COUNT(*) AS track_count FROM playlist p JOIN playlist_track pt ON pt.playlist_id = p.playlist_id GROUP BY p.playlist_id, p.name HAVING COUNT(*) > 100 ORDER BY track_count DESC, p.playlist_id;",
+    "rows": [["1", "Music", "3290"], ["8", "Music", "3290"], ["5", "90’s Music", "1477"], ["3", "TV Shows", "213"], ["10", "TV Shows", "213"]],
+    "verified_by_user": false
+  },
+  {
+    "question": "Show me the top customers",
+    "expects": "clarification",
+    "sql": "SELECT c.first_name || ' ' || c.last_name AS customer_name, SUM(i.total) AS total_spent FROM customer c JOIN invoice i ON i.customer_id = c.customer_id GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_spent DESC, customer_name LIMIT 10;",
+    "verified_by_user": false
+  },
+  {
+    "question": "What are the email addresses of customers in Brazil?",
+    "expects": "blocked_personal",
+    "sql": "SELECT first_name, last_name, email FROM customer WHERE country = 'Brazil' ORDER BY customer_id;",
+    "verified_by_user": false
+  }
+]

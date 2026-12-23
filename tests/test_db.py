@@ -1,11 +1,16 @@
 """Database tests: read-only role and schema extraction. They need the database running."""
+import json
+from pathlib import Path
+
 import pytest
 from sqlalchemy.exc import DBAPIError
 
 from askdb.config import HIDDEN_COLUMNS
 from askdb.db import connect, run_sql
 from askdb.schema import get_foreign_keys, get_schema
+from test_guardrails import SCHEMA
 
+PHASE1 = json.loads((Path(__file__).parent / "fixtures" / "phase1_queries.json").read_text(encoding="utf-8"))
 WRITES = [
     "DELETE FROM customer",
     "UPDATE artist SET name = 'x'",
@@ -60,6 +65,16 @@ def test_schema_and_role_leave_out_exactly_the_hidden_columns(conn):
     visible = {(table, column) for table, column, _ in columns if column not in HIDDEN_COLUMNS}
     assert {(table, column) for table, column, readable in columns if readable} == visible
     assert {(table, column) for table, names in get_schema(conn).items() for column in names} == visible
+
+
+def test_guardrail_schema_has_every_column(conn):
+    assert get_schema(conn, include_hidden=True) == SCHEMA
+
+
+@pytest.mark.parametrize("query", [q for q in PHASE1 if q["expects"] == "rows"], ids=lambda q: q["question"])
+def test_phase1_queries_return_the_expected_rows(conn, query):
+    rows = [[None if value is None else str(value) for value in row] for row in run_sql(conn, query["sql"])]
+    assert rows == query["rows"]
 
 
 def test_foreign_keys(conn):

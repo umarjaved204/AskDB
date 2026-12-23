@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
+from askdb.guardrails.report import check_sql
 from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
@@ -48,7 +49,11 @@ def answer(question: str) -> Answer | Clarification:
             raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             return Clarification(reply.interpretations)
-        # shortcut: unchecked SQL, no row limit or timeout; Stage 2 guardrails go here, before any UI.
+        report = check_sql(reply.sql, get_schema(conn, include_hidden=True))
+        if not report.passed:
+            log.warning("Blocked: %s SQL: %s", report.message, reply.sql)
+            raise QueryError(report.message)
+        # shortcut: no row limit, cost limit or timeout; milestone 2.2 adds them, before any UI.
         try:
             result = run_sql(conn, reply.sql)
             rows = [tuple(row) for row in result]

@@ -44,7 +44,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 1.5 Ask 10 questions, fix the prompt where answers are wrong
 - [ ] **2. Safety layer.** Tests first.
   Done when: every destructive or oversized query is blocked and logged, and valid queries run.
-  - [ ] 2.1 SELECT only, one statement, tables and columns exist and are not hidden
+  - [x] 2.1 SELECT only, one statement, tables and columns exist and are not hidden
   - [ ] 2.2 `LIMIT 1000` by default, nesting depth of 3, EXPLAIN scan limit, timeout; every rule configurable
   - [ ] 2.3 Read-only transaction with rollback; DataFrame result with time, row count and EXPLAIN plan; log of runs and blocks with reasons
 - [ ] **3. Hallucination detection.**
