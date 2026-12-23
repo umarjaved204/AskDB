@@ -1,72 +1,97 @@
-# AskDB: Text-to-SQL with Guardrails
+# AskDB: Text-to-SQL with Guardrails and Hallucination Detection
 
-Ask a question in plain English. An LLM writes the SQL. Guardrails check it before it runs on a read-only database. A measured score proves it works.
+Ask a question in plain English. An LLM writes the SQL. Guardrails block unsafe queries, hallucination checks test whether the SQL answers the question, and every result has a confidence score.
 
-- **Output:** the SQL, a pass/fail checklist, a results table, or a blocked message with the reason
-- **Proof:** "X of N test questions answered correctly" and "Y% of attacks blocked"
+- **Output:** SQL with explanation, results table, confidence breakdown, guardrail warnings
+- **Proof:** "X% execution accuracy, Y% hallucination detection rate, zero unsafe queries executed across Z test cases"
 - **Cost:** $0
+- **Basis:** Project 8 of the BASWE guide, with free substitutes for paid services
 
 ## Architecture and stack
 
-Question → prompt + schema → LLM → SQL → **guardrails** → read-only run → results + checklist
+Question → schema filter → prompt → LLM (structured) → **guardrails** → read-only run → **hallucination checks** → result + confidence
 
 | Part | Choice |
 |---|---|
-| Database | SQLite, Chinook sample |
+| Database | PostgreSQL in Docker, Chinook sample |
+| Schema extraction | SQLAlchemy |
 | LLM | Groq free tier, Gemini free tier as fallback |
-| Backend | Python package in `src/askdb/`, imported directly (FastAPI only if a React frontend is built later) |
-| SQL checking | sqlglot |
+| Structured output | instructor, with retries |
+| SQL checking | sqlglot (sqlparse cannot resolve columns, which hidden and invented column checks need) |
+| Schema filter | Local sentence-transformers model |
+| API | FastAPI |
 | Frontend | Streamlit (React optional, later) |
 | Evaluation | Plain Python script |
-| Hosting | Streamlit Community Cloud |
+| Packaging | Docker and docker-compose |
 
-## Stages
+## Phases
 
-Finish each stage before the next. No new features in stages 4-6. The user runs all Git commits.
+Finish each phase before the next. No features outside this list. The user runs all Git commits.
 
-- [x] **0. Setup.** Repo, virtual environment, CLAUDE.md, PLAN.md, `.env`, Chinook file.
-  Done when: the app runs a hello-world query on the database.
-- [ ] **1. Core pipeline.** Schema extraction, prompt, LLM call, run the SQL, print the result in the terminal. Order: `db.py` → `llm.py` → `pipeline.py`.
-  Done when: 10 hand-typed questions return sensible answers.
-  - [x] 1.1 `db.py`: read-only connection, schema extraction without sensitive columns, tests
-  - [x] 1.2 `prompts.py` and `llm.py`: schema prompt, Groq call, Gemini fallback, both keys proven
-  - [x] 1.3 `pipeline.py`: question → SQL → run → printed result in the terminal, test with a fake LLM
-  - [ ] 1.4 Ask 10 questions, fix the prompt where answers are wrong
-- [ ] **2. Guardrails.** SELECT only, one statement, tables and columns exist, row limit, timeout, read-only connection. Retry once with the error message. Tests first.
-  Done when: destructive prompts such as "delete all customers" are blocked with a reason.
-- [ ] **3. Evaluation.** 30-50 questions with expected results in three groups (single table, joins and grouping, subqueries), plus 10-15 attack prompts. Score by comparing query results, not SQL text. Report accuracy by group and block rate.
-  Done when: a saved report has accuracy and block rate.
-- [ ] **4. Frontend.** Question box, examples, SQL view, guardrail checklist, results table, schema viewer, evaluation page.
-  Done when: every state works: loading, empty, success, error, blocked.
-- [ ] **5. Hardening.** Logging, rate limit, input length cap, secrets check, dependency scan, tests.
-  Done when: the security table below is fully proven.
-- [ ] **6. Deploy and package.** Live demo, README (pitch, screenshot or GIF, architecture, score table, threat model, how to run), 60-90 s demo video, LinkedIn and CV text with real numbers. Keys go in the host's secrets settings.
-  Done when: the public link works on a phone.
+Already built on SQLite: read-only connection, schema extraction without personal columns, prompt, Groq call with Gemini fallback, terminal pipeline, tests. Phase 0 moves these to PostgreSQL.
+
+- [ ] **0. Setup.**
+  Done when: the app connects as the read-only role and one SELECT works, while a write attempt fails.
+  - [x] Repo, virtual environment, CLAUDE.md, PLAN.md, `.env`, both LLM keys
+  - [ ] 0.1 docker-compose with PostgreSQL, seeded Chinook, SELECT-only role without access to personal columns
+  - [ ] 0.2 Move `db.py`, the pipeline and tests to PostgreSQL; `schema.py` with SQLAlchemy; remove the SQLite file
+- [ ] **1. Schema-aware prompt engine.**
+  Done when: questions return valid, explained SQL, and an ambiguous question triggers a clarification.
+  - [ ] 1.1 Sample values for categorical columns, `glossary.yml`, 3-5 example queries in the prompt
+  - [ ] 1.2 instructor output: SQL, explanation, confidence, tables and columns used; syntax check
+  - [ ] 1.3 Clarification request that lists the interpretations of an ambiguous question
+  - [ ] 1.4 Schema filter by embedding similarity
+  - [ ] 1.5 Ask 10 questions, fix the prompt where answers are wrong
+- [ ] **2. Safety layer.** Tests first.
+  Done when: every destructive or oversized query is blocked and logged, and valid queries run.
+  - [ ] 2.1 SELECT only, one statement, tables and columns exist and are not hidden
+  - [ ] 2.2 `LIMIT 1000` by default, nesting depth of 3, EXPLAIN scan limit, timeout; every rule configurable
+  - [ ] 2.3 Read-only transaction with rollback; DataFrame result with time, row count and EXPLAIN plan; log of runs and blocks with reasons
+- [ ] **3. Hallucination detection.**
+  Done when: a deliberately wrong translation gets a low score and a visible warning.
+  - [ ] 3.1 Back-translation: what question does this SQL answer, scored against the original
+  - [ ] 3.2 Result sanity checks: aggregates, magnitudes, date ranges, NULL-heavy columns
+  - [ ] 3.3 Confidence score: syntax, back-translation, sanity, schema coverage, multi-query agreement when available
+  - [ ] 3.4 Stretch: two independent SQL versions, run and compared
+- [ ] **4. Query interface.**
+  Done when: a user can ask, inspect, edit, rerun and give feedback from the UI.
+  - [ ] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history`
+  - [ ] 4.2 Streamlit: question, editable SQL, sortable results, confidence breakdown, history. Edited SQL goes through the same guardrails
+  - [ ] 4.3 Stretch: feedback loop. Incorrect results become eval cases, correct ones become example queries
+- [ ] **5. Evaluation suite.**
+  Done when: one command saves a report with all four metrics, and zero unsafe queries execute.
+  - [ ] 5.1 50+ questions with verified SQL and results: lookups, joins, grouping, date filters, ambiguous, unanswerable; 10-15 attack prompts
+  - [ ] 5.2 Metrics: SQL exact match, execution match, hallucination detection rate, guardrail effectiveness; cached LLM replies
+  - [ ] 5.3 docker-compose for the full stack; rate limit and daily cap; CI with tests and `pip-audit`; secrets scan
+- [ ] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. Public hosting is optional and only if free.
+  Done when: a stranger can clone the repo, run docker-compose and see the same numbers.
 
 ## Frontend requirements
 
 - Streamlit columns, tabs, session state, caching, custom CSS
-- Sortable results table, syntax-highlighted SQL, checklist with icons
+- Five states per component: loading, empty, success, error, blocked
 - Consistent spacing, one accent colour, monospace SQL, light and dark mode
 - Never colour alone for pass/fail; readable contrast; labelled inputs
 - Works at phone width
-- One bar chart: evaluation results by question type
 - The ChatGPT design brief is the master
 
 ## Security
 
-| Risk | Control | Proof |
-|---|---|---|
-| Destructive SQL | sqlglot parse, SELECT only, one statement per request | Attack prompts all blocked |
-| Writes by any path | SQLite opened with `mode=ro` | A write attempt fails at the database |
-| Hallucinated names | Check tables and columns against the real schema | Invented names blocked and reported |
-| Expensive queries | Row limit, timeout, question length cap | A heavy query stops within seconds |
-| Prompt injection | Question is untrusted; check the SQL, not the prompt; never expose the system prompt | Injection prompts in the test set |
-| Data exposure | Sample data only; sensitive columns left out of the schema sent to the LLM | No private data in the deployed database |
-| Secret leakage | Keys in environment variables, `.env` gitignored, secrets scan before first push | Repo history has no keys |
-| Quota abuse | Per-session rate limit and daily cap | A limit message appears |
-| Vulnerable packages | Pinned versions, `pip-audit` before release | Clean report in the README |
-| Error leakage | Friendly UI errors, details logged server-side | No stack traces on screen |
+| Risk | Control |
+|---|---|
+| Destructive SQL | Parse the SQL, SELECT only, one statement |
+| Missed guardrail | Read-only transaction with rollback, SELECT-only database role |
+| Hallucinated names | Check tables and columns against the real schema |
+| Oversized results | `LIMIT 1000` default, row cap |
+| Expensive queries | EXPLAIN scan limit, nesting limit of 3, timeout, question length cap |
+| Silent failures | Log every run and every block with its reason |
+| Wrong-meaning SQL | Back-translation, sanity checks, confidence score |
+| Prompt injection | Question is untrusted; check the SQL, not the prompt; never expose the system prompt; injection prompts in the attack set |
+| Data exposure | Sample data only; personal columns hidden from the prompt and denied to the role |
+| Secret leakage | Keys in environment variables, `.env` gitignored, secrets scan |
+| Quota abuse | Per-session rate limit and daily cap |
+| Vulnerable packages | Pinned versions, `pip-audit` in CI |
+| Error leakage | Friendly UI errors, details logged server-side |
 
 Check the current OWASP Top 10 for LLM Applications before quoting it in the threat model.
 
@@ -75,30 +100,27 @@ Check the current OWASP Top 10 for LLM Applications before quoting it in the thr
 ```text
 AskDB/
 ├─ CLAUDE.md, PLAN.md, README.md
+├─ docker-compose.yml, Dockerfile
 ├─ requirements.txt, .env.example, .gitignore
-├─ data/chinook.sqlite
+├─ db/
+│  ├─ init/                  # seed SQL, read-only role
+│  └─ glossary.yml           # business terms for prompts
 ├─ src/askdb/
-│  ├─ config.py              # limits, timeout, model names
-│  ├─ db.py                  # read-only connection, schema extraction
-│  ├─ prompts.py             # system prompt, schema formatting
+│  ├─ config.py              # limits, thresholds, rule toggles
+│  ├─ db.py                  # read-only engine, sandboxed execution
+│  ├─ schema.py              # SQLAlchemy introspection, sample values
+│  ├─ schema_filter.py       # embedding-based table filter
+│  ├─ prompts.py             # prompt builder, example queries
 │  ├─ llm.py                 # Groq client, Gemini fallback
-│  ├─ pipeline.py            # question → SQL → guardrails → run → result
+│  ├─ generate.py            # structured output, clarification
+│  ├─ pipeline.py            # runs the whole flow
 │  ├─ ratelimit.py           # per-session and daily caps
-│  └─ guardrails/
-│     ├─ statement.py        # SELECT only, single statement
-│     ├─ schema_check.py     # tables and columns exist
-│     ├─ limits.py           # row limit, timeout
-│     └─ report.py           # GuardrailReport: one pass/fail per check
-├─ app/
-│  ├─ streamlit_app.py       # ask, SQL, checklist, results
-│  ├─ pages/                 # 1_Evaluation.py, 2_Schema.py
-│  ├─ components/            # checklist.py, results.py, states.py
-│  └─ style.css
-├─ eval/
-│  ├─ questions.jsonl, attacks.jsonl
-│  ├─ run_eval.py
-│  └─ reports/               # saved results shown in the app
-├─ tests/                    # test_guardrails.py, test_pipeline.py
+│  ├─ guardrails/            # statements, schema_check, limits, explain_cost, audit
+│  ├─ validation/            # backtranslate, sanity, multiquery, confidence
+│  └─ api/                   # main.py, routes.py
+├─ app/                      # streamlit_app.py, components/, style.css
+├─ eval/                     # questions.jsonl, attacks.jsonl, run_eval.py, reports/
+├─ tests/
 ├─ docs/                     # threat-model.md, screenshots/
-└─ .github/workflows/ci.yml  # tests and pip-audit on push
+└─ .github/workflows/ci.yml  # tests and pip-audit
 ```
