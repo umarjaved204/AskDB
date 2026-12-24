@@ -11,6 +11,8 @@ from askdb.pipeline import InvalidQuestionError, LimitError, QueryError, Unavail
 from components.checklist import guardrails
 from components.text import plain
 
+DATABASE_DOWN = UnavailableError("The database is unavailable right now. Please try again in a minute.")
+
 
 @st.cache_data(ttl=30, show_spinner=False)
 def database_ready() -> bool:
@@ -22,19 +24,28 @@ def database_ready() -> bool:
         return False
 
 
+def header(title: str, text: str) -> None:
+    with st.container(key="head"):
+        with st.container(key="status", horizontal=True, horizontal_alignment="distribute",
+                          vertical_alignment="center"):
+            st.title(title, anchor=False, width="content")
+            st.markdown(":green[●] Connected to Chinook" if database_ready() else ":red[■] Database offline",
+                        width="content")
+        st.markdown(text)
+
+
 def message(icon: str, title: str, text: str) -> None:
     with st.container(key="tint-message", horizontal_alignment="center"):
-        st.markdown(f":gray[{icon}]", text_alignment="center")
+        st.markdown(icon, text_alignment="center")
         st.markdown(f"**{title}**", text_alignment="center")
         st.caption(text, text_alignment="center")
 
 
 @contextmanager
-def loading() -> Iterator[None]:
+def loading(text: str) -> Iterator[None]:
     """Shown for as long as the block inside it runs."""
     with st.container(key="tint-loading", horizontal_alignment="center"):
-        with st.spinner("Writing the SQL, checking that it is safe, running it, then checking the answer.",
-                        width="content"):
+        with st.spinner(text, width="content"):
             yield
 
 
@@ -54,7 +65,7 @@ def blocked(checks: list[CheckResult]) -> None:
     guardrails(checks)
 
 
-def error(problem: Exception, ask: Callable[[str], None]) -> None:
+def error(problem: Exception, retry: Callable[[], None]) -> None:
     title, _, rest = str(problem).partition(". ")
     if isinstance(problem, (LimitError, InvalidQuestionError)):
         key, icon = "tint-limit", ":material/schedule:" if isinstance(problem, LimitError) else ":material/edit:"
@@ -69,4 +80,4 @@ def error(problem: Exception, ask: Callable[[str], None]) -> None:
                     st.markdown(plain(rest))
         # A question that has no result gives the same reply again, so only the other errors get the button.
         if not isinstance(problem, QueryError) or isinstance(problem, UnavailableError):
-            st.button("Try again", type="primary", on_click=ask, args=[st.session_state.asked])
+            st.button("Try again", type="primary", on_click=retry)

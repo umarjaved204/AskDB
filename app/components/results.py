@@ -64,7 +64,7 @@ def table(data: pd.DataFrame, seconds: float) -> None:
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
             _heading(rows, seconds)
             _export(shown)
-        states.message(":material/table_chart:", "No rows match.", "Try a different question.")
+        states.message(":gray[:material/table_chart:]", "No rows match.", "Try a different question.")
         return
     left, right = st.columns([19, 6])
     with left, st.container(key="card-results", height="stretch"):

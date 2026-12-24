@@ -4,10 +4,13 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+import streamlit as st
 from markdown_it import MarkdownIt
+from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
 from askdb import pipeline
+from askdb.config import HIDDEN_COLUMNS
 from askdb.generate import SQLReply
 from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
@@ -205,3 +208,56 @@ def test_repeated_column_names_and_numbers(ask):
     shown = app.dataframe[0].value
     assert list(shown.columns) == ["n", "n (2)", "n (2) (2)"]
     assert [str(kind) for kind in shown.dtypes][:2] == ["Int64", "Int64"]
+
+
+def open_page(file):
+    page = AppTest.from_file(str(ROOT / "app" / file), default_timeout=30).run()
+    assert not page.exception
+    return page
+
+
+def test_schema_shows_tables_columns_and_related_tables():
+    page = open_page("schema_explorer.py")
+    assert len(page.radio[0].options) == 11
+    page.radio[0].set_value("customer").run()
+    shown = texts(page).replace("\\", "")
+    assert page.subheader[0].value == "customer"
+    assert ":gray-badge[customer_id]" in shown and ":gray-badge[integer] :green-badge[PK]" in shown
+    assert ":blue-badge[employee]" in shown and ":blue-badge[invoice]" in shown
+
+
+def test_schema_never_shows_personal_columns():
+    page = open_page("schema_explorer.py")
+    for table in page.radio[0].options:
+        name = table.split(": ")[1].replace("\\", "")
+        page.radio[0].set_value(name).run()
+        shown = texts(page).replace("\\", "")
+        assert "Personal columns are hidden." in shown
+        assert not [column for column in HIDDEN_COLUMNS if f"[{column}]" in shown]
+
+
+def test_schema_search():
+    page = open_page("schema_explorer.py")
+    page.radio[0].set_value("track").run()
+    page.text_input(key="search").set_value(" INVOICE").run()  # the chosen table is no longer in the list
+    assert len(page.radio[0].options) == 2 and page.subheader[0].value == "invoice"
+    page.text_input(key="search").set_value("<script>").run()
+    assert "No table matches." in texts(page) and "script" not in texts(page) and not page.radio
+
+
+def test_schema_when_the_database_is_down(monkeypatch):
+    def fail():
+        raise OperationalError("secret_detail", None, Exception("secret_detail"))
+    st.cache_data.clear()
+    monkeypatch.setattr("askdb.db.connect", fail)
+    page = open_page("schema_explorer.py")
+    assert "The database is unavailable right now" in texts(page) and "secret_detail" not in str(page)
+    monkeypatch.undo()
+    st.cache_data.clear()
+    button(page, "Try again").click().run()
+    assert page.radio
+
+
+def test_evaluation_has_no_numbers_yet():
+    page = open_page("evaluation.py")
+    assert "No evaluation run yet" in texts(page) and not page.metric and not page.dataframe

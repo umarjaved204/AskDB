@@ -35,7 +35,7 @@ def get_outcome(question: str) -> pipeline.Answer | pipeline.Clarification | Exc
         return error  # its message is safe to show
     except SQLAlchemyError:
         log.exception("Database request failed")
-        return pipeline.UnavailableError("The database is unavailable right now. Please try again in a minute.")
+        return states.DATABASE_DOWN
     except Exception:
         log.exception("Unexpected error")
         return RuntimeError("Something went wrong. Please try again.")
@@ -48,7 +48,7 @@ def show(outcome: pipeline.Answer | pipeline.Clarification | Exception) -> None:
         case pipeline.BlockedError():
             states.blocked(outcome.guardrails)
         case Exception():
-            states.error(outcome, ask)
+            states.error(outcome, lambda: ask(st.session_state.asked))
         case _:
             main, side = st.columns([19, 6])
             with main:
@@ -67,12 +67,9 @@ def show(outcome: pipeline.Answer | pipeline.Clarification | Exception) -> None:
                 results.table(outcome.data, outcome.seconds)
 
 
-with st.container(key="head"):
-    with st.container(key="status", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
-        st.title("Query Workspace", anchor=False, width="content")
-        st.markdown(":green[●] Connected to Chinook" if states.database_ready() else ":red[■] Database offline",
-                    width="content")
-    st.markdown("Ask questions about your database using natural language.")
+states.header("Query Workspace", "Ask questions about your database using natural language.")
+# Streamlit forgets what is in an input when another page is opened.
+st.session_state.setdefault("question", st.session_state.get("asked", ""))
 
 with st.form("ask", enter_to_submit=True):
     with st.container(horizontal=True, vertical_alignment="center"):
@@ -89,10 +86,11 @@ with st.container(horizontal=True, vertical_alignment="center", key="examples"):
 
 body = st.container(key="body").empty()
 if "asked" in st.session_state and "outcome" not in st.session_state:
-    with body.container(), states.loading():
+    with body.container(), states.loading(
+            "Writing the SQL, checking that it is safe, running it, then checking the answer."):
         st.session_state.outcome = get_outcome(st.session_state.asked)
 with body.container():
     if "outcome" in st.session_state:
         show(st.session_state.outcome)
     else:
-        states.message(":material/database:", "No question yet", "Type a question, or pick an example.")
+        states.message(":gray[:material/database:]", "No question yet", "Type a question, or pick an example.")
