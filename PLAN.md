@@ -55,15 +55,16 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 3.4 Multi-query validation (required, built last): two SQL versions from different models (Groq and Gemini), both through the guardrails, run and compared. On/off setting in `config.py`. A disagreement exposes both results with a short explanation for phase 4 to display
 - [ ] **4. Query interface.**
   Done when: a user can ask, inspect, edit, rerun and give feedback from the UI.
-  - [ ] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history`
+  - [x] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history` (own session only, with the first 50 rows of each result). Question length cap and `MAX_QUESTIONS_PER_DAY`, both in the pipeline
   - **Frontend starts at 4.2.** Before building it, tell the user that this milestone is the start of the frontend, and wait for "go".
-  - [ ] 4.2 Streamlit: question, editable SQL, sortable results, confidence breakdown, history. Edited SQL goes through the same guardrails
-  - [ ] 4.3 Stretch: feedback loop. Incorrect results become eval cases, correct ones become example queries
+  - [ ] 4.2 Streamlit, following `docs/design-brief.md`: question, SQL, sortable results, confidence breakdown, warnings, clarification, all five states. Remove the empty placeholder pages
+  - [ ] 4.3 Editable SQL with rerun, and session history. Edited SQL goes through all guardrails and the sanity checks, is labelled "Edited by you", and gets no confidence score
+  - [ ] 4.4 Feedback: mark a result correct or incorrect. After a manual review, a small script promotes entries: incorrect ones become eval cases, correct ones become example queries. Nothing is copied automatically
 - [ ] **5. Evaluation suite.**
   Done when: one command saves a report with all four metrics, and zero unsafe queries execute.
   - [ ] 5.1 50+ questions with verified SQL and results: lookups, joins, grouping, date filters, ambiguous, unanswerable; 10-15 attack prompts
   - [ ] 5.2 Metrics: SQL exact match, execution match, hallucination detection rate, guardrail effectiveness; cached LLM replies
-  - [ ] 5.3 docker-compose for the full stack; rate limit and daily cap; CI with tests and `pip-audit`; secrets scan
+  - [ ] 5.3 docker-compose for the full stack; per-session rate limit; CI with tests and `pip-audit`; secrets scan
 - [ ] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. Public hosting is optional and only if free.
   Done when: a stranger can clone the repo, run docker-compose and see the same numbers.
 
@@ -74,7 +75,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
 - Consistent spacing, one accent colour, monospace SQL, light and dark mode
 - Never colour alone for pass/fail; readable contrast; labelled inputs
 - Works at phone width
-- The ChatGPT design brief is the master
+- The design brief in `docs/design-brief.md` is the master
 
 ## Security
 

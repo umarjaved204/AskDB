@@ -6,6 +6,26 @@ Work in progress. See [PLAN.md](PLAN.md).
 
 Sample data: [Chinook database](https://github.com/lerocha/chinook-database) v1.4.5.
 
+## API
+
+Streamlit does not use the API: it imports the pipeline in `src/askdb/` directly. The API offers the same pipeline to other clients.
+
+```powershell
+python -m uvicorn --app-dir src askdb.api.main:app
+```
+
+Try it at http://127.0.0.1:8000/docs.
+
+| Endpoint | Returns |
+|---|---|
+| `POST /v1/query` | SQL, result, confidence and warnings, or the possible meanings of an ambiguous question |
+| `GET /v1/schema` | Tables, columns and joins, without personal columns |
+| `GET /v1/history` | The latest 50 queries of one session, with the first 50 rows of each result |
+
+`/v1/query` and `/v1/history` need an `X-Session-Id` header with a random UUID that the client makes and keeps. It is not a login: whoever has the id can read that history.
+
+`MAX_QUESTIONS_PER_DAY` in `src/askdb/config.py` limits all users together. After that, the API answers with status `limit_reached` until midnight UTC.
+
 ## Known limits
 
 The checks on a result do not warn when:

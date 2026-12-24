@@ -1,6 +1,9 @@
 """Question to SQL to guardrails to run to sanity checks and back-translation and
 a second SQL version to result with a confidence score."""
 import logging
+from datetime import date, time
+from decimal import Decimal
+from math import isfinite
 from time import perf_counter
 from typing import NamedTuple
 
@@ -9,7 +12,9 @@ from psycopg.errors import QueryCanceled
 from sqlalchemy import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
-from askdb.config import GUARDRAILS, MAX_ROWS, MULTI_QUERY, QUERY_TIMEOUT_SECONDS
+from askdb.config import (
+    GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MULTI_QUERY, QUERY_TIMEOUT_SECONDS,
+)
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
 from askdb.guardrails.audit import record
@@ -18,6 +23,7 @@ from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import check_sql
 from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt, describe_schema
+from askdb.ratelimit import count_question
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 from askdb.schema_filter import filter_schema
 from askdb.validation.backtranslate import BackTranslation, back_translate
@@ -30,6 +36,30 @@ log = logging.getLogger(__name__)
 
 class QueryError(Exception):
     """The question has no result. The message is safe to show in the UI."""
+
+    status = "error"
+
+
+class InvalidQuestionError(QueryError):
+    """The question is empty or too long."""
+
+
+class BlockedError(QueryError):
+    """A guardrail stopped the SQL."""
+
+    status = "blocked"
+
+
+class LimitError(QueryError):
+    """The questions for today are used up."""
+
+    status = "limit_reached"
+
+
+class UnavailableError(QueryError):
+    """The database cannot be reached."""
+
+    status = "unavailable"
 
 
 class Answer(NamedTuple):
@@ -49,16 +79,33 @@ class Clarification(NamedTuple):
     interpretations: list[str]
 
 
-def _block_if(reason: str | None, question: str, sql: str) -> None:
+def to_records(data: pd.DataFrame) -> dict[str, list]:
+    """Columns and rows with values that JSON can hold."""
+    def plain(value):
+        if isinstance(value, Decimal):
+            value = int(value) if value.is_finite() and value == value.to_integral_value() else float(value)
+        if isinstance(value, float) and not isfinite(value):
+            return str(value)  # NaN and Infinity are not valid JSON
+        if value is None or isinstance(value, (bool, int, float, str)):
+            return value
+        if isinstance(value, (list, tuple)):
+            return [plain(item) for item in value]
+        return value.isoformat() if isinstance(value, (date, time)) else str(value)
+    return {"columns": list(data.columns), "rows": [[plain(value) for value in row] for row in data.to_numpy()]}
+
+
+def _block_if(reason: str | None, question: str, sql: str, **tags) -> None:
     if reason:
-        record("blocked", question, sql, reason=reason)
-        raise QueryError(f"This query was blocked. {reason}")
+        record("blocked", question, sql, reason=reason, **tags)
+        raise BlockedError(f"This query was blocked. {reason}")
 
 
 def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, str]],
-         ) -> tuple[str, pd.DataFrame, float, list[dict] | None]:
-    """Check the SQL and run it. Return the SQL that ran, its result, the seconds it took and its plan."""
-    _block_if(check_sql(sql, schema).message, question, sql)
+         source: str, session_id: str | None = None) -> tuple[str, pd.DataFrame, float, list[dict] | None]:
+    """Check the SQL and run it. Return the SQL that ran, its result, the seconds it took and its plan.
+    With a session id, the log line also keeps the first rows, for the history of that session."""
+    tags = {"source": source} | ({"session_id": session_id} if session_id else {})
+    _block_if(check_sql(sql, schema).message, question, sql, **tags)
     sql = limit_rows(sql)
     plan = None
     try:
@@ -66,7 +113,7 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
             run_sql(conn, f"SET LOCAL statement_timeout = {int(QUERY_TIMEOUT_SECONDS * 1000)}")  # milliseconds
         if GUARDRAILS["scan"]:
             plan = run_sql(conn, f"EXPLAIN (FORMAT JSON) {sql}").scalar_one()
-            _block_if(check_scan(plan), question, sql)
+            _block_if(check_scan(plan), question, sql, **tags)
         start = perf_counter()
         result = run_sql(conn, sql)
         rows = [tuple(row) for row in result]
@@ -76,11 +123,14 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
         message = "That question produced a query that did not run. Try rewording it."
         if isinstance(getattr(error, "orig", None), QueryCanceled):
             message = "That query took too long and was stopped. Try a narrower question."
-        record("failed", question, sql, reason=message)
+        record("failed", question, sql, reason=message, **tags)
         raise QueryError(message) from error
-    record("ran", question, sql, rows=len(rows), seconds=round(seconds, 4))
     # dtype=object: otherwise a NULL turns whole numbers into decimals, such as 2 into 2.0
-    return sql, pd.DataFrame(rows, columns=list(result.keys()), dtype=object), seconds, plan
+    data = pd.DataFrame(rows, columns=list(result.keys()), dtype=object)
+    if session_id:
+        tags["result"] = to_records(data.head(HISTORY_ROWS))
+    record("ran", question, sql, rows=len(rows), seconds=round(seconds, 4), **tags)
+    return sql, data, seconds, plan
 
 
 def _ask_second(system: str, question: str, first: SQLReply, data: pd.DataFrame,
@@ -92,7 +142,7 @@ def _ask_second(system: str, question: str, first: SQLReply, data: pd.DataFrame,
         if not reply.answerable:
             return SecondVersion(reply.sql, None, "A second model says that this database cannot answer the question.")
         with connect() as conn:
-            sql, second, _, _ = _run(conn, question, reply.sql, schema)
+            sql, second, _, _ = _run(conn, question, reply.sql, schema, "second_version")
         difference = find_difference(data, second)
     except Exception:
         log.exception("Multi-query validation failed")
@@ -102,13 +152,18 @@ def _ask_second(system: str, question: str, first: SQLReply, data: pd.DataFrame,
     return SecondVersion(sql, second, difference)
 
 
-def answer(question: str) -> Answer | Clarification:
+def answer(question: str, session_id: str | None = None) -> Answer | Clarification:
     """Turn the question into SQL, run it read-only and return the result. Ambiguous questions are not run."""
+    question = question.strip()
+    if not question:
+        raise InvalidQuestionError("Please type a question.")
+    if len(question) > MAX_QUESTION_LENGTH:
+        raise InvalidQuestionError(f"That question is too long. Please use at most {MAX_QUESTION_LENGTH} characters.")
     try:
         conn = connect()
     except SQLAlchemyError as error:
         log.exception("Database connection failed")
-        raise QueryError("The database is unavailable right now. Please try again in a minute.") from error
+        raise UnavailableError("The database is unavailable right now. Please try again in a minute.") from error
     with conn:
         context = get_schema(conn), get_foreign_keys(conn), get_sample_values(conn)
         try:
@@ -116,6 +171,8 @@ def answer(question: str) -> Answer | Clarification:
         except Exception:  # for example, the model could not be downloaded: the whole schema works too
             log.exception("Schema filter failed, using the whole schema")
         system = build_system_prompt(*context)
+        if not count_question():
+            raise LimitError("The daily limit of questions is reached. It resets at midnight UTC.")
         reply = generate_sql(system, question)
         if not reply.answerable:
             raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
@@ -124,7 +181,7 @@ def answer(question: str) -> Answer | Clarification:
             return Clarification([f"{question} (meaning: {text})" for text in reply.interpretations])
         full_schema = get_schema(conn, include_hidden=True)
         generated_sql = reply.sql  # without the added row limit, which is not part of the question
-        reply.sql, data, seconds, plan = _run(conn, question, reply.sql, full_schema)
+        reply.sql, data, seconds, plan = _run(conn, question, reply.sql, full_schema, "question", session_id)
         warnings = check_result(conn, generated_sql, data, full_schema)
     # After the connection is closed: the other LLM calls should not hold a transaction open.
     back_translation = back_translate(question, generated_sql, describe_schema(*context))
