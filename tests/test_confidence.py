@@ -4,7 +4,7 @@ import pytest
 from askdb import pipeline
 from askdb.generate import SQLReply
 from askdb.validation.backtranslate import BackTranslation
-from askdb.validation.confidence import score_confidence
+from askdb.validation.confidence import breakdown, score_confidence
 
 SCHEMA = {"artist": {}, "album": {}}
 
@@ -56,3 +56,21 @@ def test_a_wrong_translation_scores_low_and_still_shows_the_result(monkeypatch):
     result = pipeline.answer("How many albums?")
     assert result.confidence.low and result.confidence.score <= 40
     assert len(result.data) == 1
+
+
+@pytest.mark.parametrize("verdict", [None, "same", "partly", "different"])
+@pytest.mark.parametrize("warnings", [None, [], ["a"], ["a", "b"]])
+@pytest.mark.parametrize("agrees", [None, True, False])
+def test_the_breakdown_always_adds_up_to_the_score(verdict, warnings, agrees):
+    for sql, shown in [("SELECT 1", SCHEMA), ("SELECT * FROM artist, album", SCHEMA),
+                       ("SELECT * FROM artist, album", {"artist": {}}), ("SELECT * FROM artist", {})]:
+        result = score(verdict, warnings, sql, shown, agrees)
+        parts, cap = breakdown(result)
+        assert sum(part.points or 0 for part in parts) - cap == result.score and cap >= 0
+        assert sum(part.maximum or 0 for part in parts) == 100
+        for part in parts:
+            value = result.signals[part.name]
+            assert (part.points is None) == (value is None)
+            if value is not None:
+                assert 0 <= part.points <= part.maximum
+                assert value not in (0, 1) or part.points == part.maximum * value

@@ -4,6 +4,7 @@ import streamlit as st
 
 from askdb.config import MAX_ROWS
 from askdb.pipeline import to_records
+from askdb.validation.multi_query import SecondVersion
 from components import states
 
 
@@ -32,17 +33,28 @@ def to_table(data: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(to_records(data)["rows"], columns=names).convert_dtypes()
 
 
+def _returned(rows: int) -> str:
+    return f"{rows} {'row' if rows == 1 else 'rows'} returned"
+
+
 def _heading(rows: int, seconds: float) -> None:
     with st.container(key="results-head", horizontal=True, vertical_alignment="center"):
         st.markdown(":material/bar_chart:**Query Results**", width="content")
         st.badge("Success", color="green")
-        st.caption(f"{rows} {'row' if rows == 1 else 'rows'} returned • {seconds:.3f}s", width="content")
+        st.caption(f"{_returned(rows)} • {seconds:.3f}s", width="content")
 
 
 def _export(shown: pd.DataFrame) -> None:
     with st.container(key="export", horizontal_alignment="right"):
         st.download_button("Export CSV", shown.to_csv(index=False).encode("utf-8-sig"), "askdb-results.csv",
                            "text/csv", icon=":material/download:", on_click="ignore")
+
+
+def _grid(shown: pd.DataFrame) -> None:
+    st.dataframe(shown, hide_index=True, column_config={
+        name: st.column_config.Column(alignment="left") for name in shown.columns})
+    if len(shown) == MAX_ROWS:
+        st.caption(f"Results stop at {MAX_ROWS} rows, so there may be more.")
 
 
 def table(data: pd.DataFrame, seconds: float) -> None:
@@ -54,16 +66,38 @@ def table(data: pd.DataFrame, seconds: float) -> None:
             _export(shown)
         states.message(":material/table_chart:", "No rows match.", "Try a different question.")
         return
-    left, right = st.columns([11, 4])
+    left, right = st.columns([19, 6])
     with left, st.container(key="card-results", height="stretch"):
         _heading(rows, seconds)
-        st.dataframe(shown, hide_index=True, column_config={
-            name: st.column_config.Column(alignment="left") for name in shown.columns})
-        if rows == MAX_ROWS:
-            st.caption(f"Results stop at {MAX_ROWS} rows, so there may be more.")
+        _grid(shown)
     with right, st.container(key="card-export", height="stretch"):
         _export(shown)
         with st.container(key="tint-done", height="stretch", horizontal_alignment="center"):
             st.markdown(":blue[:material/database:]", text_alignment="center")
             st.markdown("**Query executed successfully!**", text_alignment="center")
             st.markdown("It ran read-only, after the guardrail checks.", text_alignment="center")
+
+
+def two_tables(data: pd.DataFrame, seconds: float, second: SecondVersion) -> None:
+    """Both results, when the two models disagree."""
+    left, middle, right = st.columns([19, 19, 12])
+    with left, st.container(key="card-first", height="stretch"):
+        shown = to_table(data)
+        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+            st.markdown("**Result (SQL v1)**", width="content")
+            _export(shown)
+        st.caption(f"{_returned(len(data))} • {seconds:.3f}s")
+        _grid(shown)
+    with middle, st.container(key="card-second", height="stretch"):
+        st.markdown("**Result (SQL v2)**")
+        if second.data is None:
+            st.caption("No result")
+        else:
+            st.caption(_returned(len(second.data)))
+            _grid(to_table(second.data))
+            with st.expander("Show SQL v2"):
+                st.code(second.sql, language="sql", wrap_lines=True)
+    with right, st.container(key="tint-differ", height="stretch"):
+        st.markdown("**The two SQL versions disagree.**")
+        st.text(second.difference)
+        st.markdown("Two AI models each wrote SQL for your question. Check which one fits it.")
