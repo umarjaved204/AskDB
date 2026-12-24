@@ -1,0 +1,1 @@
+{"question": "Which 5 albums have the most tracks?", "sql": "SELECT album.title AS album_title,\n       COUNT(track.track_id) AS track_count\nFROM album\nJOIN track ON track.album_id = album.album_id\nGROUP BY album.album_id, album.title\nORDER BY track_count DESC, album.title\nLIMIT 5;"}

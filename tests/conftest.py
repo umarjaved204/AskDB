@@ -1,14 +1,15 @@
 import pytest
 
-from askdb import pipeline, ratelimit
+from askdb import feedback, pipeline, ratelimit
 from askdb.guardrails import audit
 from askdb.llm import LLMError
 from askdb.validation import backtranslate
 
 
 @pytest.fixture(autouse=True)
-def temporary_audit_log(monkeypatch, tmp_path):
-    """Keep test queries out of the real log and the real daily count."""
+def temporary_logs(monkeypatch, tmp_path):
+    """Keep test queries out of the real logs and the real daily count."""
+    monkeypatch.setattr(feedback, "FEEDBACK_LOG", tmp_path / "feedback.jsonl")
     monkeypatch.setattr(audit, "AUDIT_LOG", tmp_path / "queries.jsonl")
     monkeypatch.setattr(ratelimit, "LOG_DIR", tmp_path)
 

@@ -12,6 +12,7 @@ class Entry(NamedTuple):
     question: str
     edited: str | None  # the SQL that the user ran; None: the question was asked
     outcome: Answer | Edited | Clarification | Exception
+    run_id: str
 
 
 def _chip(entry: Entry) -> None:

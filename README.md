@@ -14,6 +14,16 @@ python -m streamlit run app/streamlit_app.py
 
 Run it from the project folder, so that Streamlit finds the theme in `.streamlit/`. The light or dark theme follows the system, or the setting in the menu at the top right.
 
+## Feedback
+
+Each result can be marked correct or incorrect. The mark, the question and the SQL go to `logs/feedback.jsonl`, which stays on the server. Nothing is used until someone reviews it:
+
+```powershell
+python eval/promote.py
+```
+
+It shows each marked result. After a yes, a correct one becomes an example query in the prompt (`db/examples.jsonl`) and an incorrect one becomes an eval case with the right SQL (`eval/questions.jsonl`). The same question is never added to both. Restart the app to use new examples.
+
 ## API
 
 Streamlit does not use the API: it imports the pipeline in `src/askdb/` directly. The API offers the same pipeline to other clients.

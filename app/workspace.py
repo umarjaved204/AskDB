@@ -1,10 +1,11 @@
 """Query Workspace: ask a question and see the SQL, the guardrail checks and the result."""
 import logging
+from uuid import uuid4
 
 import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
-from askdb import pipeline
+from askdb import feedback, pipeline
 from askdb.config import HISTORY_ENTRIES, MAX_QUESTION_LENGTH
 from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
@@ -49,10 +50,33 @@ def restore(entry: history.Entry) -> None:
     """Show an earlier outcome again. Nothing is asked or run."""
     st.session_state.question = st.session_state.asked = entry.question
     st.session_state.edited, st.session_state.outcome = entry.edited, entry.outcome
+    st.session_state.run_id = entry.run_id
     if entry.edited is not None and isinstance(entry.outcome, Exception):
         open_editor(entry.edited)
     else:
         close_editor()
+
+
+def mark(correct: bool) -> None:
+    """Button callback: save whether the result on the page is correct."""
+    run_id, outcome = st.session_state.run_id, st.session_state.outcome
+    marks = st.session_state.setdefault("marks", {})
+    if marks.get(run_id) is correct:
+        return
+    edited = isinstance(outcome, pipeline.Edited)
+    try:
+        feedback.save(run_id, question=st.session_state.asked, sql=outcome.sql if edited else outcome.reply.sql,
+                      edited=edited, correct=correct)
+    except OSError:
+        log.exception("Feedback could not be saved")
+        st.session_state.mark_failed = True
+    else:
+        marks[run_id] = correct
+
+
+def ask_feedback(subject: str = "this result") -> None:
+    chosen = st.session_state.get("marks", {}).get(st.session_state.run_id)
+    results.feedback(subject, chosen, st.session_state.pop("mark_failed", False), mark)
 
 
 def get_outcome(question: str, edited: str | None) -> pipeline.Answer | pipeline.Edited | pipeline.Clarification | Exception:
@@ -95,6 +119,7 @@ def show(outcome: pipeline.Answer | pipeline.Edited | pipeline.Clarification | E
             results.explanation("You edited this SQL, so it has no explanation and no confidence score.")
             trust.warnings(outcome)
             results.table(outcome.data, outcome.seconds)
+            ask_feedback()
         case _:
             main, side = st.columns([19, 6])
             with main:
@@ -105,8 +130,10 @@ def show(outcome: pipeline.Answer | pipeline.Edited | pipeline.Clarification | E
                 trust.confidence(outcome.confidence)
             if outcome.second and outcome.second.difference:
                 results.two_tables(outcome.data, outcome.seconds, outcome.second)
+                ask_feedback("the first result (SQL v1)")
             else:
                 results.table(outcome.data, outcome.seconds)
+                ask_feedback()
 
 
 states.header("Query Workspace", "Ask questions about your database using natural language.")
@@ -135,7 +162,8 @@ if "asked" in st.session_state and "outcome" not in st.session_state:
             else "Checking that your SQL is safe, running it, then checking the result."):
         outcome = st.session_state.outcome = get_outcome(question, edited)
     entries = st.session_state.setdefault("history", [])
-    entries.append(history.Entry(question, edited, outcome))
+    st.session_state.run_id = uuid4().hex
+    entries.append(history.Entry(question, edited, outcome, st.session_state.run_id))
     del entries[:-HISTORY_ENTRIES]
     if edited is not None and not isinstance(outcome, Exception):
         close_editor()
