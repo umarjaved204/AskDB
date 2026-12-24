@@ -162,12 +162,27 @@ def test_oversized_queries_are_blocked_before_they_run(monkeypatch, fake_llm, sq
     monkeypatch.setattr(pipeline, "run_sql", lambda conn, sql: ran.append(sql) or run_sql(conn, sql))
     with pytest.raises(pipeline.QueryError, match="too much data"):
         pipeline.answer("anything")
-    assert all(sql.startswith(("SET LOCAL", "EXPLAIN (FORMAT JSON)")) for sql in ran)
+    assert all(sql.startswith(("SHOW", "SET LOCAL", "EXPLAIN (FORMAT JSON)")) for sql in ran)
     assert [entry["status"] for entry in audit_log()] == ["blocked"]
 
 
 # Endless, but the estimate is small, so only the timeout stops it.
 ENDLESS = "WITH RECURSIVE n AS (SELECT 1 AS i UNION ALL SELECT 1 FROM n) SELECT COUNT(*) FROM n"
+
+
+def test_a_writable_connection_is_blocked(monkeypatch, fake_llm):
+    fake_llm("SELECT 1 AS n")
+    run_sql = pipeline.run_sql
+
+    def writable(conn, sql):
+        if sql.startswith("SHOW"):
+            run_sql(conn, "ROLLBACK")
+            run_sql(conn, "BEGIN READ WRITE")
+        return run_sql(conn, sql)
+    monkeypatch.setattr(pipeline, "run_sql", writable)
+    with pytest.raises(pipeline.BlockedError, match="not read-only") as error:
+        pipeline.answer("anything")
+    assert {check.name: check.passed for check in error.value.guardrails}["scan"] is None
 
 
 def test_slow_queries_are_stopped(monkeypatch, fake_llm):

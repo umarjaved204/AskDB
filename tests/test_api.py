@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 
-from askdb import pipeline, ratelimit
+from askdb import config, pipeline, ratelimit
 from askdb.api import routes
 from askdb.api.main import app
 from askdb.config import HIDDEN_COLUMNS
@@ -45,6 +45,29 @@ def test_answer(fake_llm):
     assert body["result"] == {"columns": ["name"], "rows": [["AC/DC"]]}
     assert body["confidence"]["score"] == 70 and body["confidence"]["signals"]["syntax"] == 1
     assert (body["warnings"], body["back_translation"], body["second_version"]) == ([], None, None)
+
+
+CHECKS = ["statement", "names", "functions", "personal_columns", "nesting", "row_limit", "scan", "read_only"]
+
+
+def test_an_answer_lists_every_guardrail_check(monkeypatch, fake_llm):
+    fake_llm("SELECT 1 AS n")
+    assert ask().json()["guardrails"] == [{"name": name, "passed": True, "reason": ""} for name in CHECKS]
+    monkeypatch.setitem(config.GUARDRAILS, "scan", False)
+    assert ask().json()["guardrails"][6] == {"name": "scan", "passed": None, "reason": "Switched off."}
+
+
+@pytest.mark.parametrize("sql, passed", [
+    ("DROP TABLE artist", [False] + [None] * 7),
+    ("SELECT email FROM customer", [True, True, True, False, True, None, None, None]),
+    ("SELECT COUNT(*) FROM track a, track b, track c", [True] * 6 + [False, True]),
+])
+def test_a_blocked_query_lists_what_was_checked(fake_llm, sql, passed):
+    fake_llm(sql)
+    checks = ask().json()["guardrails"]
+    assert [check["name"] for check in checks] == CHECKS
+    assert [check["passed"] for check in checks] == passed
+    assert all(check["reason"] for check in checks if not check["passed"])
 
 
 def test_second_version_is_returned(monkeypatch, fake_llm):

@@ -20,7 +20,7 @@ from askdb.generate import SQLReply, generate_sql
 from askdb.guardrails.audit import record
 from askdb.guardrails.explain_cost import check_scan
 from askdb.guardrails.limits import limit_rows
-from askdb.guardrails.report import check_sql
+from askdb.guardrails.report import CheckResult, GuardrailReport, check_sql
 from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt, describe_schema
 from askdb.ratelimit import count_question
@@ -49,6 +49,10 @@ class BlockedError(QueryError):
 
     status = "blocked"
 
+    def __init__(self, message: str, guardrails: list[CheckResult]):
+        super().__init__(message)
+        self.guardrails = guardrails
+
 
 class LimitError(QueryError):
     """The questions for today are used up."""
@@ -71,6 +75,7 @@ class Answer(NamedTuple):
     warnings: list[str] | None  # from the sanity checks; None: not checked
     second: SecondVersion | None  # None: not compared, because it is off, failed or was blocked
     confidence: Confidence
+    guardrails: list[CheckResult]  # every check, in the order of a blocked query
 
 
 class Clarification(NamedTuple):
@@ -94,26 +99,39 @@ def to_records(data: pd.DataFrame) -> dict[str, list]:
     return {"columns": list(data.columns), "rows": [[plain(value) for value in row] for row in data.to_numpy()]}
 
 
-def _block_if(reason: str | None, question: str, sql: str, **tags) -> None:
-    if reason:
-        record("blocked", question, sql, reason=reason, **tags)
-        raise BlockedError(f"This query was blocked. {reason}")
+def _block_if_failed(checks: dict[str, CheckResult], question: str, sql: str, **tags) -> None:
+    report = GuardrailReport(list(checks.values()))
+    if not report.passed:
+        record("blocked", question, sql, reason=report.message, **tags)
+        raise BlockedError(f"This query was blocked. {report.message}", report.results)
 
 
 def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, str]],
-         source: str, session_id: str | None = None) -> tuple[str, pd.DataFrame, float, list[dict] | None]:
-    """Check the SQL and run it. Return the SQL that ran, its result, the seconds it took and its plan.
+         source: str, session_id: str | None = None,
+         ) -> tuple[str, pd.DataFrame, float, list[dict] | None, list[CheckResult]]:
+    """Check the SQL and run it. Return the SQL that ran, its result, the seconds it took, its plan and the checks.
     With a session id, the log line also keeps the first rows, for the history of that session."""
     tags = {"source": source} | ({"session_id": session_id} if session_id else {})
-    _block_if(check_sql(sql, schema).message, question, sql, **tags)
+    checks = {result.name: result for result in check_sql(sql, schema).results}
+    for name in ("row_limit", "scan", "read_only"):  # read_only has no off switch
+        checks[name] = CheckResult(name, None, "Not checked." if GUARDRAILS.get(name, True) else "Switched off.")
+    _block_if_failed(checks, question, sql, **tags)
     sql = limit_rows(sql)
+    if GUARDRAILS["row_limit"]:
+        checks["row_limit"] = CheckResult("row_limit", True)
     plan = None
     try:
+        read_only = run_sql(conn, "SHOW transaction_read_only").scalar_one() == "on"
+        checks["read_only"] = CheckResult(
+            "read_only", read_only, "" if read_only else "The database connection is not read-only.")
+        _block_if_failed(checks, question, sql, **tags)
         if GUARDRAILS["timeout"]:
             run_sql(conn, f"SET LOCAL statement_timeout = {int(QUERY_TIMEOUT_SECONDS * 1000)}")  # milliseconds
         if GUARDRAILS["scan"]:
             plan = run_sql(conn, f"EXPLAIN (FORMAT JSON) {sql}").scalar_one()
-            _block_if(check_scan(plan), question, sql, **tags)
+            reason = check_scan(plan)
+            checks["scan"] = CheckResult("scan", reason is None, reason or "")
+            _block_if_failed(checks, question, sql, **tags)
         start = perf_counter()
         result = run_sql(conn, sql)
         rows = [tuple(row) for row in result]
@@ -130,7 +148,7 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
     if session_id:
         tags["result"] = to_records(data.head(HISTORY_ROWS))
     record("ran", question, sql, rows=len(rows), seconds=round(seconds, 4), **tags)
-    return sql, data, seconds, plan
+    return sql, data, seconds, plan, list(checks.values())
 
 
 def _ask_second(system: str, question: str, first: SQLReply, data: pd.DataFrame,
@@ -142,7 +160,7 @@ def _ask_second(system: str, question: str, first: SQLReply, data: pd.DataFrame,
         if not reply.answerable:
             return SecondVersion(reply.sql, None, "A second model says that this database cannot answer the question.")
         with connect() as conn:
-            sql, second, _, _ = _run(conn, question, reply.sql, schema, "second_version")
+            sql, second, *_ = _run(conn, question, reply.sql, schema, "second_version")
         difference = find_difference(data, second)
     except Exception:
         log.exception("Multi-query validation failed")
@@ -181,14 +199,15 @@ def answer(question: str, session_id: str | None = None) -> Answer | Clarificati
             return Clarification([f"{question} (meaning: {text})" for text in reply.interpretations])
         full_schema = get_schema(conn, include_hidden=True)
         generated_sql = reply.sql  # without the added row limit, which is not part of the question
-        reply.sql, data, seconds, plan = _run(conn, question, reply.sql, full_schema, "question", session_id)
+        reply.sql, data, seconds, plan, guardrails = _run(
+            conn, question, reply.sql, full_schema, "question", session_id)
         warnings = check_result(conn, generated_sql, data, full_schema)
     # After the connection is closed: the other LLM calls should not hold a transaction open.
     back_translation = back_translate(question, generated_sql, describe_schema(*context))
     second = _ask_second(system, question, reply, data, full_schema) if MULTI_QUERY else None
     confidence = score_confidence(generated_sql, full_schema, context[0], back_translation, warnings,
                                   None if second is None else second.difference is None)
-    return Answer(reply, data, seconds, plan, back_translation, warnings, second, confidence)
+    return Answer(reply, data, seconds, plan, back_translation, warnings, second, confidence, guardrails)
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline

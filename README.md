@@ -6,6 +6,14 @@ Work in progress. See [PLAN.md](PLAN.md).
 
 Sample data: [Chinook database](https://github.com/lerocha/chinook-database) v1.4.5.
 
+## App
+
+```powershell
+python -m streamlit run app/streamlit_app.py
+```
+
+Run it from the project folder, so that Streamlit finds the theme in `.streamlit/`. The light or dark theme follows the system, or the setting in the menu at the top right.
+
 ## API
 
 Streamlit does not use the API: it imports the pipeline in `src/askdb/` directly. The API offers the same pipeline to other clients.
@@ -18,7 +26,7 @@ Try it at http://127.0.0.1:8000/docs.
 
 | Endpoint | Returns |
 |---|---|
-| `POST /v1/query` | SQL, result, confidence and warnings, or the possible meanings of an ambiguous question |
+| `POST /v1/query` | SQL, result, confidence, warnings and guardrail checks, or the possible meanings of an ambiguous question |
 | `GET /v1/schema` | Tables, columns and joins, without personal columns |
 | `GET /v1/history` | The latest 50 queries of one session, with the first 50 rows of each result |
 
