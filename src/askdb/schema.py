@@ -29,6 +29,12 @@ def get_foreign_keys(conn: Connection) -> list[tuple[str, str, str, str]]:
     ]
 
 
+def get_primary_keys(conn: Connection) -> dict[str, set[str]]:
+    """Return {table: key columns}. Foreign keys point to these, so a join on them finds at most one row."""
+    keys = inspect(conn).get_multi_pk_constraint()
+    return {table: set(key["constrained_columns"]) for (_, table), key in keys.items()}
+
+
 def get_sample_values(conn: Connection) -> dict[str, list[str]]:
     """Return {"table.column": every distinct value} for the columns in SAMPLE_COLUMNS."""
     return {
