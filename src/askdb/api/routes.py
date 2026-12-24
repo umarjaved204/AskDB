@@ -40,6 +40,7 @@ def query(body: Question, session_id: SessionId) -> dict:
                        "signals": result.confidence.signals},
         "back_translation": check and check._asdict(),
         "warnings": result.warnings,
+        "guardrails": [check._asdict() for check in result.guardrails],
         "second_version": second and {
             "sql": second.sql, "difference": second.difference,
             "result": None if second.data is None else to_records(second.data),

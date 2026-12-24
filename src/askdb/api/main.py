@@ -1,4 +1,5 @@
-"""FastAPI app. Every error is {"status", "message"}, with details only in the server log."""
+"""FastAPI app. Every error is {"status", "message"}, with details only in the server log.
+A blocked query also has "guardrails": the result of each check."""
 import logging
 
 from fastapi import FastAPI, Request
@@ -17,13 +18,16 @@ app = FastAPI(title="AskDB")
 app.include_router(router)
 
 
-def _error(code: int, status: str, message: str) -> JSONResponse:
-    return JSONResponse({"status": status, "message": message}, code)
+def _error(code: int, status: str, message: str, **fields) -> JSONResponse:
+    return JSONResponse({"status": status, "message": message, **fields}, code)
 
 
 @app.exception_handler(QueryError)
 def query_error(request: Request, error: QueryError) -> JSONResponse:
-    return _error(HTTP_CODES[type(error)], error.status, str(error))
+    fields = {}
+    if isinstance(error, BlockedError):
+        fields["guardrails"] = [check._asdict() for check in error.guardrails]
+    return _error(HTTP_CODES[type(error)], error.status, str(error), **fields)
 
 
 @app.exception_handler(LLMError)

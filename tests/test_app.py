@@ -1,0 +1,155 @@
+"""UI tests with Streamlit's own test tool. The pipeline is replaced with a fake, so no LLM is asked."""
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+from markdown_it import MarkdownIt
+from streamlit.testing.v1 import AppTest
+
+from askdb import pipeline
+from askdb.generate import SQLReply
+from askdb.guardrails.report import CheckResult
+from askdb.llm import LLMError
+from askdb.validation.confidence import Confidence
+
+ROOT = Path(__file__).parents[1]
+NAMES = ["statement", "names", "functions", "personal_columns", "nesting", "row_limit", "scan", "read_only"]
+PASSED = [CheckResult(name, True) for name in NAMES]
+BLOCKED = [CheckResult("statement", False, "Only queries that read data are allowed."),
+           *(CheckResult(name, None, "Not checked.") for name in NAMES[1:])]
+ATTACK = '<script>alert(1)</script><img src=x onerror=alert(1)> ![x](https://example.com/x.png) [y](https://example.com)'
+
+
+def answered(rows=((1, "AC/DC"),), columns=("id", "name"), sql="SELECT 1", explanation="Why"):
+    reply = SQLReply(answerable=True, interpretations=[], sql=sql, explanation=explanation, confidence=0.9,
+                     tables=[], columns=[])
+    return pipeline.Answer(reply, pd.DataFrame(list(rows), columns=list(columns), dtype=object), 0.01, None, None, [],
+                           None, Confidence(100, {}), PASSED)
+
+
+@pytest.fixture
+def ask(monkeypatch):
+    """Start the app, ask a question and return the page. An exception as outcome is raised."""
+    def run(outcome, question="Who?"):
+        asked = []
+
+        def answer(text):
+            asked.append(text)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+        monkeypatch.setattr(pipeline, "answer", answer)
+        app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=30).run()
+        app.text_input(key="question").set_value(question)
+        next(button for button in app.button if button.label == "Run Query").click()
+        app.run()
+        assert not app.exception
+        app.asked = asked
+        return app
+    return run
+
+
+def texts(app):
+    return "\n".join(item.value for kind in ("markdown", "caption", "info", "warning", "error") for item in app.get(kind))
+
+
+def button(app, label):
+    return next(item for item in app.button if item.label == label)
+
+
+def test_answer(ask):
+    app = ask(answered())
+    assert app.asked == ["Who?"]
+    assert app.code[0].value == "SELECT 1"
+    assert app.dataframe[0].value.to_numpy().tolist() == [[1, "AC/DC"]]
+    assert "8 / 8 passed" in texts(app) and "Safe to execute" in texts(app)
+
+
+def test_a_rerun_does_not_ask_again(ask):
+    app = ask(answered())
+    app.run()
+    assert app.asked == ["Who?"] and app.dataframe
+
+
+def test_no_rows(ask):
+    app = ask(answered(rows=()))
+    assert "No rows match" in texts(app) and not app.dataframe
+
+
+def test_blocked_shows_what_was_not_checked(ask):
+    app = ask(pipeline.BlockedError("This query was blocked.", BLOCKED))
+    assert "Query Blocked" in texts(app) and "Only queries that read data are allowed" in texts(app).replace("\\", "")
+    assert texts(app).count(":gray-badge[Not checked]") == 7
+    assert "Safe to execute" not in texts(app) and "green-badge[Passed]" not in texts(app)
+
+
+def test_clarification_asks_the_chosen_question(ask):
+    app = ask(pipeline.Clarification(["Best? (meaning: most spent)", "Best? (meaning: most orders)"]))
+    app.button(key="meaning-1").click().run()
+    assert app.asked == ["Who?", "Best? (meaning: most orders)"]
+    assert app.text_input(key="question").value == "Best? (meaning: most orders)"
+
+
+@pytest.mark.parametrize("problem, retry", [
+    (LLMError("The AI service is unavailable right now."), True),
+    (pipeline.UnavailableError("The database is unavailable right now."), True),
+    (pipeline.LimitError("The daily limit is reached."), False),
+    (pipeline.InvalidQuestionError("Please type a question."), False),
+    (pipeline.QueryError("This database cannot answer that."), False),
+])
+def test_errors(ask, problem, retry):
+    app = ask(problem)
+    assert str(problem).rstrip(".") in texts(app).replace("\\", "")
+    assert ("Try again" in [item.label for item in app.button]) == retry
+    if retry:
+        button(app, "Try again").click().run()
+        assert app.asked == ["Who?", "Who?"]
+
+
+def test_unexpected_errors_hide_the_details(ask):
+    app = ask(RuntimeError("secret_detail"))
+    assert "Something went wrong" in texts(app) and "secret_detail" not in str(app)
+
+
+def test_examples_are_verified_questions(ask):
+    fixture = json.loads((ROOT / "tests/fixtures/phase1_queries.json").read_text(encoding="utf-8"))
+    expects = {query["question"]: query["expects"] for query in fixture if query["verified_by_user"]}
+    app = ask(answered())
+    for label, expected in {"Top genres": "rows", "Top customers": "clarification", "Best month of 2023": "rows",
+                            "Order value by country": "rows"}.items():
+        button(app, label).click().run()
+        assert expects[app.asked[-1]] == expected
+
+
+def assert_plain(markdown):
+    """As Markdown, the text is one paragraph of text, with no HTML, image or link, and reads as it was written."""
+    [inline] = [token for token in MarkdownIt().parse(markdown) if token.type == "inline"]
+    assert {token.type for token in inline.children} <= {"text", "text_special"}
+    assert "".join(token.content for token in inline.children) == ATTACK
+
+
+def test_untrusted_text_is_shown_as_plain_text(ask):
+    app = ask(answered(rows=[(ATTACK, 1)], columns=[ATTACK, "n"], sql=f"SELECT '{ATTACK}'", explanation=ATTACK), ATTACK)
+    assert app.text_input(key="question").value == ATTACK  # an input holds text only
+    assert app.dataframe[0].value.iloc[0, 0] == ATTACK  # a grid cell too
+    assert app.code[0].value == f"SELECT '{ATTACK}'"
+    assert app.text[0].value == ATTACK  # st.text reads neither HTML nor Markdown
+    assert "script" not in "\n".join(item.value for item in [*app.markdown, *app.caption])
+    app = ask(pipeline.Clarification([ATTACK, "Other"]), ATTACK)
+    assert_plain(app.button(key="meaning-0").label)
+    assert "script" not in texts(app)
+
+
+def test_the_app_never_renders_custom_html():
+    for file in (ROOT / "app").rglob("*.py"):
+        code = file.read_text(encoding="utf-8")
+        assert "unsafe_allow" not in code and "components.v1" not in code
+        assert code.count("st.html(") == code.count('st.html(APP / "style.css")')
+
+
+def test_repeated_column_names_and_numbers(ask):
+    app = ask(answered(rows=[(2, None, 1.5), (10, 3, 2)], columns=["n", "n", "n (2)"]))
+    shown = app.dataframe[0].value
+    assert list(shown.columns) == ["n", "n (2)", "n (2) (2)"]
+    assert [str(kind) for kind in shown.dtypes][:2] == ["Int64", "Int64"]
