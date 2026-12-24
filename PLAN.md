@@ -58,10 +58,10 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history` (own session only, with the first 50 rows of each result). Question length cap and `MAX_QUESTIONS_PER_DAY`, both in the pipeline
   - [x] 4.1.1 LLM cache for development: `LLM_CACHE=1` in `.env` reuses earlier replies, for every LLM call. Off by default
   - **Frontend starts at 4.2.** Before building it, tell the user that this milestone is the start of the frontend, and wait for "go".
-  - [ ] 4.2 Streamlit, following `docs/design/` and the design reference in `CLAUDE.md`. Untrusted text (question, SQL, explanation, warnings, result cells) is never rendered as HTML or Markdown. Each part ends with a list of known differences from the images, including phone width and dark mode, for a screenshot comparison
+  - [x] 4.2 Streamlit, following `docs/design/` and the design reference in `CLAUDE.md`. Untrusted text (question, SQL, explanation, warnings, result cells) is never rendered as HTML or Markdown. Each part ends with a list of known differences from the images, including phone width and dark mode, for a screenshot comparison
     - [x] 4.2.1 Ask: theme, sidebar, database status, question, example questions from the verified 1.5 set, SQL, explanation, sortable results with CSV export, guardrail card with 8 checks, clarification, all five states. The API returns the same checks in a new `guardrails` field
     - [x] 4.2.2 Trust: confidence breakdown, warnings, both results side by side when the models disagree
-    - [ ] 4.2.3 Schema Explorer and Evaluation ("No evaluation run yet") in place of the empty placeholder pages; finish at phone width and in dark mode
+    - [x] 4.2.3 Schema Explorer and Evaluation ("No evaluation run yet") in place of the empty placeholder pages; finish at phone width and in dark mode
   - [ ] 4.3 Editable SQL with rerun, and session history. Edited SQL goes through all guardrails and the sanity checks, is labelled "Edited by you", and gets no confidence score
   - [ ] 4.4 Feedback: mark a result correct or incorrect. After a manual review, a small script promotes entries: incorrect ones become eval cases, correct ones become example queries. Nothing is copied automatically
 - [ ] **5. Evaluation suite.**

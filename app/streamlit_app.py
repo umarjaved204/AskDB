@@ -13,9 +13,12 @@ st.set_page_config(page_title="AskDB", page_icon=":material/database:", layout="
                    initial_sidebar_state=228)  # width in pixels
 st.html(APP / "style.css")
 
-workspace = st.Page(APP / "workspace.py", title="Query Workspace", icon=":material/terminal:", default=True)
-page = st.navigation([workspace], position="hidden")
-
+PAGES = [
+    st.Page(APP / "workspace.py", title="Query Workspace", icon=":material/terminal:", default=True),
+    st.Page(APP / "schema_explorer.py", title="Schema Explorer", icon=":material/table:", url_path="schema"),
+    st.Page(APP / "evaluation.py", title="Evaluation", icon=":material/bar_chart:", url_path="evaluation"),
+]
+page = st.navigation(PAGES, position="hidden")
 
 
 @st.dialog("About AskDB")
@@ -31,11 +34,9 @@ with st.sidebar:
         with st.container(gap=None):
             st.subheader("AskDB", anchor=False)
             st.caption("Natural Language to SQL")
-    with st.container(key="nav"):
-        st.page_link(workspace)
-    # shortcut: these two are switched off, until milestone 4.2.3 builds the pages
-    st.button("Schema Explorer", icon=":material/table:", type="tertiary", disabled=True, key="nav-schema")
-    st.button("Evaluation", icon=":material/bar_chart:", type="tertiary", disabled=True, key="nav-evaluation")
+    for number, link in enumerate(PAGES):
+        with st.container(key="nav-current" if link.title == page.title else f"nav-{number}"):
+            st.page_link(link)
     with st.container(key="database"):
         st.caption("Database")
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", wrap=False):
