@@ -26,6 +26,12 @@ QUERY_TIMEOUT_SECONDS = 5
 
 MAX_NULL_SHARE = 0.5  # a result column with more empty values than this gives a warning
 
+# Confidence score. The weights of missing signals are shared out over the others.
+CONFIDENCE_WEIGHTS = {"back_translation": 35, "multi_query": 25, "sanity": 20, "schema_coverage": 15, "syntax": 5}
+DIFFERENT_CAP = 40  # highest score when the SQL answers a different question
+NOT_CHECKED_CAP = 70  # highest score when back-translation failed
+LOW_CONFIDENCE = 60  # a score below this gives a warning
+
 AUDIT_LOG = Path(__file__).parents[2] / "logs" / "queries.jsonl"  # every run and block; gitignored
 
 # Functions that generated SQL may not call, in lower case.

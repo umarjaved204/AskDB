@@ -51,7 +51,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   Done when: a deliberately wrong translation gets a low score and a visible warning.
   - [x] 3.1 Back-translation: what question does this SQL answer, compared with the original by an LLM judge (same, partly, different). Embedding similarity cannot tell "most" from "fewest"
   - [x] 3.2 Result sanity checks: aggregates, magnitudes, date ranges, NULL-heavy columns (skipped when the query filters on `IS NULL`). The verified 1.5 queries raise no warnings
-  - [ ] 3.3 Confidence score from five weights: back-translation 35, multi-query 25, sanity 20, schema coverage 15, syntax 5. A signal that is missing or off is left out and the rest rescaled to 100. Different meaning caps the score at 40, back-translation not checked at 70; below 60 warns
+  - [x] 3.3 Confidence score from five weights: back-translation 35, multi-query 25, sanity 20, schema coverage 15, syntax 5. A signal that is missing or off is left out and the rest rescaled to 100. Different meaning caps the score at 40, back-translation not checked at 70; below 60 warns
   - [ ] 3.4 Multi-query validation (required, built last): two independent SQL versions, both through the guardrails, run and compared. On/off setting in `config.py`. A disagreement exposes both results with a short explanation for phase 4 to display
 - [ ] **4. Query interface.**
   Done when: a user can ask, inspect, edit, rerun and give feedback from the UI.

@@ -1,4 +1,4 @@
-"""Question to SQL to guardrails to run to sanity checks and back-translation to result."""
+"""Question to SQL to guardrails to run to sanity checks and back-translation to result with a confidence score."""
 import logging
 from time import perf_counter
 from typing import NamedTuple
@@ -19,6 +19,7 @@ from askdb.prompts import build_system_prompt, describe_schema
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 from askdb.schema_filter import filter_schema
 from askdb.validation.backtranslate import BackTranslation, back_translate
+from askdb.validation.confidence import Confidence, score_confidence
 from askdb.validation.sanity import check_result
 
 log = logging.getLogger(__name__)
@@ -35,6 +36,7 @@ class Answer(NamedTuple):
     plan: list[dict] | None  # EXPLAIN (FORMAT JSON) output; None when the scan rule is off
     back_translation: BackTranslation | None  # None: not checked, because the LLM failed
     warnings: list[str] | None  # from the sanity checks; None: not checked
+    confidence: Confidence
 
 
 class Clarification(NamedTuple):
@@ -96,7 +98,8 @@ def answer(question: str) -> Answer | Clarification:
         warnings = check_result(conn, generated_sql, data, full_schema)
     # After the connection is closed: two more LLM calls should not hold a transaction open.
     back_translation = back_translate(question, generated_sql, describe_schema(*context))
-    return Answer(reply, data, seconds, plan, back_translation, warnings)
+    confidence = score_confidence(generated_sql, full_schema, context[0], back_translation, warnings)
+    return Answer(reply, data, seconds, plan, back_translation, warnings, confidence)
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
@@ -117,7 +120,12 @@ if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
             continue
         reply = result.reply
         print(f"\n{reply.sql}\n\n{reply.explanation}")
-        print(f"Confidence: {reply.confidence:.0%} (the model's own estimate)")
+        confidence = result.confidence
+        print(f"Confidence: {confidence.score} of 100 (the model's own estimate: {reply.confidence:.0%})")
+        for name, signal in confidence.signals.items():
+            print(f"  {name.replace('_', ' ')}: {'not checked' if signal is None else f'{signal:.0%}'}")
+        if confidence.low:
+            print("WARNING: low confidence. This result may not answer your question.")
         if check := result.back_translation:
             print(f"The SQL answers: {check.question}")
             if check.verdict != "same":
