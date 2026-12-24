@@ -14,6 +14,12 @@ def temporary_audit_log(monkeypatch, tmp_path):
 
 
 @pytest.fixture(autouse=True)
+def no_llm_cache(monkeypatch):
+    """Off, even when the local .env switches it on."""
+    monkeypatch.delenv("LLM_CACHE", raising=False)
+
+
+@pytest.fixture(autouse=True)
 def no_live_back_translation(monkeypatch):
     """Every answered question is checked by an LLM, so without this the pipeline tests would call it."""
     def unavailable(*args):

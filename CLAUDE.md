@@ -23,3 +23,10 @@ PLAN.md is the source of truth for scope.
 - After each milestone, 3-5 lines: what exists, how to run it, what to check, git commands.
 - Phase 2: write tests first from the attack cases, then the checks.
 - Phase 4: follow the user's design brief. Build every state: loading, empty, success, error, blocked.
+
+## DESIGN REFERENCE (applies from milestone 4.2)
+Images in docs/design/: master-reference.png (overall look: sidebar, header, cards, badges, spacing; reproduce faithfully), states-poster.png (layout of each state: success, low confidence with two results, loading, empty, blocked, personal-data blocked, clarification, error, schema, evaluation), dark-mobile-reference.png (dark mode, phone width, 7-check guardrail card).
+All numbers, names, SQL and text in the images are MOCK-UPS. Never copy them as data. Everything shown comes from the real pipeline. The real confidence breakdown always sums to the score.
+Priority: images decide appearance; PLAN.md decides content and behaviour; security, privacy and accuracy rules win over both.
+Not shown in the images, build in the same style: an Edit SQL button making the SQL editable with a Run edited SQL button; an Edited by you label with no confidence score after an edited run; a session history panel with status chips (Answered, Blocked, Error, Edited by you, Clarification). Not-checked guardrail items use a neutral grey icon, never a green check. The Evaluation page shows No evaluation run yet until real results exist. Use one theme only (follow Streamlit's), not two toggles.
+Tokens: background #F5F7FA, panel #FFFFFF, border #E3E8EF, text #1F2937, primary #356AE6, success #168C53, warning #F59E0B (dark text on it), danger #D64545. Fonts: Inter (UI), JetBrains Mono (code). 4px spacing grid. Radius 8/10/12px.

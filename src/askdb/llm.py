@@ -1,4 +1,6 @@
 """Groq client with Gemini fallback. Replies are validated against a pydantic model."""
+import hashlib
+import json
 import logging
 import os
 
@@ -8,7 +10,7 @@ from dotenv import load_dotenv
 from google import genai
 from pydantic import BaseModel
 
-from askdb.config import GEMINI_MODEL, GROQ_MODEL, LLM_RETRIES, LLM_TIMEOUT_SECONDS
+from askdb.config import GEMINI_MODEL, GROQ_MODEL, LLM_CACHE_DIR, LLM_RETRIES, LLM_TIMEOUT_SECONDS
 
 load_dotenv()
 log = logging.getLogger(__name__)
@@ -50,13 +52,31 @@ def ask_gemini[T: BaseModel](system: str, question: str, reply_type: type[T]) ->
     )
 
 
+def _ask_cached[T: BaseModel](ask, system: str, question: str, reply_type: type[T]) -> T:
+    """Reuse the reply to an identical request. Any change to the prompt, models or reply fields asks again."""
+    if os.getenv("LLM_CACHE") != "1":
+        return ask(system, question, reply_type)
+    key = json.dumps([ask.__name__, GROQ_MODEL, GEMINI_MODEL, system, question, reply_type.model_json_schema()])
+    file = LLM_CACHE_DIR / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
+    try:
+        return reply_type.model_validate_json(file.read_bytes())
+    except (OSError, ValueError):  # not cached yet, or a damaged file
+        reply = ask(system, question, reply_type)
+    try:
+        LLM_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        file.write_text(reply.model_dump_json(), encoding="utf-8")
+    except OSError:
+        log.exception("Could not write the LLM cache")
+    return reply
+
+
 def ask_llm[T: BaseModel](system: str, question: str, reply_type: type[T], skip: str = "") -> T:
     """Return a valid reply from the first provider that gives one. Skip names the provider not to ask."""
     for ask in (ask_groq, ask_gemini):
         if ask.__name__ == skip:
             continue
         try:
-            reply = ask(system, question, reply_type)
+            reply = _ask_cached(ask, system, question, reply_type)
             reply._provider = ask.__name__
             return reply
         except Exception:  # any provider failure means: try the next one
