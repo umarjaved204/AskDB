@@ -50,11 +50,15 @@ def ask_gemini[T: BaseModel](system: str, question: str, reply_type: type[T]) ->
     )
 
 
-def ask_llm[T: BaseModel](system: str, question: str, reply_type: type[T]) -> T:
-    """Return a valid reply from the first provider that gives one."""
+def ask_llm[T: BaseModel](system: str, question: str, reply_type: type[T], skip: str = "") -> T:
+    """Return a valid reply from the first provider that gives one. Skip names the provider not to ask."""
     for ask in (ask_groq, ask_gemini):
+        if ask.__name__ == skip:
+            continue
         try:
-            return ask(system, question, reply_type)
+            reply = ask(system, question, reply_type)
+            reply._provider = ask.__name__
+            return reply
         except Exception:  # any provider failure means: try the next one
             log.exception("%s failed", ask.__name__)
     raise LLMError("The AI service is unavailable right now. Please try again in a minute.")

@@ -9,9 +9,9 @@ from askdb.validation.confidence import score_confidence
 SCHEMA = {"artist": {}, "album": {}}
 
 
-def score(verdict, warnings, sql="SELECT name FROM artist", shown=SCHEMA):
+def score(verdict, warnings, sql="SELECT name FROM artist", shown=SCHEMA, agrees=None):
     checked = BackTranslation("What?", verdict, []) if verdict else None
-    return score_confidence(sql, SCHEMA, shown, checked, warnings)
+    return score_confidence(sql, SCHEMA, shown, checked, warnings, agrees)
 
 
 @pytest.mark.parametrize("verdict, warnings, expected, low", [
@@ -30,6 +30,13 @@ def score(verdict, warnings, sql="SELECT name FROM artist", shown=SCHEMA):
 def test_score(verdict, warnings, expected, low):
     result = score(verdict, warnings)
     assert (result.score, result.low) == (expected, low)
+
+
+@pytest.mark.parametrize("verdict, agrees, expected", [
+    ("same", True, 100), ("same", False, 75), ("partly", False, 57), ("different", True, 40),
+])
+def test_a_second_version_counts_for_25(verdict, agrees, expected):
+    assert score(verdict, [], agrees=agrees).score == expected
 
 
 @pytest.mark.parametrize("sql, expected", [
