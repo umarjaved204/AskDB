@@ -56,6 +56,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
 - [ ] **4. Query interface.**
   Done when: a user can ask, inspect, edit, rerun and give feedback from the UI.
   - [ ] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history`
+  - **Frontend starts at 4.2.** Before building it, tell the user that this milestone is the start of the frontend, and wait for "go".
   - [ ] 4.2 Streamlit: question, editable SQL, sortable results, confidence breakdown, history. Edited SQL goes through the same guardrails
   - [ ] 4.3 Stretch: feedback loop. Incorrect results become eval cases, correct ones become example queries
 - [ ] **5. Evaluation suite.**
