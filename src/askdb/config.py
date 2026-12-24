@@ -34,7 +34,13 @@ DIFFERENT_CAP = 40  # highest score when the SQL answers a different question
 NOT_CHECKED_CAP = 70  # highest score when back-translation failed
 LOW_CONFIDENCE = 60  # a score below this gives a warning
 
-AUDIT_LOG = Path(__file__).parents[2] / "logs" / "queries.jsonl"  # every run and block; gitignored
+MAX_QUESTION_LENGTH = 500  # characters
+MAX_QUESTIONS_PER_DAY = 100  # all users together, by UTC day; one question makes about 4 LLM calls
+
+LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored
+AUDIT_LOG = LOG_DIR / "queries.jsonl"  # every run and block
+HISTORY_ENTRIES = 50  # newest questions of one session
+HISTORY_ROWS = 50  # result rows kept with each of them
 
 # Functions that generated SQL may not call, in lower case.
 DENIED_FUNCTIONS = {"set_config", "current_setting", "nextval", "setval", "ts_stat", "ts_rewrite"}
