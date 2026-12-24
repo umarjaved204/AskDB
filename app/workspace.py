@@ -7,7 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from askdb import pipeline
 from askdb.config import MAX_QUESTION_LENGTH
 from askdb.llm import LLMError
-from components import checklist, results, states
+from components import checklist, results, states, trust
 
 log = logging.getLogger(__name__)
 
@@ -50,13 +50,21 @@ def show(outcome: pipeline.Answer | pipeline.Clarification | Exception) -> None:
         case Exception():
             states.error(outcome, ask)
         case _:
-            left, right = st.columns([8, 7])
-            with left:
-                results.sql(outcome.reply.sql)
-            with right:
-                checklist.guardrails(outcome.guardrails)
-            results.explanation(outcome.reply.explanation)
-            results.table(outcome.data, outcome.seconds)
+            main, side = st.columns([19, 6])
+            with main:
+                left, right = st.columns([8, 7])
+                with left:
+                    results.sql(outcome.reply.sql)
+                with right:
+                    checklist.guardrails(outcome.guardrails)
+                results.explanation(outcome.reply.explanation)
+                trust.warnings(outcome)
+            with side:
+                trust.confidence(outcome.confidence)
+            if outcome.second and outcome.second.difference:
+                results.two_tables(outcome.data, outcome.seconds, outcome.second)
+            else:
+                results.table(outcome.data, outcome.seconds)
 
 
 with st.container(key="head"):

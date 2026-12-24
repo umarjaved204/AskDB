@@ -11,7 +11,9 @@ from askdb import pipeline
 from askdb.generate import SQLReply
 from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
+from askdb.validation.backtranslate import BackTranslation
 from askdb.validation.confidence import Confidence
+from askdb.validation.multi_query import SecondVersion
 
 ROOT = Path(__file__).parents[1]
 NAMES = ["statement", "names", "functions", "personal_columns", "nesting", "row_limit", "scan", "read_only"]
@@ -21,11 +23,15 @@ BLOCKED = [CheckResult("statement", False, "Only queries that read data are allo
 ATTACK = '<script>alert(1)</script><img src=x onerror=alert(1)> ![x](https://example.com/x.png) [y](https://example.com)'
 
 
-def answered(rows=((1, "AC/DC"),), columns=("id", "name"), sql="SELECT 1", explanation="Why"):
+GOOD = Confidence(100, {"back_translation": 1.0, "multi_query": 1.0, "sanity": 1.0, "schema_coverage": 1.0, "syntax": 1.0})
+
+
+def answered(rows=((1, "AC/DC"),), columns=("id", "name"), sql="SELECT 1", explanation="Why", meaning=None,
+             warnings=(), second=None, confidence=GOOD):
     reply = SQLReply(answerable=True, interpretations=[], sql=sql, explanation=explanation, confidence=0.9,
                      tables=[], columns=[])
-    return pipeline.Answer(reply, pd.DataFrame(list(rows), columns=list(columns), dtype=object), 0.01, None, None, [],
-                           None, Confidence(100, {}), PASSED)
+    return pipeline.Answer(reply, pd.DataFrame(list(rows), columns=list(columns), dtype=object), 0.01, None, meaning,
+                           list(warnings), second, confidence, PASSED)
 
 
 @pytest.fixture
@@ -139,6 +145,52 @@ def test_untrusted_text_is_shown_as_plain_text(ask):
     app = ask(pipeline.Clarification([ATTACK, "Other"]), ATTACK)
     assert_plain(app.button(key="meaning-0").label)
     assert "script" not in texts(app)
+
+
+def test_untrusted_text_in_warnings_and_the_second_version(ask):
+    app = ask(answered(meaning=BackTranslation(ATTACK, "different", [ATTACK]), warnings=[ATTACK],
+                       second=SecondVersion(ATTACK, pd.DataFrame([[ATTACK]], columns=["name"]), ATTACK)))
+    assert "script" not in texts(app)  # nothing of it is read as Markdown
+    assert sum(ATTACK in item.value for item in app.text) == 3
+    assert app.dataframe[1].value.iloc[0, 0] == ATTACK and app.code[1].value == ATTACK
+
+
+def test_a_good_answer_has_no_warnings(ask):
+    app = ask(answered(meaning=BackTranslation("Who?", "same", [])))
+    assert "100 / :green[100]" in texts(app) and "35/35" in texts(app) and "25/25" in texts(app)
+    assert "onfidence:" not in texts(app) and "Warning:" not in texts(app) and "SQL v2" not in texts(app)
+
+
+def test_low_confidence_warns_and_shows_the_result(ask):
+    signals = {"back_translation": 0.0, "multi_query": 1.0, "sanity": 0.5, "schema_coverage": 1.0, "syntax": 1.0}
+    app = ask(answered(meaning=BackTranslation("Who sold the fewest?", "different", ["Fewest instead of most"]),
+                       warnings=["Values are counted twice."], confidence=Confidence(40, signals)))
+    assert "40 / :orange[100]" in texts(app) and "Low confidence:" in texts(app)
+    assert all(text in texts(app) for text in ("0/35", "25/25", "10/20", "15/15", "5/5", "−15"))  # 55, capped at 40
+    shown = [item.value for item in app.text]
+    assert "The SQL answers: Who sold the fewest? Fewest instead of most" in shown
+    assert "Values are counted twice." in shown
+    assert app.dataframe
+
+
+def test_signals_that_were_not_checked(ask):
+    signals = {"back_translation": None, "multi_query": None, "sanity": 1.0, "schema_coverage": 1.0, "syntax": 1.0}
+    app = ask(answered(confidence=Confidence(70, signals)))
+    assert texts(app).count(":gray-badge[Not checked]") == 2
+    assert "Meaning not checked" in texts(app) and "−30" in texts(app)
+
+
+@pytest.mark.parametrize("data, tables", [(pd.DataFrame({"name": ["Queen"]}), 2), (None, 1)])
+def test_both_results_are_shown_when_the_models_disagree(ask, data, tables):
+    app = ask(answered(second=SecondVersion("SELECT 2", data, "Different values.")))
+    assert "Result (SQL v1)" in texts(app) and "Result (SQL v2)" in texts(app)
+    assert "Different values." in [item.value for item in app.text]
+    assert len(app.dataframe) == tables
+
+
+def test_one_result_is_shown_when_the_models_agree(ask):
+    app = ask(answered(second=SecondVersion("SELECT 2", pd.DataFrame({"n": [1]}), None)))
+    assert len(app.dataframe) == 1 and "SQL v2" not in texts(app)
 
 
 def test_the_app_never_renders_custom_html():

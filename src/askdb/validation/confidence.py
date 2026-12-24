@@ -19,6 +19,49 @@ class Confidence(NamedTuple):
         return self.score < LOW_CONFIDENCE
 
 
+class Part(NamedTuple):
+    """One line of the breakdown. Points and maximum are None when the signal was not checked."""
+
+    name: str
+    points: int | None
+    maximum: int | None
+
+
+def _uncapped(signals: dict[str, float | None]) -> float:
+    present = {name: value for name, value in signals.items() if value is not None}
+    return 100 * (sum(CONFIDENCE_WEIGHTS[name] * value for name, value in present.items())
+                  / sum(CONFIDENCE_WEIGHTS[name] for name in present))
+
+
+def _whole(values: dict[str, float], total: int) -> dict[str, int]:
+    """Round to whole numbers that add up to the total: the largest fractions are rounded up."""
+    rounded = {name: int(value) for name, value in values.items()}
+    by_fraction = sorted(values, key=lambda name: rounded[name] - values[name])
+    for name in by_fraction[:total - sum(rounded.values())]:
+        rounded[name] += 1
+    return rounded
+
+
+def breakdown(confidence: Confidence) -> tuple[list[Part], int]:
+    """The points per signal, and the points that a cap takes off. Together they are exactly the score."""
+    present = {name: value for name, value in confidence.signals.items() if value is not None}
+    weights = sum(CONFIDENCE_WEIGHTS[name] for name in present)
+    shares = {name: 100 * CONFIDENCE_WEIGHTS[name] / weights for name in present}
+    # Signals with all of their points first: together they cannot be worth more than the score.
+    full = {name: share for name, share in shares.items() if present[name] == 1}
+    earned = 100 * sum(CONFIDENCE_WEIGHTS[name] for name in full) // weights
+    rest = {name: share for name, share in shares.items() if name not in full}
+    maximums = _whole(full, earned) | _whole(rest, 100 - earned)
+    total = int(_uncapped(confidence.signals))
+    points = {name: int(maximums[name] * value) for name, value in present.items()}
+    # Only signals between none and all of their points can take up the rounding.
+    partial = [name for name, value in present.items() if 0 < value < 1]
+    while (missing := total - sum(points.values())) and partial:
+        name = max(partial, key=lambda name: (maximums[name] * present[name] - points[name]) * missing)
+        points[name] += 1 if missing > 0 else -1
+    return [Part(name, points.get(name), maximums.get(name)) for name in confidence.signals], total - confidence.score
+
+
 def _schema_coverage(sql: str, schema: dict[str, dict[str, str]], shown: dict[str, dict[str, str]]) -> float | None:
     """Share of the tables used that the LLM was shown. It knows this sample database, so it can name others."""
     tables = {table.name.lower() for table in sqlglot.parse_one(sql, dialect="postgres").find_all(exp.Table)}
@@ -38,9 +81,7 @@ def score_confidence(sql: str, schema: dict[str, dict[str, str]], shown: dict[st
         "schema_coverage": _schema_coverage(sql, schema, shown),
         "syntax": 1.0,  # it ran
     }
-    present = {name: value for name, value in signals.items() if value is not None}
-    score = 100 * (sum(CONFIDENCE_WEIGHTS[name] * value for name, value in present.items())
-                   / sum(CONFIDENCE_WEIGHTS[name] for name in present))
+    score = _uncapped(signals)
     if back_translation is None:
         score = min(score, NOT_CHECKED_CAP)
     elif back_translation.verdict == "different":
