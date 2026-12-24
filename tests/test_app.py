@@ -9,7 +9,7 @@ from markdown_it import MarkdownIt
 from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
-from askdb import pipeline
+from askdb import feedback, pipeline
 from askdb.config import HIDDEN_COLUMNS
 from askdb.generate import SQLReply
 from askdb.guardrails.report import CheckResult
@@ -371,3 +371,42 @@ def test_history_keeps_the_newest_entries(ask, monkeypatch):
 
 def test_history_is_empty_before_the_first_question():
     assert "Session history" not in texts(open_page("streamlit_app.py"))
+
+
+def marks():
+    return [(entry["question"], entry["sql"], entry["edited"], entry["correct"]) for entry in feedback.read_unreviewed()]
+
+
+def test_feedback_is_saved_and_can_be_changed(ask):
+    app = ask(answered())
+    assert marks() == []
+    button(app, "Correct").click().run()
+    assert marks() == [("Who?", "SELECT 1", False, True)] and "Marked as correct" in texts(app)
+    button(app, "Incorrect").click().run()
+    assert marks() == [("Who?", "SELECT 1", False, False)] and "Marked as incorrect" in texts(app)
+    assert app.asked == ["Who?"]
+
+
+def test_feedback_belongs_to_one_result(edit):
+    app = edit(edited())
+    button(app, "Incorrect").click().run()
+    assert marks() == [("Who?", "SELECT 2", True, False)]
+    app.button(key="history-0").click().run()
+    assert "Marked as" not in texts(app)
+    button(app, "Correct").click().run()
+    assert len(marks()) == 2
+    app.button(key="history-1").click().run()
+    assert "Marked as incorrect" in texts(app)
+
+
+def test_feedback_that_cannot_be_saved(ask, monkeypatch, tmp_path):
+    monkeypatch.setattr(feedback, "FEEDBACK_LOG", tmp_path)  # a folder cannot be written as a file
+    app = ask(answered())
+    button(app, "Correct").click().run()
+    assert "could not be saved" in texts(app) and "Marked as" not in texts(app)
+
+
+@pytest.mark.parametrize("outcome", [
+    pipeline.BlockedError("Blocked.", BLOCKED), LLMError("Unavailable."), pipeline.Clarification(["A", "B"])])
+def test_feedback_needs_a_result(ask, outcome):
+    assert "Correct" not in labels(ask(outcome))

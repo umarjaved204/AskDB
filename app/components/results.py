@@ -126,3 +126,19 @@ def two_tables(data: pd.DataFrame, seconds: float, second: SecondVersion) -> Non
         st.markdown("**The two SQL versions disagree.**")
         st.text(second.difference)
         st.markdown("Two AI models each wrote SQL for your question. Check which one fits it.")
+
+
+def feedback(subject: str, chosen: bool | None, failed: bool, mark: Callable[[bool], None]) -> None:
+    """chosen is the saved mark; None: not marked yet."""
+    with st.container(key="feedback", horizontal=True, vertical_alignment="center"):
+        st.markdown(f"**Is {subject} correct?**", width="content")
+        for label, icon, correct in (("Correct", ":material/thumb_up:", True),
+                                     ("Incorrect", ":material/thumb_down:", False)):
+            st.button(label, icon=icon, key=f"feedback-{label.lower()}", on_click=mark, args=[correct],
+                      type="primary" if chosen is correct else "secondary")
+        if failed:
+            st.markdown(":red[:material/error: Your answer could not be saved. Please try again.]", width="content")
+        elif chosen is None:
+            st.caption("Saves your question and the SQL for a manual review.", width="content")
+        else:
+            st.caption(f"Marked as {'correct' if chosen else 'incorrect'}. Saved for a manual review.", width="content")

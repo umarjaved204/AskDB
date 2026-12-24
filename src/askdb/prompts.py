@@ -1,4 +1,5 @@
 """System prompt and schema formatting."""
+import json
 from pathlib import Path
 
 import yaml
@@ -6,6 +7,7 @@ import yaml
 GLOSSARY = yaml.safe_load(
     (Path(__file__).parents[2] / "db" / "glossary.yml").read_text(encoding="utf-8")
 )
+EXAMPLES_FILE = Path(__file__).parents[2] / "db" / "examples.jsonl"  # added by eval/promote.py
 
 RULES = """You translate questions into SQL for a PostgreSQL database.
 
@@ -67,6 +69,8 @@ EXAMPLES = [
         "JOIN genre ON genre.genre_id = track.genre_id WHERE genre.name = 'Jazz'",
     ),
 ]
+EXAMPLES += [(example["question"], example["sql"]) for example in
+             (json.loads(line) for line in EXAMPLES_FILE.read_text(encoding="utf-8").splitlines() if line.strip())]
 
 
 def _glossary() -> list[str]:

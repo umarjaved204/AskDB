@@ -63,7 +63,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - [x] 4.2.2 Trust: confidence breakdown, warnings, both results side by side when the models disagree
     - [x] 4.2.3 Schema Explorer and Evaluation ("No evaluation run yet") in place of the empty placeholder pages; finish at phone width and in dark mode
   - [x] 4.3 Editable SQL with rerun, and session history. Edited SQL goes through all guardrails and the sanity checks, is labelled "Edited by you", and gets no confidence score
-  - [ ] 4.4 Feedback: mark a result correct or incorrect. After a manual review, a small script promotes entries: incorrect ones become eval cases, correct ones become example queries. Nothing is copied automatically
+  - [x] 4.4 Feedback: mark a result correct or incorrect. After a manual review, a small script promotes entries: incorrect ones become eval cases, correct ones become example queries. Nothing is copied automatically
 - [ ] **5. Evaluation suite.**
   Done when: one command saves a report with all four metrics, and zero unsafe queries execute.
   - [ ] 5.1 50+ questions with verified SQL and results: lookups, joins, grouping, date filters, ambiguous, unanswerable; 10-15 attack prompts
@@ -110,7 +110,8 @@ AskDB/
 ├─ requirements.txt, .env.example, .gitignore
 ├─ db/
 │  ├─ init/                  # seed SQL, read-only role
-│  └─ glossary.yml           # business terms for prompts
+│  ├─ glossary.yml           # business terms for prompts
+│  └─ examples.jsonl         # promoted example queries
 ├─ src/askdb/
 │  ├─ config.py              # limits, thresholds, rule toggles
 │  ├─ db.py                  # read-only engine, sandboxed execution
@@ -120,12 +121,13 @@ AskDB/
 │  ├─ llm.py                 # Groq client, Gemini fallback
 │  ├─ generate.py            # structured output, clarification
 │  ├─ pipeline.py            # runs the whole flow
+│  ├─ feedback.py            # marks on results
 │  ├─ ratelimit.py           # per-session and daily caps
 │  ├─ guardrails/            # statements, schema_check, limits, explain_cost, audit
 │  ├─ validation/            # backtranslate, sanity, multiquery, confidence
 │  └─ api/                   # main.py, routes.py
 ├─ app/                      # streamlit_app.py, components/, style.css
-├─ eval/                     # questions.jsonl, attacks.jsonl, run_eval.py, reports/
+├─ eval/                     # questions.jsonl, attacks.jsonl, run_eval.py, promote.py, reports/
 ├─ tests/
 ├─ docs/                     # threat-model.md, design/, screenshots/
 └─ .github/workflows/ci.yml  # tests and pip-audit

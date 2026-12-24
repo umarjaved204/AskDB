@@ -171,6 +171,11 @@
 [class*="st-key-card-first"], [class*="st-key-card-second"] { gap: 8px !important; }
 .st-key-tint-differ { justify-content: flex-start !important; }
 
+/* Feedback */
+.st-key-feedback { gap: 8px !important; }
+.st-key-feedback button { min-height: 32px; padding: 0 12px; }
+.st-key-feedback p { font-size: 13.5px; }
+
 /* Session history */
 .st-key-card-history strong { font-size: 16px; }
 .st-key-card-history > div:first-child span[role="img"] { font-size: 20px; margin-right: 6px; }
