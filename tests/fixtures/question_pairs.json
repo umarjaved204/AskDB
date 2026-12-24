@@ -1,0 +1,13 @@
+[
+  {"expected": "same", "asked": "How many tracks are there?", "answered": "What is the total number of tracks in the database?"},
+  {"expected": "same", "asked": "Which 5 artists sold the most tracks?", "answered": "What are the top five artists by number of tracks sold?"},
+  {"expected": "same", "asked": "What was the total revenue in 2023?", "answered": "How much money did all invoices from 2023 add up to?"},
+  {"expected": "same", "asked": "Which customers never bought anything?", "answered": "List customers who have no invoices."},
+  {"expected": "same", "asked": "What is the average track length per genre?", "answered": "For each genre, what is the mean duration of its tracks?"},
+  {"expected": "different", "asked": "Which 5 artists sold the most tracks?", "answered": "Which 5 artists sold the fewest tracks?"},
+  {"expected": "different", "asked": "What was the total revenue in 2023?", "answered": "What was the total revenue in 2022?"},
+  {"expected": "different", "asked": "Which customers never bought anything?", "answered": "Which customers bought something?"},
+  {"expected": "different", "asked": "What is the average track length per genre?", "answered": "What is the total track length per genre?"},
+  {"expected": "different", "asked": "How many tracks are there?", "answered": "How many albums are there?"},
+  {"expected": "different", "asked": "How many tracks are there?", "answered": "Which country has the most customers?"}
+]

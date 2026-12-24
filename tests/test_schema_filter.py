@@ -14,6 +14,7 @@ def full():
 
 @pytest.mark.parametrize("question, needed", [
     ("Who are the 5 best-selling artists?", {"artist", "album", "track", "invoice_line"}),
+    ("Which 5 artists sold the fewest tracks?", {"artist", "album", "track", "invoice_line"}),
     ("Which albums does AC/DC have?", {"artist", "album"}),
     ("Total sales in Germany", {"invoice"}),
     ("Which customers bought songs by Iron Maiden?",

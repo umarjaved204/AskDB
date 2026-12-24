@@ -95,7 +95,8 @@ def test_a_broken_log_never_lets_a_blocked_query_run(monkeypatch, tmp_path, fake
 
 def test_ambiguous_question_lists_interpretations_and_runs_nothing(fake_llm):
     fake_llm("SELECT not_a_column FROM artist", ["Who spent the most?", "Who ordered the most?"])
-    assert pipeline.answer("Who is best?") == pipeline.Clarification(["Who spent the most?", "Who ordered the most?"])
+    assert pipeline.answer("Who are the 5 best?") == pipeline.Clarification([
+        "Who are the 5 best? (meaning: Who spent the most?)", "Who are the 5 best? (meaning: Who ordered the most?)"])
 
 
 def test_a_single_interpretation_is_answered(fake_llm):
