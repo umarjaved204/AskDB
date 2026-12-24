@@ -1,5 +1,6 @@
 import pytest
 
+from askdb import pipeline
 from askdb.guardrails import audit
 from askdb.llm import LLMError
 from askdb.validation import backtranslate
@@ -17,3 +18,9 @@ def no_live_back_translation(monkeypatch):
     def unavailable(*args):
         raise LLMError("No LLM in tests")
     monkeypatch.setattr(backtranslate, "ask_llm", unavailable)
+
+
+@pytest.fixture(autouse=True)
+def no_second_version(monkeypatch):
+    """Off, so that each pipeline test runs one query. test_multi_query.py switches it on."""
+    monkeypatch.setattr(pipeline, "MULTI_QUERY", False)

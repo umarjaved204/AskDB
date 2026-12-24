@@ -26,6 +26,8 @@ QUERY_TIMEOUT_SECONDS = 5
 
 MAX_NULL_SHARE = 0.5  # a result column with more empty values than this gives a warning
 
+MULTI_QUERY = True  # a second model also writes the SQL, and the results are compared; one more LLM call
+
 # Confidence score. The weights of missing signals are shared out over the others.
 CONFIDENCE_WEIGHTS = {"back_translation": 35, "multi_query": 25, "sanity": 20, "schema_coverage": 15, "syntax": 5}
 DIFFERENT_CAP = 40  # highest score when the SQL answers a different question

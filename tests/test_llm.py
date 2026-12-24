@@ -109,6 +109,19 @@ def test_one_retry_for_bad_sql_then_gemini(providers, groq, gemini, expected, ca
     assert all(json.loads(body).get("generationConfig", json.loads(body))["temperature"] == 0 for _, body in requests)
 
 
+@pytest.mark.parametrize("first, second, calls", [
+    ({"groq": [reply("SELECT 1")]}, {"gemini": [reply("SELECT 2")]}, ["groq", "gemini"]),
+    ({"groq": [429], "gemini": [reply("SELECT 1")]}, {"groq": [reply("SELECT 2")]}, ["groq", "gemini", "groq"]),
+])
+def test_the_second_version_comes_from_the_other_provider(providers, first, second, calls):
+    queues, requests = providers
+    queues.update(first)
+    provider = generate_sql("system", "question")._provider
+    queues.update(second)
+    assert generate_sql("system", "question", skip=provider).sql == "SELECT 2"
+    assert [name for name, _ in requests] == calls
+
+
 def test_error_hides_details_when_both_fail(providers):
     providers[0].update(groq=[429], gemini=[400])
     with pytest.raises(LLMError) as error:

@@ -27,11 +27,13 @@ def _schema_coverage(sql: str, schema: dict[str, dict[str, str]], shown: dict[st
 
 
 def score_confidence(sql: str, schema: dict[str, dict[str, str]], shown: dict[str, dict[str, str]],
-                     back_translation: BackTranslation | None, warnings: list[str] | None) -> Confidence:
-    """Score SQL that ran. The schema is the full one, and shown is the part of it in the prompt."""
+                     back_translation: BackTranslation | None, warnings: list[str] | None,
+                     agrees: bool | None) -> Confidence:
+    """Score SQL that ran. The schema is the full one, and shown is the part of it in the prompt.
+    Agrees: whether a second version of the SQL gave the same result."""
     signals = {
         "back_translation": VERDICT_SIGNALS[back_translation.verdict] if back_translation else None,
-        "multi_query": None,  # added in 3.4
+        "multi_query": None if agrees is None else float(agrees),
         "sanity": None if warnings is None else max(0.0, 1 - len(warnings) / 2),  # two warnings leave nothing
         "schema_coverage": _schema_coverage(sql, schema, shown),
         "syntax": 1.0,  # it ran

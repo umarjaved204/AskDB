@@ -1,6 +1,6 @@
 """Structured SQL generation."""
 import sqlglot
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, PrivateAttr, field_validator
 from sqlglot.errors import SqlglotError
 
 from askdb.llm import ask_llm
@@ -21,6 +21,7 @@ class SQLReply(BaseModel):
     confidence: float = Field(ge=0, le=1, description="How likely the SQL is to answer the question correctly, 0 to 1")
     tables: list[str] = Field(description="Every table the SQL uses")
     columns: list[str] = Field(description="Every column the SQL uses, as table.column")
+    _provider: str = PrivateAttr("")  # set by ask_llm; not part of what the LLM fills in
 
     @field_validator("sql")
     @classmethod
@@ -35,6 +36,6 @@ class SQLReply(BaseModel):
         return sql.strip()
 
 
-def generate_sql(system: str, question: str) -> SQLReply:
+def generate_sql(system: str, question: str, skip: str = "") -> SQLReply:
     """Return SQL with valid syntax. Whether it is safe to run is not checked here."""
-    return ask_llm(system, question, SQLReply)
+    return ask_llm(system, question, SQLReply, skip)
