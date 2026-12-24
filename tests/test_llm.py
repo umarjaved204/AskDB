@@ -6,6 +6,7 @@ from threading import Thread
 import pytest
 from pydantic import ValidationError
 
+from askdb import llm
 from askdb.config import HIDDEN_COLUMNS
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
@@ -120,6 +121,21 @@ def test_the_second_version_comes_from_the_other_provider(providers, first, seco
     queues.update(second)
     assert generate_sql("system", "question", skip=provider).sql == "SELECT 2"
     assert [name for name, _ in requests] == calls
+
+
+def test_cache_reuses_replies_per_provider(monkeypatch, tmp_path, providers):
+    monkeypatch.setenv("LLM_CACHE", "1")
+    monkeypatch.setattr(llm, "LLM_CACHE_DIR", tmp_path / "cache")
+    queues, requests = providers
+    queues.update(groq=[reply("SELECT 1"), reply("SELECT 3")], gemini=[reply("SELECT 2")])
+    for _ in range(2):
+        first = generate_sql("system", "question")
+        assert (first.sql, first._provider) == ("SELECT 1", "ask_groq")
+        assert generate_sql("system", "question", skip="ask_groq").sql == "SELECT 2"
+    assert [name for name, _ in requests] == ["groq", "gemini"]
+    for file in (tmp_path / "cache").iterdir():
+        file.write_text("damaged")
+    assert generate_sql("system", "question").sql == "SELECT 3"
 
 
 def test_error_hides_details_when_both_fail(providers):
