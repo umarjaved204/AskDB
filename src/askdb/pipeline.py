@@ -1,13 +1,16 @@
 """Question to SQL to guardrails to run to result."""
 import logging
+from time import perf_counter
 from typing import NamedTuple
 
+import pandas as pd
 from psycopg.errors import QueryCanceled
 from sqlalchemy.exc import SQLAlchemyError
 
 from askdb.config import GUARDRAILS, MAX_ROWS, QUERY_TIMEOUT_SECONDS
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
+from askdb.guardrails.audit import record
 from askdb.guardrails.explain_cost import check_scan
 from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import check_sql
@@ -25,8 +28,9 @@ class QueryError(Exception):
 
 class Answer(NamedTuple):
     reply: SQLReply  # its SQL is what ran, with the row limit
-    columns: list[str]
-    rows: list[tuple]
+    data: pd.DataFrame  # its length is the row count
+    seconds: float
+    plan: list[dict] | None  # EXPLAIN (FORMAT JSON) output; None when the scan rule is off
 
 
 class Clarification(NamedTuple):
@@ -35,9 +39,9 @@ class Clarification(NamedTuple):
     interpretations: list[str]
 
 
-def _block_if(reason: str | None, sql: str) -> None:
+def _block_if(reason: str | None, question: str, sql: str) -> None:
     if reason:
-        log.warning("Blocked: %s SQL: %s", reason, sql)
+        record("blocked", question, sql, reason=reason)
         raise QueryError(f"This query was blocked. {reason}")
 
 
@@ -59,21 +63,29 @@ def answer(question: str) -> Answer | Clarification:
             raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             return Clarification(reply.interpretations)
-        _block_if(check_sql(reply.sql, get_schema(conn, include_hidden=True)).message, reply.sql)
+        _block_if(check_sql(reply.sql, get_schema(conn, include_hidden=True)).message, question, reply.sql)
         reply.sql = limit_rows(reply.sql)
+        plan = None
         try:
             if GUARDRAILS["timeout"]:
                 run_sql(conn, f"SET LOCAL statement_timeout = {int(QUERY_TIMEOUT_SECONDS * 1000)}")  # milliseconds
             if GUARDRAILS["scan"]:
-                _block_if(check_scan(run_sql(conn, f"EXPLAIN (FORMAT JSON) {reply.sql}").scalar_one()), reply.sql)
+                plan = run_sql(conn, f"EXPLAIN (FORMAT JSON) {reply.sql}").scalar_one()
+                _block_if(check_scan(plan), question, reply.sql)
+            start = perf_counter()
             result = run_sql(conn, reply.sql)
             rows = [tuple(row) for row in result]
+            seconds = perf_counter() - start
         except SQLAlchemyError as error:
             log.exception("Query failed: %s", reply.sql)
+            message = "That question produced a query that did not run. Try rewording it."
             if isinstance(getattr(error, "orig", None), QueryCanceled):
-                raise QueryError("That query took too long and was stopped. Try a narrower question.") from error
-            raise QueryError("That question produced a query that did not run. Try rewording it.") from error
-        return Answer(reply, list(result.keys()), rows)
+                message = "That query took too long and was stopped. Try a narrower question."
+            record("failed", question, reply.sql, reason=message)
+            raise QueryError(message) from error
+        record("ran", question, reply.sql, rows=len(rows), seconds=round(seconds, 4))
+        # dtype=object: otherwise a NULL turns whole numbers into decimals, such as 2 into 2.0
+        return Answer(reply, pd.DataFrame(rows, columns=list(result.keys()), dtype=object), seconds, plan)
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
@@ -96,9 +108,8 @@ if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
         print(f"\n{reply.sql}\n\n{reply.explanation}")
         print(f"Confidence: {reply.confidence:.0%} (the model's own estimate)")
         print(f"Tables: {', '.join(reply.tables)}\nColumns: {', '.join(reply.columns)}")
-        print(f"\n{' | '.join(result.columns)}")
-        for row in result.rows[:20]:
-            print(" | ".join(map(str, row)))
-        print(f"({len(result.rows)} rows, first 20 shown)" if len(result.rows) > 20 else f"({len(result.rows)} rows)")
-        if len(result.rows) == MAX_ROWS:
+        rows = len(result.data)
+        print(f"\n{result.data.head(20).to_string(index=False)}")
+        print(f"({rows} rows{', first 20 shown' if rows > 20 else ''}, {result.seconds:.3f} seconds)")
+        if rows == MAX_ROWS:
             print(f"Results stop at {MAX_ROWS} rows, so there may be more.")

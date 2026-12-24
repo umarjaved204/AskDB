@@ -42,6 +42,13 @@ def test_role_cannot_write_even_outside_read_only_mode(conn, sql):
         run_sql(conn, sql)
 
 
+def test_transaction_is_read_only_whatever_the_role_default_is(conn):
+    run_sql(conn, "SET default_transaction_read_only = off")
+    conn.commit()  # the setting now applies to the next transaction
+    assert run_sql(conn, "SHOW default_transaction_read_only").scalar_one() == "off"
+    assert run_sql(conn, "SHOW transaction_read_only").scalar_one() == "on"
+
+
 def test_several_statements_fail(conn):
     with pytest.raises(DBAPIError, match="multiple commands"):
         run_sql(conn, "SELECT 1; SELECT 2")

@@ -1,4 +1,5 @@
 """Settings: limits, timeout, model names."""
+from pathlib import Path
 
 DB_HOST = "127.0.0.1"
 DB_PORT = 5432
@@ -22,6 +23,8 @@ MAX_ROWS = 1000
 MAX_NESTING = 3  # subqueries inside each other, not counting the outer query
 MAX_SCANNED_ROWS = 1_000_000  # estimated by EXPLAIN
 QUERY_TIMEOUT_SECONDS = 5
+
+AUDIT_LOG = Path(__file__).parents[2] / "logs" / "queries.jsonl"  # every run and block; gitignored
 
 # Functions that generated SQL may not call, in lower case.
 DENIED_FUNCTIONS = {"set_config", "current_setting", "nextval", "setval", "ts_stat", "ts_rewrite"}

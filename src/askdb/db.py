@@ -18,6 +18,7 @@ _engine = create_engine(
         database=DB_NAME,
     ),
     poolclass=NullPool,  # a new session each time, so generated SQL cannot affect the next question
+    execution_options={"postgresql_readonly": True},  # BEGIN READ ONLY, whatever the role's default is
     connect_args={
         "connect_timeout": DB_CONNECT_TIMEOUT_SECONDS,
         "prepare_threshold": 0,  # prepare every query: PostgreSQL then rejects several statements in one
@@ -26,7 +27,7 @@ _engine = create_engine(
 
 
 def connect() -> Connection:
-    """Connect as the read-only role. The caller closes it."""
+    """Connect as the read-only role. The caller closes it, which rolls the transaction back."""
     return _engine.connect()
 
 
