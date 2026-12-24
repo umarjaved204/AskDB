@@ -5,9 +5,10 @@ import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
 from askdb import pipeline
-from askdb.config import MAX_QUESTION_LENGTH
+from askdb.config import HISTORY_ENTRIES, MAX_QUESTION_LENGTH
+from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
-from components import checklist, results, states, trust
+from components import checklist, history, results, states, trust
 
 log = logging.getLogger(__name__)
 
@@ -25,12 +26,38 @@ def ask(question: str | None = None) -> None:
     if question is not None:
         st.session_state.question = question
     st.session_state.asked = st.session_state.question
+    st.session_state.edited = None
+    st.session_state.pop("outcome", None)
+    close_editor()
+
+
+def open_editor(sql: str) -> None:
+    st.session_state.editing = st.session_state.editor = sql
+
+
+def close_editor() -> None:
+    st.session_state.pop("editing", None)
+
+
+def run_edited() -> None:
+    """Button callback, like ask. The editor stays open until the SQL has run."""
+    st.session_state.edited = st.session_state.editing = st.session_state.editor
     st.session_state.pop("outcome", None)
 
 
-def get_outcome(question: str) -> pipeline.Answer | pipeline.Clarification | Exception:
+def restore(entry: history.Entry) -> None:
+    """Show an earlier outcome again. Nothing is asked or run."""
+    st.session_state.question = st.session_state.asked = entry.question
+    st.session_state.edited, st.session_state.outcome = entry.edited, entry.outcome
+    if entry.edited is not None and isinstance(entry.outcome, Exception):
+        open_editor(entry.edited)
+    else:
+        close_editor()
+
+
+def get_outcome(question: str, edited: str | None) -> pipeline.Answer | pipeline.Edited | pipeline.Clarification | Exception:
     try:
-        return pipeline.answer(question)
+        return pipeline.answer(question) if edited is None else pipeline.run_edited(question, edited)
     except (pipeline.QueryError, LLMError) as error:
         return error  # its message is safe to show
     except SQLAlchemyError:
@@ -41,22 +68,37 @@ def get_outcome(question: str) -> pipeline.Answer | pipeline.Clarification | Exc
         return RuntimeError("Something went wrong. Please try again.")
 
 
-def show(outcome: pipeline.Answer | pipeline.Clarification | Exception) -> None:
+def show_sql(sql: str, edited: bool, checks: list[CheckResult]) -> None:
+    left, right = st.columns([8, 7])
+    with left:
+        if "editing" in st.session_state:
+            results.editor(run_edited, close_editor)
+        else:
+            results.sql(sql, edited, open_editor)
+    with right:
+        checklist.guardrails(checks)
+
+
+def show(outcome: pipeline.Answer | pipeline.Edited | pipeline.Clarification | Exception) -> None:
+    edited = st.session_state.edited is not None
+    if edited and isinstance(outcome, Exception):
+        results.editor(run_edited, None)
     match outcome:
         case pipeline.Clarification():
             states.clarification(outcome.interpretations, ask)
         case pipeline.BlockedError():
             states.blocked(outcome.guardrails)
         case Exception():
-            states.error(outcome, lambda: ask(st.session_state.asked))
+            states.error(outcome, run_edited if edited else lambda: ask(st.session_state.asked))
+        case pipeline.Edited():
+            show_sql(outcome.sql, True, outcome.guardrails)
+            results.explanation("You edited this SQL, so it has no explanation and no confidence score.")
+            trust.warnings(outcome)
+            results.table(outcome.data, outcome.seconds)
         case _:
             main, side = st.columns([19, 6])
             with main:
-                left, right = st.columns([8, 7])
-                with left:
-                    results.sql(outcome.reply.sql)
-                with right:
-                    checklist.guardrails(outcome.guardrails)
+                show_sql(outcome.reply.sql, False, outcome.guardrails)
                 results.explanation(outcome.reply.explanation)
                 trust.warnings(outcome)
             with side:
@@ -77,7 +119,8 @@ with st.form("ask", enter_to_submit=True):
             "Your question", key="question", max_chars=MAX_QUESTION_LENGTH, label_visibility="collapsed",
             placeholder="Which 3 genres brought in the most revenue?", icon=":material/chat:")
         st.form_submit_button(
-            "Run Query", type="primary", icon=":material/play_arrow:", shortcut="Ctrl+Enter", on_click=ask)
+            "Run Query", type="primary", icon=":material/play_arrow:", on_click=ask,
+            shortcut=None if "editing" in st.session_state else "Ctrl+Enter")  # then it runs the edited SQL
 
 with st.container(horizontal=True, vertical_alignment="center", key="examples"):
     st.markdown("**Try these examples:**", width="content")
@@ -86,11 +129,21 @@ with st.container(horizontal=True, vertical_alignment="center", key="examples"):
 
 body = st.container(key="body").empty()
 if "asked" in st.session_state and "outcome" not in st.session_state:
+    question, edited = st.session_state.asked, st.session_state.edited
     with body.container(), states.loading(
-            "Writing the SQL, checking that it is safe, running it, then checking the answer."):
-        st.session_state.outcome = get_outcome(st.session_state.asked)
+            "Writing the SQL, checking that it is safe, running it, then checking the answer." if edited is None
+            else "Checking that your SQL is safe, running it, then checking the result."):
+        outcome = st.session_state.outcome = get_outcome(question, edited)
+    entries = st.session_state.setdefault("history", [])
+    entries.append(history.Entry(question, edited, outcome))
+    del entries[:-HISTORY_ENTRIES]
+    if edited is not None and not isinstance(outcome, Exception):
+        close_editor()
+        st.rerun()  # the question bar above gets its shortcut back
 with body.container():
     if "outcome" in st.session_state:
         show(st.session_state.outcome)
     else:
         states.message(":gray[:material/database:]", "No question yet", "Type a question, or pick an example.")
+if "history" in st.session_state:
+    history.panel(st.session_state.history, restore)

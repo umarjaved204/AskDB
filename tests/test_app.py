@@ -261,3 +261,113 @@ def test_schema_when_the_database_is_down(monkeypatch):
 def test_evaluation_has_no_numbers_yet():
     page = open_page("evaluation.py")
     assert "No evaluation run yet" in texts(page) and not page.metric and not page.dataframe
+
+
+@pytest.fixture
+def edit(ask, monkeypatch):
+    """Ask a question, then run edited SQL. The outcome of the edited SQL can be an exception."""
+    def run(outcome, sql="SELECT 2"):
+        app = ask(answered())
+        app.edited = []
+
+        def run_edited(question, text):
+            app.edited.append((question, text))
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+        monkeypatch.setattr(pipeline, "run_edited", run_edited)
+        button(app, "Edit SQL").click().run()
+        app.text_area(key="editor").set_value(sql)
+        button(app, "Run edited SQL").click().run()
+        assert not app.exception
+        return app
+    return run
+
+
+def edited(warnings=(), sql="SELECT 2"):
+    return pipeline.Edited(sql, pd.DataFrame({"n": [2]}, dtype=object), 0.01, warnings if warnings is None else list(warnings), PASSED)
+
+
+def labels(app):
+    return [item.label for item in app.button]
+
+
+def test_edited_sql_is_labelled_and_has_no_confidence(edit):
+    app = edit(edited(["Counted twice."]))
+    assert app.edited == [("Who?", "SELECT 2")] and app.asked == ["Who?"]
+    assert app.code[0].value == "SELECT 2" and app.dataframe[0].value.to_numpy().tolist() == [[2]]
+    assert texts(app).count("Edited by you") == 2  # the SQL panel and the history
+    assert "**Confidence**" not in texts(app) and "/ :green[100]" not in texts(app)
+    assert "Counted twice." in [item.value for item in app.text] and "Why" not in [item.value for item in app.text]
+    assert not app.text_area and "Edit SQL" in labels(app)
+
+
+def test_edited_sql_shows_when_the_result_was_not_checked(edit):
+    assert "The result checks did not run." in [item.value for item in edit(edited(None)).text]
+
+
+def test_the_editor_starts_with_the_sql_and_can_be_cancelled(ask):
+    app = ask(answered())
+    button(app, "Edit SQL").click().run()
+    assert app.text_area(key="editor").value == "SELECT 1"
+    app.text_area(key="editor").set_value("SELECT 3").run()
+    assert "Not run yet" in texts(app)
+    button(app, "Cancel").click().run()
+    assert app.code[0].value == "SELECT 1" and not app.text_area
+    button(app, "Edit SQL").click().run()
+    assert app.text_area(key="editor").value == "SELECT 1"
+
+
+def test_blocked_edited_sql_stays_in_the_editor(edit):
+    app = edit(pipeline.BlockedError("This query was blocked.", BLOCKED), "DROP TABLE artist")
+    assert "Query Blocked" in texts(app) and "Safe to execute" not in texts(app)
+    assert app.text_area(key="editor").value == "DROP TABLE artist" and not app.dataframe
+    button(app, "Run edited SQL").click().run()
+    assert len(app.edited) == 2
+
+
+def test_try_again_runs_the_edited_sql_again(edit):
+    app = edit(pipeline.UnavailableError("The database is unavailable right now."))
+    button(app, "Try again").click().run()
+    assert app.edited == [("Who?", "SELECT 2")] * 2 and app.asked == ["Who?"]
+
+
+def test_a_new_question_closes_the_editor(ask):
+    app = ask(answered())
+    button(app, "Edit SQL").click().run()
+    button(app, "Run Query").click().run()
+    assert not app.text_area and len(app.asked) == 2
+
+
+@pytest.mark.parametrize("outcome, chip", [
+    (answered(), "Answered"), (pipeline.BlockedError("Blocked.", BLOCKED), "Blocked"),
+    (LLMError("Unavailable."), "Error"), (pipeline.Clarification(["A", "B"]), "Clarification")])
+def test_history_has_a_chip_for_each_outcome(ask, outcome, chip):
+    app = ask(outcome)
+    assert app.button(key="history-0").label == r"Who\?" and f"{chip}]" in texts(app)
+
+
+def test_history_shows_an_earlier_outcome_without_asking(edit):
+    app = edit(pipeline.BlockedError("This query was blocked.", BLOCKED), "DROP TABLE artist")
+    app.button(key="history-0").click().run()
+    assert app.code[0].value == "SELECT 1" and "100 / :green[100]" in texts(app) and not app.text_area
+    app.button(key="history-1").click().run()
+    assert "Query Blocked" in texts(app) and app.text_area(key="editor").value == "DROP TABLE artist"
+    assert app.asked == ["Who?"] and len(app.edited) == 1
+    assert "history-2" not in [item.key for item in app.button]
+
+
+def test_history_shows_untrusted_text_as_plain_text(ask):
+    assert_plain(ask(answered(), ATTACK).button(key="history-0").label)
+
+
+def test_history_keeps_the_newest_entries(ask, monkeypatch):
+    monkeypatch.setattr("askdb.config.HISTORY_ENTRIES", 2)
+    app = ask(answered())
+    for _ in range(2):
+        button(app, "Run Query").click().run()
+    assert len(app.session_state.history) == 2
+
+
+def test_history_is_empty_before_the_first_question():
+    assert "Session history" not in texts(open_page("streamlit_app.py"))

@@ -1,19 +1,44 @@
-"""Generated SQL, its explanation and the results table."""
+"""The SQL and its editor, the explanation and the results table."""
+from collections.abc import Callable
+
 import pandas as pd
 import streamlit as st
 
-from askdb.config import MAX_ROWS
+from askdb.config import MAX_ROWS, MAX_SQL_LENGTH
 from askdb.pipeline import to_records
 from askdb.validation.multi_query import SecondVersion
 from components import states
 
 
-def sql(text: str) -> None:
+def sql(text: str, edited: bool, edit: Callable[[str], None]) -> None:
     with st.container(key="sql", height="stretch"):
         with st.container(key="sql-head", horizontal=True, vertical_alignment="center"):
-            st.markdown(":material/code:**Generated SQL**", width="content")
-            st.badge("PostgreSQL", color="green")
+            st.markdown(f":material/code:**{'SQL' if edited else 'Generated SQL'}**", width="content")
+            if edited:
+                with st.container(key="sql-edited", width="content"):
+                    st.badge("Edited by you", color="blue")
+            else:
+                st.badge("PostgreSQL", color="green")
         st.code(text, language="sql", line_numbers=True)
+        with st.container(key="sql-foot"):
+            st.button("Edit SQL", icon=":material/edit:", on_click=edit, args=[text])
+
+
+def editor(run: Callable[[], None], cancel: Callable[[], None] | None) -> None:
+    """The text is kept in st.session_state.editing, because Streamlit forgets an input that is not on the page."""
+    st.session_state.setdefault("editor", st.session_state.editing)
+    with st.container(key="sql", height="stretch"):
+        with st.container(key="sql-head", horizontal=True, vertical_alignment="center"):
+            st.markdown(":material/edit:**Edit SQL**", width="content")
+        st.session_state.editing = st.text_area(
+            "SQL to run", key="editor", height="content", max_chars=MAX_SQL_LENGTH, label_visibility="collapsed")
+        if cancel:
+            st.caption("Not run yet. The checks and the result on this page are for the SQL before your edit.")
+        with st.container(key="sql-foot", horizontal=True):
+            st.button("Run edited SQL", type="primary", icon=":material/play_arrow:", shortcut="Ctrl+Enter",
+                      on_click=run)
+            if cancel:
+                st.button("Cancel", on_click=cancel)
 
 
 def explanation(text: str) -> None:
