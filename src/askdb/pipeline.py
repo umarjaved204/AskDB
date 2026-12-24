@@ -1,4 +1,4 @@
-"""Question to SQL to guardrails to run to result."""
+"""Question to SQL to guardrails to run to back-translation to result."""
 import logging
 from time import perf_counter
 from typing import NamedTuple
@@ -15,9 +15,10 @@ from askdb.guardrails.explain_cost import check_scan
 from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import check_sql
 from askdb.llm import LLMError
-from askdb.prompts import build_system_prompt
+from askdb.prompts import build_system_prompt, describe_schema
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 from askdb.schema_filter import filter_schema
+from askdb.validation.backtranslate import BackTranslation, back_translate
 
 log = logging.getLogger(__name__)
 
@@ -31,6 +32,7 @@ class Answer(NamedTuple):
     data: pd.DataFrame  # its length is the row count
     seconds: float
     plan: list[dict] | None  # EXPLAIN (FORMAT JSON) output; None when the scan rule is off
+    back_translation: BackTranslation | None  # None: not checked, because the LLM failed
 
 
 class Clarification(NamedTuple):
@@ -62,8 +64,10 @@ def answer(question: str) -> Answer | Clarification:
         if not reply.answerable:
             raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
-            return Clarification(reply.interpretations)
+            # With the original question, because the LLM can drop a detail such as "5" when it rewrites one.
+            return Clarification([f"{question} (meaning: {text})" for text in reply.interpretations])
         _block_if(check_sql(reply.sql, get_schema(conn, include_hidden=True)).message, question, reply.sql)
+        generated_sql = reply.sql  # without the added row limit, which is not part of the question
         reply.sql = limit_rows(reply.sql)
         plan = None
         try:
@@ -85,7 +89,9 @@ def answer(question: str) -> Answer | Clarification:
             raise QueryError(message) from error
         record("ran", question, reply.sql, rows=len(rows), seconds=round(seconds, 4))
         # dtype=object: otherwise a NULL turns whole numbers into decimals, such as 2 into 2.0
-        return Answer(reply, pd.DataFrame(rows, columns=list(result.keys()), dtype=object), seconds, plan)
+        data = pd.DataFrame(rows, columns=list(result.keys()), dtype=object)
+    # After the connection is closed: two more LLM calls should not hold a transaction open.
+    return Answer(reply, data, seconds, plan, back_translate(question, generated_sql, describe_schema(*context)))
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
@@ -107,6 +113,12 @@ if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
         reply = result.reply
         print(f"\n{reply.sql}\n\n{reply.explanation}")
         print(f"Confidence: {reply.confidence:.0%} (the model's own estimate)")
+        if check := result.back_translation:
+            print(f"The SQL answers: {check.question}")
+            if check.verdict != "same":
+                print(f"WARNING: {check.verdict} from your question. {'; '.join(check.differences)}")
+        else:
+            print("Meaning: not checked")
         print(f"Tables: {', '.join(reply.tables)}\nColumns: {', '.join(reply.columns)}")
         rows = len(result.data)
         print(f"\n{result.data.head(20).to_string(index=False)}")

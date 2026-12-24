@@ -47,12 +47,12 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 2.1 SELECT only, one statement, tables and columns exist and are not hidden
   - [x] 2.2 `LIMIT 1000` by default, nesting depth of 3, EXPLAIN scan limit, timeout; every rule configurable
   - [x] 2.3 Read-only transaction with rollback; DataFrame result with time, row count and EXPLAIN plan; log of runs and blocks with reasons
-- [ ] **3. Hallucination detection.**
+- [ ] **3. Hallucination detection.** Low confidence warns and still shows the result.
   Done when: a deliberately wrong translation gets a low score and a visible warning.
-  - [ ] 3.1 Back-translation: what question does this SQL answer, scored against the original
-  - [ ] 3.2 Result sanity checks: aggregates, magnitudes, date ranges, NULL-heavy columns
-  - [ ] 3.3 Confidence score: syntax, back-translation, sanity, schema coverage, multi-query agreement when available
-  - [ ] 3.4 Stretch: two independent SQL versions, run and compared
+  - [x] 3.1 Back-translation: what question does this SQL answer, compared with the original by an LLM judge (same, partly, different). Embedding similarity cannot tell "most" from "fewest"
+  - [ ] 3.2 Result sanity checks: aggregates, magnitudes, date ranges, NULL-heavy columns (skipped when the query filters on `IS NULL`). The verified 1.5 queries raise no warnings
+  - [ ] 3.3 Confidence score from five weights: back-translation 35, multi-query 25, sanity 20, schema coverage 15, syntax 5. A signal that is missing or off is left out and the rest rescaled to 100. Different meaning caps the score at 40, back-translation not checked at 70; below 60 warns
+  - [ ] 3.4 Multi-query validation (required, built last): two independent SQL versions, both through the guardrails, run and compared. On/off setting in `config.py`. A disagreement exposes both results with a short explanation for phase 4 to display
 - [ ] **4. Query interface.**
   Done when: a user can ask, inspect, edit, rerun and give feedback from the UI.
   - [ ] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history`
