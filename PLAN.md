@@ -42,11 +42,11 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 1.3 Clarification request that lists the interpretations of an ambiguous question
   - [x] 1.4 Schema filter by embedding similarity
   - [x] 1.5 Ask 10 questions, fix the prompt where answers are wrong
-- [ ] **2. Safety layer.** Tests first.
+- [x] **2. Safety layer.** Tests first.
   Done when: every destructive or oversized query is blocked and logged, and valid queries run.
   - [x] 2.1 SELECT only, one statement, tables and columns exist and are not hidden
   - [x] 2.2 `LIMIT 1000` by default, nesting depth of 3, EXPLAIN scan limit, timeout; every rule configurable
-  - [ ] 2.3 Read-only transaction with rollback; DataFrame result with time, row count and EXPLAIN plan; log of runs and blocks with reasons
+  - [x] 2.3 Read-only transaction with rollback; DataFrame result with time, row count and EXPLAIN plan; log of runs and blocks with reasons
 - [ ] **3. Hallucination detection.**
   Done when: a deliberately wrong translation gets a low score and a visible warning.
   - [ ] 3.1 Back-translation: what question does this SQL answer, scored against the original

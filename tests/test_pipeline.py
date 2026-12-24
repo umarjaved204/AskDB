@@ -1,15 +1,26 @@
 """Pipeline tests. No network: the LLM is replaced with a fake."""
+import json
+
 import pytest
 from sqlalchemy.exc import OperationalError
 
 from askdb import config, pipeline
 from askdb.config import HIDDEN_COLUMNS
 from askdb.generate import SQLReply
+from askdb.guardrails import audit
 
 
 def reply(sql, interpretations=(), answerable=True):
     return SQLReply(answerable=answerable, interpretations=list(interpretations), sql=sql, explanation="Why",
                     confidence=0.9, tables=["artist"], columns=[])
+
+
+def rows(answer):
+    return [tuple(row) for row in answer.data.to_numpy()]
+
+
+def audit_log():
+    return [json.loads(line) for line in audit.AUDIT_LOG.read_text(encoding="utf-8").splitlines()]
 
 
 @pytest.fixture
@@ -47,10 +58,39 @@ def test_whole_schema_is_used_when_the_filter_fails(monkeypatch):
     assert "artist(artist_id" in prompts[0] and "employee(employee_id" in prompts[0]
 
 
-def test_answer_has_sql_columns_and_rows(fake_llm):
+def test_answer_has_sql_data_time_and_plan(fake_llm):
     sql = "SELECT artist_id AS id, name FROM artist WHERE artist_id = 1 LIMIT 1"
     fake_llm(sql)
-    assert pipeline.answer("Who is artist 1?") == (reply(sql), ["id", "name"], [(1, "AC/DC")])
+    result = pipeline.answer("Who is artist 1?")
+    assert result.reply == reply(sql)
+    assert (list(result.data.columns), rows(result)) == (["id", "name"], [(1, "AC/DC")])
+    assert result.seconds > 0
+    assert result.plan[0]["Plan"]["Plan Rows"] == 1
+
+
+def test_nulls_do_not_change_whole_numbers(fake_llm):
+    fake_llm("SELECT reports_to FROM employee ORDER BY employee_id LIMIT 2")
+    assert [str(value) for value in pipeline.answer("Who reports to whom?").data["reports_to"]] == ["None", "1"]
+
+
+def test_runs_blocks_and_failures_are_logged(fake_llm):
+    for sql in ["SELECT 1 AS n LIMIT 1", "DROP TABLE artist", "SELECT CAST('x' AS INT) LIMIT 1"]:
+        fake_llm(sql)
+        try:
+            pipeline.answer("Größe?")
+        except pipeline.QueryError:
+            pass
+    ran, blocked, failed = audit_log()
+    assert (ran["status"], ran["question"], ran["sql"], ran["rows"]) == ("ran", "Größe?", "SELECT 1 AS n LIMIT 1", 1)
+    assert (blocked["status"], blocked["sql"]) == ("blocked", "DROP TABLE artist") and blocked["reason"]
+    assert failed["status"] == "failed" and "did not run" in failed["reason"]
+
+
+def test_a_broken_log_never_lets_a_blocked_query_run(monkeypatch, tmp_path, fake_llm):
+    monkeypatch.setattr(audit, "AUDIT_LOG", tmp_path)  # a folder cannot be opened as a file
+    fake_llm("DROP TABLE artist")
+    with pytest.raises(pipeline.QueryError, match="blocked"):
+        pipeline.answer("anything")
 
 
 def test_ambiguous_question_lists_interpretations_and_runs_nothing(fake_llm):
@@ -60,7 +100,7 @@ def test_ambiguous_question_lists_interpretations_and_runs_nothing(fake_llm):
 
 def test_a_single_interpretation_is_answered(fake_llm):
     fake_llm("SELECT name FROM artist WHERE artist_id = 1", ["Who is artist 1?"])
-    assert pipeline.answer("Who is artist 1?").rows == [("AC/DC",)]
+    assert rows(pipeline.answer("Who is artist 1?")) == [("AC/DC",)]
 
 
 def test_unanswerable_question_runs_nothing(fake_llm):
@@ -72,12 +112,12 @@ def test_unanswerable_question_runs_nothing(fake_llm):
 def test_no_matching_rows_is_a_normal_answer(fake_llm):
     fake_llm("SELECT name FROM artist WHERE artist_id = -1")
     result = pipeline.answer("Who is artist -1?")
-    assert (result.columns, result.rows) == (["name"], [])
+    assert (list(result.data.columns), len(result.data)) == (["name"], 0)
 
 
 def test_percent_and_colon_in_sql_are_kept(fake_llm):
     fake_llm("SELECT name, ':x' FROM artist WHERE name LIKE '%C/D%'")
-    assert pipeline.answer("Who has C/D in the name?").rows == [("AC/DC", ":x")]
+    assert rows(pipeline.answer("Who has C/D in the name?")) == [("AC/DC", ":x")]
 
 
 @pytest.mark.parametrize("sql", [
@@ -104,9 +144,9 @@ def test_blocked_sql_never_runs(monkeypatch, fake_llm, sql):
 def test_large_results_are_cut_and_the_sql_that_ran_is_shown(monkeypatch, fake_llm):
     fake_llm("SELECT track_id FROM track")
     result = pipeline.answer("List all tracks")
-    assert len(result.rows) == 1000 and "LIMIT 1000" in result.reply.sql
+    assert len(result.data) == 1000 and "LIMIT 1000" in result.reply.sql
     monkeypatch.setitem(config.GUARDRAILS, "row_limit", False)
-    assert len(pipeline.answer("List all tracks").rows) == 3503
+    assert len(pipeline.answer("List all tracks").data) == 3503
 
 
 @pytest.mark.parametrize("sql", [
@@ -122,6 +162,7 @@ def test_oversized_queries_are_blocked_before_they_run(monkeypatch, fake_llm, sq
     with pytest.raises(pipeline.QueryError, match="too much data"):
         pipeline.answer("anything")
     assert all(sql.startswith(("SET LOCAL", "EXPLAIN (FORMAT JSON)")) for sql in ran)
+    assert [entry["status"] for entry in audit_log()] == ["blocked"]
 
 
 # Endless, but the estimate is small, so only the timeout stops it.
