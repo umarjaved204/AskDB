@@ -36,12 +36,12 @@ def test_correct_becomes_an_example_without_the_added_limit(review):
 
 def test_incorrect_becomes_an_eval_case_with_the_typed_sql(review):
     case = {"question": "Who is artist 1?", "sql": "SELECT name\nFROM artist WHERE artist_id = 2",
-            "expects": "rows", "rows": [["Accept"]]}
+            "category": "feedback", "expects": "rows", "rows": [["Accept"]]}
     assert review(False, "p", "SELECT name", "FROM artist WHERE artist_id = 2", "", "y") == ([], [case], 0)
 
 
 def test_incorrect_can_expect_a_clarification(review):
-    case = {"question": "Who is artist 1?", "expects": "clarification"}
+    case = {"question": "Who is artist 1?", "category": "ambiguous", "expects": "clarification"}
     assert review(False, "p", "clarification", "", "y") == ([], [case], 0)
 
 

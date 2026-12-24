@@ -14,7 +14,8 @@ from askdb.prompts import EXAMPLES, EXAMPLES_FILE  # noqa: E402
 
 QUESTIONS_FILE = ROOT / "eval" / "questions.jsonl"
 PHASE1_FILE = ROOT / "tests" / "fixtures" / "phase1_queries.json"
-NO_SQL = ("clarification", "unanswerable")  # eval cases where the right outcome is not a result
+# Eval cases where the right outcome is not a result, and their category.
+NO_SQL = {"clarification": "ambiguous", "unanswerable": "unanswerable"}
 
 
 def clean(text: str) -> str:
@@ -61,7 +62,7 @@ def promote(entry: dict) -> bool:
         sql = "\n".join(iter(input, "")).strip()
     case = {"question": question, "sql": sql}
     if not correct and sql.lower() in NO_SQL:
-        case = {"question": question, "expects": sql.lower()}
+        case = {"question": question, "category": NO_SQL[sql.lower()], "expects": sql.lower()}
     else:
         try:
             data = pipeline.run_edited(question, sql).data
@@ -77,7 +78,7 @@ def promote(entry: dict) -> bool:
                 print(f"The result was cut at {MAX_ROWS} rows. An eval case needs the whole result.")
                 return False
             rows = [[None if value is None else str(value) for value in row] for row in data.to_numpy()]
-            case |= {"expects": "rows", "rows": rows}
+            case |= {"category": "feedback", "expects": "rows", "rows": rows}
     path = EXAMPLES_FILE if correct else QUESTIONS_FILE
     if input(f"Is this right, and free of personal data? Add it to {path.name}? [y/N] ").strip().lower() != "y":
         return False
