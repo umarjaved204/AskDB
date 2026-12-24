@@ -13,7 +13,7 @@ from sqlalchemy import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
 from askdb.config import (
-    GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MULTI_QUERY, QUERY_TIMEOUT_SECONDS,
+    GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MAX_SQL_LENGTH, MULTI_QUERY, QUERY_TIMEOUT_SECONDS,
 )
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
@@ -41,7 +41,7 @@ class QueryError(Exception):
 
 
 class InvalidQuestionError(QueryError):
-    """The question is empty or too long."""
+    """The question or the edited SQL is empty or too long."""
 
 
 class BlockedError(QueryError):
@@ -76,6 +76,16 @@ class Answer(NamedTuple):
     second: SecondVersion | None  # None: not compared, because it is off, failed or was blocked
     confidence: Confidence
     guardrails: list[CheckResult]  # every check, in the order of a blocked query
+
+
+class Edited(NamedTuple):
+    """The result of SQL that the user edited. No LLM saw it, so it has no explanation and no confidence score."""
+
+    sql: str  # what ran, with the row limit
+    data: pd.DataFrame
+    seconds: float
+    warnings: list[str] | None  # from the sanity checks; None: not checked
+    guardrails: list[CheckResult]
 
 
 class Clarification(NamedTuple):
@@ -138,9 +148,10 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
         seconds = perf_counter() - start
     except SQLAlchemyError as error:
         log.exception("Query failed: %s", sql)
-        message = "That question produced a query that did not run. Try rewording it."
+        message = ("That SQL did not run. Check it and try again." if source == "edited"
+                   else "That question produced a query that did not run. Try rewording it.")
         if isinstance(getattr(error, "orig", None), QueryCanceled):
-            message = "That query took too long and was stopped. Try a narrower question."
+            message = "That query took too long and was stopped. Try a narrower one."
         record("failed", question, sql, reason=message, **tags)
         raise QueryError(message) from error
     # dtype=object: otherwise a NULL turns whole numbers into decimals, such as 2 into 2.0
@@ -170,6 +181,27 @@ def _ask_second(system: str, question: str, first: SQLReply, data: pd.DataFrame,
     return SecondVersion(sql, second, difference)
 
 
+def _open_connection() -> Connection:
+    try:
+        return connect()
+    except SQLAlchemyError as error:
+        log.exception("Database connection failed")
+        raise UnavailableError("The database is unavailable right now. Please try again in a minute.") from error
+
+
+def run_edited(question: str, sql: str) -> Edited:
+    """Run SQL that the user edited, with the same guardrails and sanity checks. The question is only for the log."""
+    sql = sql.strip()
+    if not sql:
+        raise InvalidQuestionError("Please type some SQL.")
+    if len(sql) > MAX_SQL_LENGTH:
+        raise InvalidQuestionError(f"That SQL is too long. Please use at most {MAX_SQL_LENGTH} characters.")
+    with _open_connection() as conn:
+        schema = get_schema(conn, include_hidden=True)
+        ran, data, seconds, _, guardrails = _run(conn, question, sql, schema, "edited")
+        return Edited(ran, data, seconds, check_result(conn, sql, data, schema), guardrails)
+
+
 def answer(question: str, session_id: str | None = None) -> Answer | Clarification:
     """Turn the question into SQL, run it read-only and return the result. Ambiguous questions are not run."""
     question = question.strip()
@@ -177,12 +209,7 @@ def answer(question: str, session_id: str | None = None) -> Answer | Clarificati
         raise InvalidQuestionError("Please type a question.")
     if len(question) > MAX_QUESTION_LENGTH:
         raise InvalidQuestionError(f"That question is too long. Please use at most {MAX_QUESTION_LENGTH} characters.")
-    try:
-        conn = connect()
-    except SQLAlchemyError as error:
-        log.exception("Database connection failed")
-        raise UnavailableError("The database is unavailable right now. Please try again in a minute.") from error
-    with conn:
+    with _open_connection() as conn:
         context = get_schema(conn), get_foreign_keys(conn), get_sample_values(conn)
         try:
             context = filter_schema(question, *context)

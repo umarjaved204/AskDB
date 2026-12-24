@@ -222,3 +222,46 @@ def test_database_down_gives_a_friendly_error(monkeypatch):
     with pytest.raises(pipeline.QueryError, match="unavailable") as error:
         pipeline.answer("anything")
     assert "secret_detail" not in str(error.value)
+
+
+def test_edited_sql_runs_without_an_llm(monkeypatch):
+    monkeypatch.setattr(pipeline, "generate_sql", lambda *args, **kwargs: pytest.fail("the LLM was asked"))
+    monkeypatch.setattr(pipeline, "back_translate", lambda *args: pytest.fail("the LLM was asked"))
+    result = pipeline.run_edited("Who?", " SELECT name FROM artist WHERE artist_id = 1 ")
+    assert rows(result) == [("AC/DC",)] and "LIMIT 1000" in result.sql and result.warnings == []
+    assert len(result.guardrails) == 8 and all(check.passed for check in result.guardrails)
+    [entry] = audit_log()
+    assert (entry["status"], entry["source"], entry["question"]) == ("ran", "edited", "Who?")
+
+
+def test_edited_sql_gets_the_sanity_checks():
+    result = pipeline.run_edited("Who?", "SELECT invoice_id FROM invoice WHERE invoice_date >= '2050-01-01'")
+    assert "No invoice_date matches the dates" in result.warnings[0]
+
+
+@pytest.mark.parametrize("sql", [
+    "DROP TABLE artist", "SELECT 1; DELETE FROM artist", "SELECT email FROM customer", "SELECT * FROM customer",
+    "SELECT pg_sleep(5)", "SELECT nothing FROM artist", "SELECT * FROM pg_user", "not sql (",
+    "SELECT COUNT(*) FROM track a, track b, track c",
+])
+def test_unsafe_edited_sql_is_blocked(sql):
+    with pytest.raises(pipeline.BlockedError):
+        pipeline.run_edited("Who?", sql)
+    [entry] = audit_log()
+    assert (entry["status"], entry["source"]) == ("blocked", "edited")
+
+
+@pytest.mark.parametrize("sql, message", [
+    (" ", "type some SQL"),
+    (f"SELECT '{'x' * config.MAX_SQL_LENGTH}'", "too long"),
+])
+def test_empty_and_long_edited_sql_is_refused(monkeypatch, sql, message):
+    monkeypatch.setattr(pipeline, "connect", lambda: pytest.fail("the database was asked"))
+    with pytest.raises(pipeline.InvalidQuestionError, match=message):
+        pipeline.run_edited("Who?", sql)
+
+
+def test_edited_sql_that_fails_gives_a_friendly_error():
+    with pytest.raises(pipeline.QueryError, match="That SQL did not run") as error:
+        pipeline.run_edited("Who?", "SELECT CAST('secret_detail' AS INT)")
+    assert "secret_detail" not in str(error.value)

@@ -1,7 +1,7 @@
 """Confidence card and the warnings about an answer."""
 import streamlit as st
 
-from askdb.pipeline import Answer
+from askdb.pipeline import Answer, Edited
 from askdb.validation.confidence import Confidence, breakdown
 
 LABELS = {
@@ -45,14 +45,17 @@ def _warning(number: int, label: str, text: str) -> None:
         st.text(text)  # it can hold names from the SQL or words from the LLM, so never Markdown
 
 
-def warnings(answer: Answer) -> None:
+def warnings(answer: Answer | Edited) -> None:
     found = []
-    if answer.confidence.low:
-        found.append(("Low confidence", "This result may not answer your question."))
-    check = answer.back_translation
-    if check and check.verdict != "same":
-        label = "Different meaning" if check.verdict == "different" else "Partly different meaning"
-        found.append((label, " ".join([f"The SQL answers: {check.question}", *check.differences])))
+    if isinstance(answer, Answer):
+        if answer.confidence.low:
+            found.append(("Low confidence", "This result may not answer your question."))
+        check = answer.back_translation
+        if check and check.verdict != "same":
+            label = "Different meaning" if check.verdict == "different" else "Partly different meaning"
+            found.append((label, " ".join([f"The SQL answers: {check.question}", *check.differences])))
+    elif answer.warnings is None:  # an answer shows this in its confidence card
+        found.append(("Not checked", "The result checks did not run."))
     found += [("Warning", text) for text in answer.warnings or []]
     for number, (label, text) in enumerate(found):
         _warning(number, label, text)

@@ -35,6 +35,7 @@ NOT_CHECKED_CAP = 70  # highest score when back-translation failed
 LOW_CONFIDENCE = 60  # a score below this gives a warning
 
 MAX_QUESTION_LENGTH = 500  # characters
+MAX_SQL_LENGTH = 5000  # characters of SQL that the user edited
 MAX_QUESTIONS_PER_DAY = 100  # all users together, by UTC day; one question makes about 4 LLM calls
 
 LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored
