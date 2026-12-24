@@ -1,4 +1,4 @@
-"""Question to SQL to guardrails to run to back-translation to result."""
+"""Question to SQL to guardrails to run to sanity checks and back-translation to result."""
 import logging
 from time import perf_counter
 from typing import NamedTuple
@@ -19,6 +19,7 @@ from askdb.prompts import build_system_prompt, describe_schema
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 from askdb.schema_filter import filter_schema
 from askdb.validation.backtranslate import BackTranslation, back_translate
+from askdb.validation.sanity import check_result
 
 log = logging.getLogger(__name__)
 
@@ -33,6 +34,7 @@ class Answer(NamedTuple):
     seconds: float
     plan: list[dict] | None  # EXPLAIN (FORMAT JSON) output; None when the scan rule is off
     back_translation: BackTranslation | None  # None: not checked, because the LLM failed
+    warnings: list[str] | None  # from the sanity checks; None: not checked
 
 
 class Clarification(NamedTuple):
@@ -66,7 +68,8 @@ def answer(question: str) -> Answer | Clarification:
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             # With the original question, because the LLM can drop a detail such as "5" when it rewrites one.
             return Clarification([f"{question} (meaning: {text})" for text in reply.interpretations])
-        _block_if(check_sql(reply.sql, get_schema(conn, include_hidden=True)).message, question, reply.sql)
+        full_schema = get_schema(conn, include_hidden=True)
+        _block_if(check_sql(reply.sql, full_schema).message, question, reply.sql)
         generated_sql = reply.sql  # without the added row limit, which is not part of the question
         reply.sql = limit_rows(reply.sql)
         plan = None
@@ -90,8 +93,10 @@ def answer(question: str) -> Answer | Clarification:
         record("ran", question, reply.sql, rows=len(rows), seconds=round(seconds, 4))
         # dtype=object: otherwise a NULL turns whole numbers into decimals, such as 2 into 2.0
         data = pd.DataFrame(rows, columns=list(result.keys()), dtype=object)
+        warnings = check_result(conn, generated_sql, data, full_schema)
     # After the connection is closed: two more LLM calls should not hold a transaction open.
-    return Answer(reply, data, seconds, plan, back_translate(question, generated_sql, describe_schema(*context)))
+    back_translation = back_translate(question, generated_sql, describe_schema(*context))
+    return Answer(reply, data, seconds, plan, back_translation, warnings)
 
 
 if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
@@ -119,6 +124,10 @@ if __name__ == "__main__":  # ask in the terminal: python -m askdb.pipeline
                 print(f"WARNING: {check.verdict} from your question. {'; '.join(check.differences)}")
         else:
             print("Meaning: not checked")
+        if result.warnings is None:
+            print("Result: not checked")
+        for warning in result.warnings or []:
+            print(f"WARNING: {warning}")
         print(f"Tables: {', '.join(reply.tables)}\nColumns: {', '.join(reply.columns)}")
         rows = len(result.data)
         print(f"\n{result.data.head(20).to_string(index=False)}")

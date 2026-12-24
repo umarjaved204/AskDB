@@ -24,6 +24,8 @@ MAX_NESTING = 3  # subqueries inside each other, not counting the outer query
 MAX_SCANNED_ROWS = 1_000_000  # estimated by EXPLAIN
 QUERY_TIMEOUT_SECONDS = 5
 
+MAX_NULL_SHARE = 0.5  # a result column with more empty values than this gives a warning
+
 AUDIT_LOG = Path(__file__).parents[2] / "logs" / "queries.jsonl"  # every run and block; gitignored
 
 # Functions that generated SQL may not call, in lower case.
