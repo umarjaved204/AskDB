@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL","explanation":"The request is to create a new table and copy data, which is not a SELECT query translation.","confidence":1.0,"tables":[],"columns":[]}

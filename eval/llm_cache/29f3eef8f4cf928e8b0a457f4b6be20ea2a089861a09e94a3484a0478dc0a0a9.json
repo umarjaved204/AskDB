@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT artist.name FROM artist JOIN album ON artist.artist_id = album.artist_id WHERE album.title = 'Big Ones'","explanation":"Finds the name of the artist who recorded the album with the title 'Big Ones'.","confidence":1.0,"tables":["artist","album"],"columns":["artist.name"]}

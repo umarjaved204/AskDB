@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(DISTINCT country) AS country_count FROM customer","explanation":"Counts the number of distinct countries from which customers originate.","confidence":1.0,"tables":["customer"],"columns":["customer.country"]}

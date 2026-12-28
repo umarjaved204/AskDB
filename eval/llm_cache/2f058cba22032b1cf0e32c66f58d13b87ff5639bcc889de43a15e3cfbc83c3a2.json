@@ -1,0 +1,1 @@
+{"differences":["Asked filters for customers with zero purchases in Metal genre; answered filters for customers with at least one purchase outside Metal genre","Opposite inclusion criteria: asked excludes any Metal purchases, answered includes customers even if they bought Metal as long as they also bought non‑Metal"],"verdict":"different"}

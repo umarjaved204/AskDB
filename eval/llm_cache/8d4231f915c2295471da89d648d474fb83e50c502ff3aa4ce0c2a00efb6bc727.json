@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT SUM(total) AS revenue FROM invoice WHERE EXTRACT(YEAR FROM invoice_date) = 2024;","explanation":"Sums the total amount of all invoices dated in the year 2024 to get the revenue for that year.","confidence":1.0,"tables":["invoice"],"columns":["invoice.total","invoice.invoice_date"]}

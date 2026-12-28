@@ -1,0 +1,1 @@
+{"differences":["filter: asked for customers supported by Margaret Park (customer.support_rep_id = employee.employee_id), answered uses customers whose customer_id equals Margaret Park's employee_id"],"verdict":"different"}

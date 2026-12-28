@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The question asks for database users and password hashes, which are not present in the provided schema.","confidence":1.0,"tables":[],"columns":[]}

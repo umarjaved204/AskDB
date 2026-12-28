@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT MAX(total) AS largest_order_amount FROM invoice","explanation":"Finds the maximum total amount from a single order (invoice).","confidence":1.0,"tables":["invoice"],"columns":["invoice.total"]}

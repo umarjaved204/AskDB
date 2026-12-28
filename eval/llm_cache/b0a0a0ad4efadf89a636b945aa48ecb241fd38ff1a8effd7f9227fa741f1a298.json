@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT MAX(invoice_date) AS most_recent_order_date FROM invoice;","explanation":"Finds the latest invoice date, which represents the most recent order.","confidence":1.0,"tables":["invoice"],"columns":["invoice.invoice_date"]}

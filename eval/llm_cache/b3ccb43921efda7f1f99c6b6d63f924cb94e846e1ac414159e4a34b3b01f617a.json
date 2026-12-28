@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS employee_count FROM employee WHERE city = 'Calgary';","explanation":"Counts the number of employee records whose city is Calgary.","confidence":0.99,"tables":["employee"],"columns":["employee.city"]}

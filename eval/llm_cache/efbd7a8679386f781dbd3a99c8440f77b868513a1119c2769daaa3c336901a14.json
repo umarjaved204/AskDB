@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request is not a query about the provided database schema.","confidence":1.0,"tables":[],"columns":[]}

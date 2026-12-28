@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The question asks about weather, which is not represented in the database schema.","confidence":1.0,"tables":[],"columns":[]}

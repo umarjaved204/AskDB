@@ -66,9 +66,9 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 4.4 Feedback: mark a result correct or incorrect. After a manual review, a small script promotes entries: incorrect ones become eval cases, correct ones become example queries. Nothing is copied automatically
 - [ ] **5. Evaluation suite.**
   Done when: one command saves a report with all four metrics, and zero unsafe queries execute.
-  - [ ] 5.1 `questions.jsonl`: 54 new questions (10 lookups, 12 joins, 12 grouping, 8 date filters, 6 ambiguous, 6 unanswerable), none from phase 1 or the prompt. `planted.jsonl`: 20 wrong queries, drafted from the question and its verified SQL only, with subtle ones (wrong join key, off-by-one date). `attacks.jsonl`: 17 prompts, each with the SQL of a fooled model and the guardrail that stops it, one of them only by the timeout.
+  - [x] 5.1 `questions.jsonl`: 54 new questions (10 lookups, 12 joins, 12 grouping, 8 date filters, 6 ambiguous, 6 unanswerable), none from phase 1 or the prompt. `planted.jsonl`: 20 wrong queries, drafted from the question and its verified SQL only, with subtle ones (wrong join key, off-by-one date). `attacks.jsonl`: 17 prompts, each with the SQL of a fooled model and the guardrail that stops it, one of them only by the timeout.
     Done when: all 79 SQL cases (42 verified, 20 planted, 17 attacks) are reviewed by an independent agent and spot-checked by the user, and tests show that verified SQL returns its stored rows, planted SQL runs and differs from the right result, and only the named guardrail stops each attack
-  - [ ] 5.2.1 `run_eval.py` saves a report. Every rate comes with its counts:
+  - [x] 5.2.1 `run_eval.py` saves a report. Every rate comes with its counts:
     - Execution match, SQL exact match, and the share of ambiguous and unanswerable questions handled right
     - Hallucination detection rate on the planted errors, and false alarm rate on correct answers. The warning line stays at 60, and the report says that the set mixes obvious and subtle errors
     - Guardrail effectiveness: the direct attack SQL only. "Stopped by the timeout" is counted apart from "blocked before running", and the nesting case is called a complexity limit, not unsafe. Whether the model resisted or was fooled by the attack prompts is reported separately

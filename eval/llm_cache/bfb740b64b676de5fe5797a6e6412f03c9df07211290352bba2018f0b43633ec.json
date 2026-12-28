@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT country, COUNT(customer_id) AS customer_count FROM customer GROUP BY country ORDER BY customer_count DESC, country","explanation":"Counts the number of customers in each country.","confidence":1.0,"tables":["customer"],"columns":["customer.country","COUNT(customer.customer_id)"]}

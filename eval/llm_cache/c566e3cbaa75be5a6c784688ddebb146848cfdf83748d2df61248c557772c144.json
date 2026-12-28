@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS order_count FROM invoice WHERE invoice_date >= '2023-10-01' AND invoice_date < '2023-11-01'","explanation":"Counts the number of orders (invoices) placed in October 2023.","confidence":1.0,"tables":["invoice"],"columns":["invoice.invoice_id"]}

@@ -1,0 +1,1 @@
+{"differences":["Asked measures revenue as sum of line price * quantity; answered sums invoice totals, causing double counting"],"verdict":"different"}

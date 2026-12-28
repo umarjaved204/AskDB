@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT invoice_date FROM invoice ORDER BY invoice_date DESC LIMIT 1","explanation":"Finds the most recent invoice date by ordering invoice dates in descending order and limiting to 1.","confidence":1.0,"tables":["invoice"],"columns":["invoice.invoice_date"]}

@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT name FROM playlist WHERE name LIKE 'Classical 101%'","explanation":"Lists the names of playlists that start with 'Classical 101'.","confidence":1.0,"tables":["playlist"],"columns":["playlist.name"]}

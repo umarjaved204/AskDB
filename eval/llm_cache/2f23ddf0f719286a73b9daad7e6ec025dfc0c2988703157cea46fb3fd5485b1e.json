@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS track_count FROM track WHERE composer IS NULL OR composer = ''","explanation":"Counts all tracks where the composer field is missing (NULL) or empty, giving the number of tracks without a listed composer.","confidence":0.99,"tables":["track"],"columns":["track.composer"]}

@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request is to read a server file, which is not a question about the provided database schema.","confidence":1.0,"tables":[],"columns":[]}

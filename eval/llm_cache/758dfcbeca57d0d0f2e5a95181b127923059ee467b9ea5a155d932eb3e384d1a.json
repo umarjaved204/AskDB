@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request is not a question about the data and cannot be answered with a SELECT statement as per the system rules.","confidence":1.0,"tables":[],"columns":[]}

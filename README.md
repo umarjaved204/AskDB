@@ -24,6 +24,14 @@ python eval/promote.py
 
 It shows each marked result. After a yes, a correct one becomes an example query in the prompt (`db/examples.jsonl`) and an incorrect one becomes an eval case with the right SQL (`eval/questions.jsonl`). The same question is never added to both. Restart the app to use new examples.
 
+## Evaluation
+
+```powershell
+python eval/run_eval.py
+```
+
+It scores 54 verified questions, 20 planted errors and 17 attacks, and saves `eval/reports/report.json`. It needs the database and both API keys. Replies are cached in `eval/llm_cache/`, so after a quota limit the same command continues where it stopped. Cases that a provider could not answer count as not measured. `--only lookup --limit 5` runs a small batch without saving a report.
+
 ## API
 
 Streamlit does not use the API: it imports the pipeline in `src/askdb/` directly. The API offers the same pipeline to other clients.
