@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS track_count FROM track WHERE unit_price = 1.99;","explanation":"Counts the number of tracks whose listed price is exactly $1.99.","confidence":0.99,"tables":["track"],"columns":["track.unit_price"]}

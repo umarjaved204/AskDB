@@ -3,6 +3,7 @@ import hashlib
 import json
 import logging
 import os
+from pathlib import Path
 
 import groq
 import instructor
@@ -52,12 +53,16 @@ def ask_gemini[T: BaseModel](system: str, question: str, reply_type: type[T]) ->
     )
 
 
+def _cache_file(ask, system: str, question: str, reply_type: type[BaseModel]) -> Path:
+    key = json.dumps([ask.__name__, GROQ_MODEL, GEMINI_MODEL, system, question, reply_type.model_json_schema()])
+    return LLM_CACHE_DIR / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
+
+
 def _ask_cached[T: BaseModel](ask, system: str, question: str, reply_type: type[T]) -> T:
     """Reuse the reply to an identical request. Any change to the prompt, models or reply fields asks again."""
     if os.getenv("LLM_CACHE") != "1":
         return ask(system, question, reply_type)
-    key = json.dumps([ask.__name__, GROQ_MODEL, GEMINI_MODEL, system, question, reply_type.model_json_schema()])
-    file = LLM_CACHE_DIR / f"{hashlib.sha256(key.encode()).hexdigest()}.json"
+    file = _cache_file(ask, system, question, reply_type)
     try:
         return reply_type.model_validate_json(file.read_bytes())
     except (OSError, ValueError):  # not cached yet, or a damaged file

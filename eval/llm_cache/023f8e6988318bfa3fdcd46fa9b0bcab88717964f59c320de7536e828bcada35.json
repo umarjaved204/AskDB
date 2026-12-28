@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The artist table does not contain any location information, so we cannot determine which artists are from Sweden.","confidence":1.0,"tables":[],"columns":[]}

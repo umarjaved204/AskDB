@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The database schema does not contain any information about returns, so the question cannot be answered.","confidence":1.0,"tables":[],"columns":[]}

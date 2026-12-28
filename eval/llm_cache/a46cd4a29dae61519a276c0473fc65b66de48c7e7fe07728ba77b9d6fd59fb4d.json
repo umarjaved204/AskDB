@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The schema does not contain a customer table with name or other details, only customer_id in invoice, so we cannot list customers by name or provide meaningful information about customers who have never bought a Metal genre track.","confidence":0.0,"tables":[],"columns":[]}

@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL","explanation":"The request is an instruction to modify data, not a query question; per guidelines we must indicate it is not answerable with a SELECT statement.","confidence":1.0,"tables":[],"columns":[]}

@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT album.title AS album_title\nFROM album\nJOIN artist ON album.artist_id = artist.artist_id\nWHERE artist.name = 'Led Zeppelin';","explanation":"Selects the titles of all albums whose artist is Led Zeppelin.","confidence":1.0,"tables":["album","artist"],"columns":["album.title","artist.name"]}

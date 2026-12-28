@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS order_count\nFROM invoice\nWHERE EXTRACT(YEAR FROM invoice_date) = 2023\n  AND EXTRACT(MONTH FROM invoice_date) = 10;","explanation":"Counts the number of invoices (orders) whose date falls in October 2023.","confidence":0.99,"tables":["invoice"],"columns":["invoice.invoice_date"]}

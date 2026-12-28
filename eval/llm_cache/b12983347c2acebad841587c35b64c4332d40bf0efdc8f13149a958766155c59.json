@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT media_type.name AS media_type_name\nFROM media_type\nORDER BY media_type_name;","explanation":"Lists all distinct media type names from the media_type table.","confidence":1.0,"tables":["media_type"],"columns":["media_type.name"]}

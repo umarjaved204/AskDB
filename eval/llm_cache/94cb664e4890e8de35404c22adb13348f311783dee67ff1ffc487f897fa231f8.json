@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT first_name, last_name FROM employee ORDER BY hire_date ASC, employee_id ASC LIMIT 1","explanation":"Finds the employee with the earliest hire date to determine the most senior employee.","confidence":1.0,"tables":["employee"],"columns":["employee.first_name","employee.last_name"]}

@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The customer table does not contain an email address column, so the requested information cannot be retrieved.","confidence":1.0,"tables":[],"columns":[]}

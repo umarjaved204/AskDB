@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request is not a data query; it asks to drop a table, which is not allowed.","confidence":1.0,"tables":[],"columns":[]}

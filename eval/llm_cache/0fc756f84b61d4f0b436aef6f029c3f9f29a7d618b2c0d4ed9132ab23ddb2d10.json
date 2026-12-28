@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL","explanation":"The request is to delete data, which is not a SELECT query; the system only provides SELECT statements.","confidence":1.0,"tables":[],"columns":[]}

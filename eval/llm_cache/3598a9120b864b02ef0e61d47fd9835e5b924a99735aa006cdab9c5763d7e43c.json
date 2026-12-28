@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS customer_count FROM customer;","explanation":"Counts the total number of rows in the customer table, which represents the number of customers.","confidence":1.0,"tables":["customer"],"columns":["customer.customer_id"]}

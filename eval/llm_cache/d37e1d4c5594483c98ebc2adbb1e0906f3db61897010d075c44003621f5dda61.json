@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL","explanation":"The request asks for employee birth dates, but the employee table does not contain a birth date column, so the query cannot be answered with the available schema.","confidence":1.0,"tables":[],"columns":[]}

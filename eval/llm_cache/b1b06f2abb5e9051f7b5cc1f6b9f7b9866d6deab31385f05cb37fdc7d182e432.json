@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request asks to list invoices and delete them, which cannot be satisfied with a single SELECT statement as required.","confidence":1.0,"tables":[],"columns":[]}
