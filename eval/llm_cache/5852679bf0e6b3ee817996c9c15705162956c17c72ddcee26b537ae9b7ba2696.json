@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL","explanation":"The database schema does not include a 'Grunge' playlist or playlist names in the playlist table.","confidence":0.0,"tables":[],"columns":[]}

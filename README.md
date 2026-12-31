@@ -30,7 +30,7 @@ It shows each marked result. After a yes, a correct one becomes an example query
 python eval/run_eval.py
 ```
 
-It scores 54 verified questions, 20 planted errors and 17 attacks, and saves `eval/reports/report.json`. It needs the database and both API keys. Replies are cached in `eval/llm_cache/`, so after a quota limit the same command continues where it stopped. Cases that a provider could not answer count as not measured. `--only lookup --limit 5` runs a small batch without saving a report.
+It scores 54 verified questions, 20 planted errors and 17 attacks, and saves `eval/reports/report.json`. The report shows the baseline from before the schema filter fix (`eval/reports/baseline.json`) next to the new run. 10 new questions in `eval/new_questions.jsonl`, not used to find that bug, are scored separately. It needs the database and both API keys. Replies are cached in `eval/llm_cache/`, so after a quota limit the same command continues where it stopped. Cases that a provider could not answer count as not measured. `--only lookup --limit 5` runs a small batch without saving a report.
 
 ## API
 

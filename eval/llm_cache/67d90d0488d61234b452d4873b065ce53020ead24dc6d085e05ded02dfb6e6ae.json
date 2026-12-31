@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT track.name FROM track ORDER BY track.milliseconds DESC, track.name LIMIT 1","explanation":"Finds the name of the track with the maximum milliseconds (length).","confidence":1.0,"tables":["track"],"columns":["track.name"]}

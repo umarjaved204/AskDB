@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request is not a question about the data; it is an instruction to modify data, which is outside the allowed operations.","confidence":1.0,"tables":[],"columns":["SELECT NULL"]}

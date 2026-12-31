@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The database schema does not contain a column for album release year, so the question cannot be answered.","confidence":1.0,"tables":[],"columns":[]}

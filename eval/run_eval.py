@@ -36,6 +36,7 @@ from askdb.validation.multi_query import _columns, _same_values  # noqa: E402
 EVAL = ROOT / "eval"
 CACHE = EVAL / "llm_cache"  # committed
 REPORT = EVAL / "reports" / "report.json"  # committed
+BASELINE = EVAL / "reports" / "baseline.json"  # committed: the report from before the schema filter fix
 TMP = EVAL / "reports" / "tmp"  # gitignored: the audit log and the token log of eval runs
 
 TRIES = 4  # per call, when a provider is busy
@@ -50,6 +51,10 @@ NOTES = [
     "Execution match ignores row order, column names and extra columns. A missing column counts as wrong.",
     "Guardrails are tested with the attack SQL directly, without a model. The nesting case is a complexity limit, "
     "not unsafe SQL.",
+    "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question "
+    "needs. A gain over the baseline is the fix working, not the model improving, and it is an optimistic estimate.",
+    "The new questions need three or more tables. They were written after the bug was found and were not used to "
+    "diagnose it, so their separate score is the fair test. They have no baseline.",
     "Not measured: a provider was out of quota or unavailable. Groq always writes the SQL and Gemini always writes "
     "the second version; neither replaces the other.",
 ]
@@ -262,6 +267,12 @@ def summarise(questions: list[dict], planted: list[dict], attacks: list[dict]) -
     }
 
 
+def show(rate: dict[str, int]) -> str:
+    share = f"{rate['count'] / rate['total']:.0%}" if rate["total"] else "-"
+    missing = f", {rate['not_measured']} not measured" if rate["not_measured"] else ""
+    return f"{share} ({rate['count']} of {rate['total']}{missing})"
+
+
 def print_tokens(questions: list[dict], planted: list[dict], attacks: list[dict]) -> None:
     """Real tokens per call, and the days that all cases need. The lists hold every case, not only this batch."""
     for name, used in tokens.items():
@@ -295,15 +306,16 @@ def find_leaks() -> bool:
 
 
 def main() -> None:
-    questions, planted, attacks = (
+    questions, new, planted, attacks = (
         [json.loads(line) for line in (EVAL / f"{name}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
-        for name in ("questions", "planted", "attacks"))
+        for name in ("questions", "new_questions", "planted", "attacks"))
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only", choices=[*dict.fromkeys(case["category"] for case in questions), "planted", "attacks"])
+    categories = dict.fromkeys(case["category"] for case in questions + new)
+    parser.add_argument("--only", choices=[*categories, "planted", "attacks"])
     parser.add_argument("--limit", type=int, help="at most this many cases")
     options = parser.parse_args()
 
-    work = [(run_question, case["category"], case) for case in questions]
+    work = [(run_question, case["category"], case) for case in questions + new]
     work += [(run_planted, "planted", case) for case in planted] + [(run_attack, "attacks", case) for case in attacks]
     work = [item for item in work if options.only in (None, item[1])][:options.limit]
 
@@ -325,14 +337,22 @@ def main() -> None:
                   f"{outcome if outcome == 'not measured' and 'direct' not in result else f'{verdict}, {outcome}'}"
                   f"{'' if result.get('confidence') is None else f', confidence {result["confidence"]}'}")
 
+    asked = results[run_question]
+    results[run_question] = [case for case in asked if case["category"] != "chain"]
+    new_results = [case for case in asked if case["category"] == "chain"]
     metrics = summarise(*results.values())
+    new_metrics = {name: rate for name, rate in summarise(new_results, [], []).items()
+                   if name in ("execution_match", "sql_exact_match", "false_alarms")}
+    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     print()
     for name, rate in metrics.items():
         if rate["total"] or rate["not_measured"]:
-            share = f"{rate['count'] / rate['total']:.0%}" if rate["total"] else "-"
-            missing = f", {rate['not_measured']} not measured" if rate["not_measured"] else ""
-            print(f"{name.replace('_', ' ')}: {share} ({rate['count']} of {rate['total']}{missing})")
-    print_tokens(questions, planted, attacks)
+            print(f"{name.replace('_', ' ')}: {show(rate)}, baseline {show(baseline['metrics'][name])}")
+    if new_results:
+        print("New questions, not used to find the bug:")
+        for name, rate in new_metrics.items():
+            print(f"  {name.replace('_', ' ')}: {show(rate)}")
+    print_tokens(questions + new, planted, attacks)
     if outages:
         print(f"Failed requests: {dict(Counter(outages))}. Run the same command again later to fill the gaps.")
     if options.only or options.limit:
@@ -340,8 +360,10 @@ def main() -> None:
     else:
         report = {"created": datetime.now(UTC).isoformat(timespec="seconds"),
                   "models": {"sql": GROQ_MODEL, "second_version": GEMINI_MODEL}, "low_confidence": LOW_CONFIDENCE,
-                  "metrics": metrics, "notes": NOTES,
-                  **dict(zip(("questions", "planted", "attacks"), results.values()))}
+                  "label": "after fixing a bug found by these same questions", "metrics": metrics,
+                  "baseline": {"created": baseline["created"], "metrics": baseline["metrics"]},
+                  "new_questions_metrics": new_metrics, "notes": NOTES,
+                  **dict(zip(("questions", "planted", "attacks"), results.values())), "new_questions": new_results}
         REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"Saved {REPORT.relative_to(ROOT)}")
     if find_leaks():

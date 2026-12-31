@@ -12,8 +12,9 @@ from askdb.prompts import EXAMPLES
 from askdb.validation.multi_query import find_difference
 
 EVAL = Path(__file__).parents[1] / "eval"
-QUESTIONS, PLANTED, ATTACKS = (promote._read(EVAL / f"{name}.jsonl") for name in ("questions", "planted", "attacks"))
-VERIFIED = {case["question"]: case for case in QUESTIONS if case["expects"] == "rows"}
+QUESTIONS, NEW, PLANTED, ATTACKS = (
+    promote._read(EVAL / f"{name}.jsonl") for name in ("questions", "new_questions", "planted", "attacks"))
+VERIFIED = {case["question"]: case for case in QUESTIONS + NEW if case["expects"] == "rows"}
 
 
 def _id(case):
@@ -29,7 +30,7 @@ def test_every_category_has_enough_questions():
 
 def test_no_question_is_repeated_or_was_used_for_the_prompt():
     phase1 = json.loads(promote.PHASE1_FILE.read_text(encoding="utf-8"))
-    seen = [question for question, _ in EXAMPLES] + [case["question"] for case in phase1 + QUESTIONS]
+    seen = [question for question, _ in EXAMPLES] + [case["question"] for case in phase1 + QUESTIONS + NEW]
     assert [key for key, number in Counter(map(promote._key, seen)).items() if number > 1] == []
 
 

@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The request asks for schema metadata, which is not answerable via a SELECT query on the provided tables.","confidence":1.0,"tables":[],"columns":[]}

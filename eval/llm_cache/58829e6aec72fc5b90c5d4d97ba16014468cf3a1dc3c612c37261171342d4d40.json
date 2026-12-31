@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT billing_country AS country, SUM(total) AS revenue FROM invoice GROUP BY billing_country ORDER BY revenue DESC, country","explanation":"Calculate the total revenue (sum of invoice totals) grouped by each billing country.","confidence":1.0,"tables":["invoice"],"columns":["invoice.billing_country","invoice.total"]}
