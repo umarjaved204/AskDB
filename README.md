@@ -74,6 +74,10 @@ Each session can ask 10 questions in 10 minutes, and all users together `MAX_QUE
 
 A page reload or a new id starts a new session, so only the daily limit is a hard one.
 
+## Checks on GitHub
+
+Every pull request and every push to `main` runs the tests, `pip-audit` on the installed packages and a gitleaks scan of the whole Git history. No API keys are needed. The workflow is `.github/workflows/ci.yml`.
+
 ## Known limits
 
 The checks on a result do not warn when:

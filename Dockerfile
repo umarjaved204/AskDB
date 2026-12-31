@@ -4,9 +4,11 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app/src HF_HOME=/opt/huggingface
 
 # The CPU build of torch: the default one for Linux adds several GB of GPU libraries.
-RUN pip install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 COPY requirements.txt .
+RUN pip install --no-cache-dir "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
+# The versions that came with the steps above have known vulnerabilities.
+RUN pip install --no-cache-dir --upgrade pip==26.3.1 setuptools==84.2.1
 
 # The embedding model is part of the image, so the containers never download it.
 COPY src/askdb/config.py src/askdb/
