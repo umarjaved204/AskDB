@@ -60,6 +60,7 @@
 [data-testid="stForm"]:focus-within { border-color: #356AE6; }
 [data-testid="stForm"] [data-testid="stTextInputRootElement"], [data-testid="stForm"] [data-testid="stTextInputRootElement"] * { border-color: transparent; background: transparent; box-shadow: none; }
 [data-testid="stForm"] input { font-size: 16px; color: var(--ink); }
+[data-testid="stForm"] [data-testid="InputInstructions"] { display: none; }  /* it covers a long question */
 [data-testid="stForm"] [data-testid="stTextInputIcon"] * { font-size: 24px; }
 [data-testid="stForm"] button { position: relative; overflow: visible; width: 140px; height: 42px; border-radius: 6px; background: #356AE6; }
 [data-testid="stForm"] button p { font-size: 16px; font-weight: 600; }
