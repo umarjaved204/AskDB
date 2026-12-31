@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The database does not contain any information about costs or profit, only revenue/sales.","confidence":1.0,"tables":[],"columns":[]}

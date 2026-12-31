@@ -52,12 +52,13 @@ def _join_path(start: str, end: str, foreign_keys: ForeignKeys) -> list[str]:
 def filter_schema(
     question: str, schema: Schema, foreign_keys: ForeignKeys, samples: Samples
 ) -> tuple[Schema, ForeignKeys, Samples]:
-    """Keep the tables closest to the question, the tables that join them and the tables they reference."""
+    """Keep the tables closest to the question, the tables that join them and all they reference, directly or not."""
     asked = embed((question,))[0]
     scores = {table: (embed(_describe(table, columns, samples)) @ asked).max() for table, columns in schema.items()}
     top = sorted(schema, key=scores.get, reverse=True)[:FILTER_TOP_TABLES]
     keep = set(top).union(*(_join_path(top[0], table, foreign_keys) for table in top))
-    keep |= {referred for table, _, referred, _ in foreign_keys if table in keep}
+    while new := {referred for table, _, referred, _ in foreign_keys if table in keep} - keep:
+        keep |= new
     return (
         {table: columns for table, columns in schema.items() if table in keep},
         [key for key in foreign_keys if key[0] in keep and key[2] in keep],

@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT name FROM media_type ORDER BY name","explanation":"Lists the names of all available media types.","confidence":1.0,"tables":["media_type"],"columns":["media_type.name"]}

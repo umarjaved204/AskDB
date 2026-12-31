@@ -13,6 +13,7 @@ from askdb.config import MAX_ROWS  # noqa: E402
 from askdb.prompts import EXAMPLES, EXAMPLES_FILE  # noqa: E402
 
 QUESTIONS_FILE = ROOT / "eval" / "questions.jsonl"
+NEW_FILE = ROOT / "eval" / "new_questions.jsonl"  # the fair test after the schema filter fix
 PHASE1_FILE = ROOT / "tests" / "fixtures" / "phase1_queries.json"
 # Eval cases where the right outcome is not a result, and their category.
 NO_SQL = {"clarification": "ambiguous", "unanswerable": "unanswerable"}
@@ -40,7 +41,7 @@ def _append(path: Path, case: dict) -> None:
 def _find_duplicate(question: str, correct: bool) -> str | None:
     """A question in both sets would make the eval numbers too good: the prompt would hold the answer."""
     examples = [text for text, _ in EXAMPLES] + [case["question"] for case in _read(EXAMPLES_FILE)]
-    cases = [case["question"] for case in _read(QUESTIONS_FILE)]
+    cases = [case["question"] for case in _read(QUESTIONS_FILE) + _read(NEW_FILE)]
     if correct:  # the phase 1 questions are test questions too
         cases += [case["question"] for case in json.loads(PHASE1_FILE.read_text(encoding="utf-8"))]
     for name, questions in (("an example query", examples), ("a test question", cases)):

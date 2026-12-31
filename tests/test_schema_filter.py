@@ -27,6 +27,16 @@ def test_needed_tables_are_kept(full, question, needed):
     assert needed <= set(schema_filter.filter_schema(question, *full)[0])
 
 
+@pytest.mark.parametrize("question", [
+    "Which customers have never bought a track in the Metal genre?",  # lost customer
+    "How much revenue did the customers of each support rep bring in?",  # lost employee
+])
+def test_references_are_followed_to_the_end(full, question):
+    schema = schema_filter.filter_schema(question, *full)[0]
+    assert {"invoice", "customer", "employee"} <= set(schema)
+    assert all(referred in schema for table, _, referred, _ in full[1] if table in schema)
+
+
 def test_other_tables_are_dropped_with_their_joins_and_values(full):
     schema, keys, samples = schema_filter.filter_schema("Who is the manager of each employee?", *full)
     assert "employee" in schema and len(schema) < len(full[0])

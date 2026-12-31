@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT AVG(total) AS average_order_amount FROM invoice","explanation":"Calculates the average total amount of all orders (invoices).","confidence":1.0,"tables":["invoice"],"columns":["invoice.total"]}

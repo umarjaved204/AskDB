@@ -76,6 +76,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Before the full run: 5 questions, log the real tokens per call, recompute the days needed. Then batches per category
     - Replies are cached in `eval/llm_cache/` and committed, after a search for keys, headers and hidden columns
     - The eval bypasses the daily cap and the session limit
+  - [x] 5.2.1.1 Schema filter fix: follow foreign keys until no table is added. The report shows the baseline and the run "after fixing a bug found by these same questions" side by side, and says that the gain is an optimistic estimate. 10 new questions with 3 or more tables are the fair test, scored separately. Prompt, models and the warning line stay the same
   - [ ] 5.2.2 Evaluation page with the real report; "No evaluation run yet" without one
   - [ ] 5.3.1 docker-compose for the full stack: embedding model baked into the image or in a cache volume, PostgreSQL reached by its service name, SELECT-only role. Session limit of 10 questions in 10 minutes
   - [ ] 5.3.2 CI with tests, `pip-audit` and a secrets scan: actions pinned to SHAs, `permissions: contents: read`, no `pull_request_target`. The user runs the fake-key test on a throwaway branch
@@ -137,7 +138,7 @@ AskDB/
 │  ├─ validation/            # backtranslate, sanity, multiquery, confidence
 │  └─ api/                   # main.py, routes.py
 ├─ app/                      # streamlit_app.py, components/, style.css
-├─ eval/                     # questions.jsonl, planted.jsonl, attacks.jsonl, run_eval.py, promote.py, llm_cache/, reports/
+├─ eval/                     # questions.jsonl, new_questions.jsonl, planted.jsonl, attacks.jsonl, run_eval.py, promote.py, llm_cache/, reports/
 ├─ tests/
 ├─ docs/                     # threat-model.md, design/, screenshots/
 └─ .github/workflows/ci.yml  # tests and pip-audit
