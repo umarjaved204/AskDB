@@ -25,8 +25,17 @@ services:
     ports:
       - "127.0.0.1:8000:8000" # this PC only
 
+  eval: # only on request: docker compose run --rm eval
+    <<: *askdb
+    profiles: ["eval"]
+    command: ["python", "eval/run_eval.py", "--replay"]
+    environment: # no API keys: a replay never asks an API
+      DB_HOST: postgres
+      READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:?Set it in .env}
+    volumes: []
+
   postgres:
-    image: postgres:17
+    image: postgres:17.12 # exact, because the eval replay must give the same results
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
       READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:?Set it in .env}

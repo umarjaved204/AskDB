@@ -73,4 +73,5 @@ LLM_TIMEOUT_SECONDS = 20
 LLM_RETRIES = 1  # when a reply fails validation, before trying the next provider
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"  # runs locally; downloaded once, about 90 MB
+EMBEDDING_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"  # another one could choose other tables
 FILTER_TOP_TABLES = 6  # 5 lost a needed table on 1 of 20 test questions, 6 on none

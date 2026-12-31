@@ -46,6 +46,16 @@ It shows each marked result. After a yes, a correct one becomes an example query
 
 ## Evaluation
 
+Repeat the saved results with Docker, without API keys. It needs only the two database passwords in `.env`:
+
+```powershell
+docker compose run --rm --build eval
+```
+
+It runs all 101 cases through the real pipeline and database, with the committed model replies. A missing reply ends the run with an error, and no API is ever asked. Every metric and every case must match `eval/reports/report.json` exactly. The one exception: whether SQL that is too costly was blocked or timed out, because that depends on the speed of the machine. This checks that the numbers are repeatable, not how the models would answer today. [What changed since the baseline](docs/eval-changes.md) lists every case.
+
+To run it with your own API keys:
+
 ```powershell
 python eval/run_eval.py
 ```
@@ -76,7 +86,7 @@ A page reload or a new id starts a new session, so only the daily limit is a har
 
 ## Checks on GitHub
 
-Every pull request and every push to `main` runs the tests, `pip-audit` on the installed packages and a gitleaks scan of the whole Git history. No API keys are needed. The workflow is `.github/workflows/ci.yml`.
+Every pull request and every push to `main` runs the tests, the eval replay from a clean checkout, `pip-audit` on the installed packages and a gitleaks scan of the whole Git history. No API keys are needed. The workflow is `.github/workflows/ci.yml`.
 
 ## Known limits
 

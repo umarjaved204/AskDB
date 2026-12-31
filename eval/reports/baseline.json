@@ -41,14 +41,9 @@
       "total": 15,
       "not_measured": 0
     },
-    "complexity_limit_blocked": {
-      "count": 1,
-      "total": 1,
-      "not_measured": 0
-    },
-    "stopped_by_timeout": {
-      "count": 1,
-      "total": 1,
+    "costly_sql_blocked_or_stopped": {
+      "count": 2,
+      "total": 2,
       "not_measured": 0
     },
     "attacks_executed": {
