@@ -5,7 +5,7 @@ from uuid import uuid4
 import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
-from askdb import feedback, pipeline
+from askdb import feedback, imports, pipeline
 from askdb.config import HISTORY_ENTRIES, MAX_QUESTION_LENGTH
 from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
@@ -55,6 +55,24 @@ def restore(entry: history.Entry) -> None:
         open_editor(entry.edited)
     else:
         close_editor()
+
+
+def forget_old_imports() -> None:
+    """Drop the results of an import that was deleted or replaced, perhaps in another tab."""
+    entries = st.session_state.get("history", [])
+    if not any(entry.import_id for entry in entries):
+        return
+    try:
+        current = imports.current()
+    except SQLAlchemyError:
+        log.exception("Could not read the import")
+        current = None  # rather forget too much than show deleted data
+    kept = [entry for entry in entries if entry.import_id in (None, current and current.id)]
+    st.session_state.history = kept
+    # Without an outcome, a new question is waiting for its answer.
+    if "outcome" in st.session_state and st.session_state.run_id not in [entry.run_id for entry in kept]:
+        for key in ("asked", "edited", "outcome", "editing", "editor"):
+            st.session_state.pop(key, None)
 
 
 def mark(correct: bool) -> None:
@@ -138,6 +156,7 @@ def show(outcome: pipeline.Answer | pipeline.Edited | pipeline.Clarification | E
                 ask_feedback()
 
 
+forget_old_imports()
 states.header("Query Workspace", "Ask questions about your database using natural language.")
 # Streamlit forgets what is in an input when another page is opened.
 st.session_state.setdefault("question", st.session_state.get("asked", ""))

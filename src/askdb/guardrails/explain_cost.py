@@ -18,8 +18,8 @@ def scanned_rows(plan: list[dict]) -> int:
     return total
 
 
-def check_scan(plan: list[dict]) -> str | None:
+def check_scan(plan: list[dict], limit: int = MAX_SCANNED_ROWS) -> str | None:
     """Return why the SQL is blocked, or None. An estimate can be too low; the timeout covers that."""
-    if scanned_rows(plan) > MAX_SCANNED_ROWS:
+    if scanned_rows(plan) > limit:
         return "The query would read too much data. Try a narrower question."
     return None
