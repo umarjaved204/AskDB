@@ -3,8 +3,7 @@
 Ask a question in plain English. An AI model writes the SQL, guardrails check it, and it runs on a read-only database. Each answer comes with a confidence score, so you can see when not to trust it.
 
 <p align="center">
-  <a href="docs/demo/askdb-demo.mp4"><img src="docs/demo/cover.png" width="360" alt="Play the demo video: the SQL ran fine, the answer was wrong"></a><br>
-  <a href="docs/demo/askdb-demo.mp4">Watch the demo</a> (57 seconds, no sound)
+  <img src="docs/demo/askdb-demo.gif" width="440" alt="Demo: a question becomes SQL and passes eight checks, a query for email addresses is blocked, and a wrong answer is shown next to the second model's result">
 </p>
 
 ![A question, the SQL written for it, eight guardrail checks, the confidence score and the result](docs/screenshots/answer.png)
