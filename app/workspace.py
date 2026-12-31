@@ -81,7 +81,9 @@ def ask_feedback(subject: str = "this result") -> None:
 
 def get_outcome(question: str, edited: str | None) -> pipeline.Answer | pipeline.Edited | pipeline.Clarification | Exception:
     try:
-        return pipeline.answer(question) if edited is None else pipeline.run_edited(question, edited)
+        if edited is not None:
+            return pipeline.run_edited(question, edited)
+        return pipeline.answer(question, st.session_state.setdefault("session_id", str(uuid4())))
     except (pipeline.QueryError, LLMError) as error:
         return error  # its message is safe to show
     except SQLAlchemyError:

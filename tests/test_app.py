@@ -41,10 +41,11 @@ def answered(rows=((1, "AC/DC"),), columns=("id", "name"), sql="SELECT 1", expla
 def ask(monkeypatch):
     """Start the app, ask a question and return the page. An exception as outcome is raised."""
     def run(outcome, question="Who?"):
-        asked = []
+        asked, sessions = [], []
 
-        def answer(text):
+        def answer(text, session_id):
             asked.append(text)
+            sessions.append(session_id)
             if isinstance(outcome, Exception):
                 raise outcome
             return outcome
@@ -54,7 +55,7 @@ def ask(monkeypatch):
         next(button for button in app.button if button.label == "Run Query").click()
         app.run()
         assert not app.exception
-        app.asked = asked
+        app.asked, app.sessions = asked, sessions
         return app
     return run
 
@@ -114,6 +115,13 @@ def test_errors(ask, problem, retry):
     if retry:
         button(app, "Try again").click().run()
         assert app.asked == ["Who?", "Who?"]
+
+
+def test_all_questions_of_a_visitor_count_for_one_session(ask):
+    app = ask(LLMError("The AI service is unavailable right now."))
+    button(app, "Try again").click().run()
+    assert len(app.sessions) == 2 and len(set(app.sessions)) == 1
+    assert ask(answered()).sessions[0] not in app.sessions
 
 
 def test_unexpected_errors_hide_the_details(ask):
