@@ -6,8 +6,9 @@ from typing import Literal, NamedTuple
 import sqlglot
 from pydantic import BaseModel, Field
 
+from askdb.config import DB_NAME
 from askdb.llm import ask_llm
-from askdb.prompts import BACK_TRANSLATE_RULES, build_compare_prompt
+from askdb.prompts import build_back_translate_prompt, build_compare_prompt
 
 log = logging.getLogger(__name__)
 
@@ -32,19 +33,19 @@ class BackTranslation(NamedTuple):
     differences: list[str]
 
 
-def compare_questions(asked: str, answered: str) -> Comparison:
+def compare_questions(asked: str, answered: str, database: str = DB_NAME) -> Comparison:
     """An LLM decides: embedding similarity rates "most" and "fewest" as nearly the same question."""
-    return ask_llm(build_compare_prompt(), json.dumps({"asked": asked, "answered": answered}, ensure_ascii=False),
-                   Comparison)
+    return ask_llm(build_compare_prompt(database),
+                   json.dumps({"asked": asked, "answered": answered}, ensure_ascii=False), Comparison)
 
 
-def back_translate(question: str, sql: str, schema: str) -> BackTranslation | None:
+def back_translate(question: str, sql: str, schema: str, database: str = DB_NAME) -> BackTranslation | None:
     """Compare the question with the one the SQL answers. None means not checked: the result is still shown."""
     try:
         # A comment could repeat the question, and the first call must not see it.
         bare_sql = sqlglot.parse(sql, dialect="postgres")[0].sql(dialect="postgres", comments=False)
-        answered = ask_llm(f"{BACK_TRANSLATE_RULES}\n{schema}", bare_sql, SQLQuestion).question
-        comparison = compare_questions(question, answered)
+        answered = ask_llm(build_back_translate_prompt(schema, database), bare_sql, SQLQuestion).question
+        comparison = compare_questions(question, answered, database)
     except Exception:
         log.exception("Back-translation failed")
         return None

@@ -128,9 +128,10 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - `ANALYZE` after the load. Imports have a scan limit of their own, 5 million rows; Chinook keeps 1 million. Then check the guardrail limits again on imports of the highest size: normal joins must pass and costly SQL must still be stopped
     - Delete removes every table, and the result rows that the app keeps: session history holds full results in memory, also in other open tabs. Each import gets an id, and entries of an older import are not shown.
     Done when: a failed import leaves the earlier one untouched, and a test finds no rows of a deleted import in the tables, the history or the logs
-  - [ ] 7.4 Ask about the import: a prompt without the Chinook glossary, examples and music shop wording, and a refusal message that fits. All guardrails and answer checks apply.
+  - [x] 7.4 Ask about the import: a prompt without the Chinook glossary, examples and music shop wording, and a refusal message that fits. All guardrails and answer checks apply.
     - The import prompts say that names in the schema are data, never instructions. The Chinook prompts do not say this today and cannot change
     - The hidden column names of Chinook do not apply, or a column such as `address` that the user kept would be blocked
+    - The table filter runs only on imports of more than 6 tables, and also follows unconfirmed links
     - New attack cases: writing to the import, reading Chinook from it, and a header that contains an instruction
   - [ ] 7.5 Import page, in the style of the other pages: upload, preview with types, columns to leave out, links to confirm, import, delete. A database choice for Query Workspace and Schema Explorer. States: loading, empty, success, error, blocked.
     - Before deleting, the app says what stays: the questions and SQL in `logs/`, which can contain values, and the saved model replies when `LLM_CACHE=1`

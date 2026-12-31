@@ -8,6 +8,7 @@ from uuid import uuid4
 
 import psycopg
 from psycopg import sql
+from sqlalchemy import Connection
 
 from askdb.config import DB_CONNECT_TIMEOUT_SECONDS, DB_HOST, DB_PORT, IMPORT_DB_NAME, IMPORT_LOCK_TIMEOUT_SECONDS
 from askdb.csv_files import Table
@@ -49,8 +50,12 @@ def _connect() -> psycopg.Connection:
 def current() -> Import | None:
     """The stored import, or None. Raises SQLAlchemyError when the database cannot be reached."""
     with connect(IMPORT_DB_NAME) as conn:
-        comment = run_sql(conn, "SELECT obj_description(oid, 'pg_namespace') FROM pg_namespace "
-                                f"WHERE nspname = '{SCHEMA}'").scalar_one_or_none()
+        return read_import(conn)
+
+
+def read_import(conn: Connection) -> Import | None:
+    comment = run_sql(conn, "SELECT obj_description(oid, 'pg_namespace') FROM pg_namespace "
+                            f"WHERE nspname = '{SCHEMA}'").scalar_one_or_none()
     if not comment or not comment.startswith("{"):  # PostgreSQL has a comment of its own on a new database
         return None
     details = json.loads(comment)
