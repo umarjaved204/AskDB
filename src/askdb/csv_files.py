@@ -5,7 +5,7 @@ import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import PurePath
 
 from askdb.config import (
@@ -30,6 +30,12 @@ RESERVED = set("""
 WHOLE = re.compile(r"-?(0|[1-9][0-9]{0,17})")  # 18 digits always fit in a bigint
 DECIMAL = re.compile(r"-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,18})?")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+TIMESTAMP = re.compile(DATE.pattern + r"[ T][0-9]{2}:[0-9]{2}(:[0-9]{2}(\.[0-9]{1,6})?)?")
+
+# Characters without a visible shape that Python counts as letters or accents. They could hide text in a name.
+INVISIBLE = re.compile("[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\ufe00-\ufe0f\uffa0\U000e0100-\U000e01ef]")
+# The first line, which can have line breaks inside quotes.
+FIRST_LINE = re.compile(r'(?:"[^"]*"|[^"\r\n])*')
 
 
 class CSVError(ValueError):
@@ -51,14 +57,20 @@ class Table:
     rows: list[list[str | None]]  # the text of the file, which PostgreSQL converts; None when empty
 
 
-def _is_date(value: str) -> bool:
-    if not DATE.fullmatch(value):
-        return False
+def _exists(kind: type[date], value: str) -> bool:
     try:
-        date.fromisoformat(value)
-    except ValueError:
+        kind.fromisoformat(value)
+    except ValueError:  # such as February 30
         return False
     return True
+
+
+def _is_date(value: str) -> bool:
+    return bool(DATE.fullmatch(value)) and _exists(date, value)
+
+
+def _is_timestamp(value: str) -> bool:
+    return bool(TIMESTAMP.fullmatch(value)) and _exists(datetime, value)
 
 
 # The first type that fits every value wins. Anything else is text, so that nothing in the file changes.
@@ -66,6 +78,7 @@ TYPES: dict[str, Callable[[str], object]] = {
     "bigint": WHOLE.fullmatch,
     "numeric": DECIMAL.fullmatch,
     "date": _is_date,
+    "timestamp": _is_timestamp,
     "boolean": lambda value: value.lower() in ("true", "false"),
 }
 
@@ -77,25 +90,51 @@ def _find_type(values: list[str | None]) -> str:
     return next((name for name, fits in TYPES.items() if all(map(fits, filled))), "text")
 
 
+def _clean(text: str) -> str:
+    """Only letters of any alphabet, digits and single underscores, in lower case."""
+    text = INVISIBLE.sub("", unicodedata.normalize("NFKD", text)).lower()
+    text = re.sub("(?<=[a-z])[\u0300-\u036f]+", "", text)  # é becomes e; accents of other alphabets stay
+    name = ""
+    for char in text:
+        category = unicodedata.category(char)
+        # An accent or vowel sign belongs to the letter before it.
+        if char.isalnum() or (category[0] == "M" and name and name[-1] != "_"):
+            name += char
+        elif category != "Cf" and not name.endswith("_"):  # Cf: invisible, such as a zero-width space
+            name += "_"
+    return unicodedata.normalize("NFC", name).strip("_")
+
+
+def _cut(name: str, length: int) -> str:
+    """At most this many bytes, without half a letter at the end."""
+    return name.encode()[:length].decode(errors="ignore")
+
+
 def _clean_names(texts: list[str], kind: str) -> list[str]:
-    """Names of only a-z, 0-9 and underscores, all different, that work in SQL without quotes."""
+    """Clean names, all different, that work in SQL without quotes."""
     names: list[str] = []
     for number, text in enumerate(texts, 1):
-        # Letters lose their accents. Letters of other alphabets are dropped.
-        letters = "".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if not unicodedata.combining(c))
-        base = re.sub(r"[^a-z0-9]+", "_", letters).strip("_")
+        base = _clean(text)
         if not base:
             base = f"{kind}_{number}"
         elif base in RESERVED or base[0].isdigit() or base.startswith("pg_"):
             base = f"{kind}_{base}"
-        name = base = base[:MAX_IMPORT_NAME_LENGTH]
+        name = base = _cut(base, MAX_IMPORT_NAME_LENGTH)
         copy = 1
         while name in names:
             copy += 1
             ending = f"_{copy}"
-            name = base[:MAX_IMPORT_NAME_LENGTH - len(ending)] + ending
+            name = _cut(base, MAX_IMPORT_NAME_LENGTH - len(ending)) + ending
         names.append(name)
     return names
+
+
+def _find_separator(text: str) -> str:
+    """A comma, unless the first line has only semicolons or tabs outside quotes."""
+    line = re.sub(r'"[^"]*"', "", FIRST_LINE.match(text.lstrip("\r\n"))[0])
+    if "," in line or not re.search(r"[;\t]", line):
+        return ","
+    return max(";\t", key=line.count)
 
 
 def _read_lines(filename: str, content: bytes) -> tuple[list[str], list[list[str | None]]]:
@@ -109,7 +148,7 @@ def _read_lines(filename: str, content: bytes) -> tuple[list[str], list[list[str
 
     headers: list[str] = []
     rows: list[list[str | None]] = []
-    reader = csv.reader(io.StringIO(text, newline=""), strict=True)
+    reader = csv.reader(io.StringIO(text, newline=""), delimiter=_find_separator(text), strict=True)
     try:
         for values in reader:
             if not values:  # a blank line
@@ -121,8 +160,6 @@ def _read_lines(filename: str, content: bytes) -> tuple[list[str], list[list[str
                                f"{MAX_IMPORT_FIELD_LENGTH:,} characters.")
             if not headers:
                 headers = values
-                if len(headers) == 1 and re.search(r"[;\t]", headers[0]):
-                    raise CSVError(f"{filename} does not use commas between the values.")
                 continue
             if len(values) != len(headers):
                 raise CSVError(f"{filename}: line {reader.line_num} has {len(values)} value{'s'[:len(values) != 1]}, "
