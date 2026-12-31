@@ -41,6 +41,7 @@ MAX_QUESTIONS_PER_DAY = 100  # all users together, by UTC day; one question make
 LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored
 AUDIT_LOG = LOG_DIR / "queries.jsonl"  # every run and block
 FEEDBACK_LOG = LOG_DIR / "feedback.jsonl"  # results that users marked as correct or incorrect
+EVAL_REPORT = Path(__file__).parents[2] / "eval" / "reports" / "report.json"  # committed
 LLM_CACHE_DIR = LOG_DIR / "llm_cache"  # used when LLM_CACHE=1 in .env; delete the folder to start fresh
 HISTORY_ENTRIES = 50  # newest questions of one session
 HISTORY_ROWS = 50  # result rows kept with each of them

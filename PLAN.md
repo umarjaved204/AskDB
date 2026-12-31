@@ -53,7 +53,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 3.2 Result sanity checks: aggregates, magnitudes, date ranges, NULL-heavy columns (skipped when the query filters on `IS NULL`). The verified 1.5 queries raise no warnings
   - [x] 3.3 Confidence score from five weights: back-translation 35, multi-query 25, sanity 20, schema coverage 15, syntax 5. A signal that is missing or off is left out and the rest rescaled to 100. Different meaning caps the score at 40, back-translation not checked at 70; below 60 warns
   - [x] 3.4 Multi-query validation (required, built last): two SQL versions from different models (Groq and Gemini), both through the guardrails, run and compared. On/off setting in `config.py`. A disagreement exposes both results with a short explanation for phase 4 to display
-- [ ] **4. Query interface.**
+- [x] **4. Query interface.**
   Done when: a user can ask, inspect, edit, rerun and give feedback from the UI.
   - [x] 4.1 API: `POST /v1/query`, `GET /v1/schema`, `GET /v1/history` (own session only, with the first 50 rows of each result). Question length cap and `MAX_QUESTIONS_PER_DAY`, both in the pipeline
   - [x] 4.1.1 LLM cache for development: `LLM_CACHE=1` in `.env` reuses earlier replies, for every LLM call. Off by default
@@ -77,7 +77,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Replies are cached in `eval/llm_cache/` and committed, after a search for keys, headers and hidden columns
     - The eval bypasses the daily cap and the session limit
   - [x] 5.2.1.1 Schema filter fix: follow foreign keys until no table is added. The report shows the baseline and the run "after fixing a bug found by these same questions" side by side, and says that the gain is an optimistic estimate. 10 new questions with 3 or more tables are the fair test, scored separately. Prompt, models and the warning line stay the same
-  - [ ] 5.2.2 Evaluation page with the real report; "No evaluation run yet" without one
+  - [x] 5.2.2 Evaluation page with the real report; "No evaluation run yet" without one
   - [ ] 5.3.1 docker-compose for the full stack: embedding model baked into the image or in a cache volume, PostgreSQL reached by its service name, SELECT-only role. Session limit of 10 questions in 10 minutes
   - [ ] 5.3.2 CI with tests, `pip-audit` and a secrets scan: actions pinned to SHAs, `permissions: contents: read`, no `pull_request_target`. The user runs the fake-key test on a throwaway branch
 - [ ] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. Public hosting is optional and only if free.

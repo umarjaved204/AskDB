@@ -10,7 +10,7 @@ from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
 from askdb import feedback, pipeline
-from askdb.config import HIDDEN_COLUMNS
+from askdb.config import EVAL_REPORT, HIDDEN_COLUMNS
 from askdb.generate import SQLReply
 from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
@@ -258,9 +258,43 @@ def test_schema_when_the_database_is_down(monkeypatch):
     assert page.radio
 
 
-def test_evaluation_has_no_numbers_yet():
+def test_evaluation_without_a_report(monkeypatch, tmp_path):
+    monkeypatch.setattr("askdb.config.EVAL_REPORT", tmp_path / "report.json")
     page = open_page("evaluation.py")
-    assert "No evaluation run yet" in texts(page) and not page.metric and not page.dataframe
+    assert "No evaluation run yet" in texts(page) and not page.table and " of " not in texts(page)
+
+
+def test_evaluation_with_a_damaged_report(monkeypatch, tmp_path):
+    (tmp_path / "report.json").write_text("{secret_detail")
+    monkeypatch.setattr("askdb.config.EVAL_REPORT", tmp_path / "report.json")
+    page = open_page("evaluation.py")
+    assert "could not be read" in texts(page) and "secret_detail" not in str(page) and not page.table
+
+
+def test_evaluation_shows_the_saved_numbers():
+    report = json.loads(EVAL_REPORT.read_text(encoding="utf-8"))
+    page = open_page("evaluation.py")
+    for rate in (report["metrics"]["execution_match"], report["new_questions_metrics"]["execution_match"]):
+        assert f"**{rate['count']} / {rate['total']}**" in texts(page)
+    table = page.table[0].value
+    assert len(table) == len(report["metrics"]) == len(report["baseline"]["metrics"])
+    assert all(shown.startswith(f"{rate['count']} of {rate['total']}")
+               for shown, rate in zip(table["This run"], report["metrics"].values()))
+
+
+def test_evaluation_lists_failures_and_never_scores_what_was_not_measured(monkeypatch, tmp_path):
+    report = json.loads(EVAL_REPORT.read_text(encoding="utf-8"))
+    case = {"category": "join", "expects": "rows", "right": False, "question": ATTACK, "outcome": "result"}
+    report |= {"questions": [case, case | {"category": "date", "outcome": "not measured", "question": "Unknown?"}],
+               "new_questions": [], "attacks": [],
+               "planted": [{"question": "Missed?", "error": "e", "confidence": 60},
+                           {"question": "Caught?", "error": "e", "confidence": 0},
+                           {"question": "Unscored?", "error": "e", "confidence": None}]}
+    (tmp_path / "report.json").write_text(json.dumps(report))
+    monkeypatch.setattr("askdb.config.EVAL_REPORT", tmp_path / "report.json")
+    shown = texts(open_page("evaluation.py"))
+    assert "What went wrong (2)" in shown and "Missed" in shown and "Not measured" in shown and "0 of 1" in shown
+    assert not any(word in shown for word in ("Unknown", "Caught?", "Unscored", "<script>", "![x]("))
 
 
 @pytest.fixture
