@@ -23,7 +23,7 @@ from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import CheckResult, GuardrailReport, check_sql
 from askdb.llm import LLMError
 from askdb.prompts import build_system_prompt, describe_schema
-from askdb.ratelimit import count_question
+from askdb.ratelimit import count_question, count_session_question
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 from askdb.schema_filter import filter_schema
 from askdb.validation.backtranslate import BackTranslation, back_translate
@@ -55,7 +55,7 @@ class BlockedError(QueryError):
 
 
 class LimitError(QueryError):
-    """The questions for today are used up."""
+    """The questions of this session or of today are used up."""
 
     status = "limit_reached"
 
@@ -216,6 +216,9 @@ def answer(question: str, session_id: str | None = None) -> Answer | Clarificati
         except Exception:  # for example, the model could not be downloaded: the whole schema works too
             log.exception("Schema filter failed, using the whole schema")
         system = build_system_prompt(*context)
+        # The session first: a refused question should not use up the daily limit. No session: the terminal and the eval.
+        if session_id and not count_session_question(session_id):
+            raise LimitError("You have asked a lot of questions in a short time. Please try again in a few minutes.")
         if not count_question():
             raise LimitError("The daily limit of questions is reached. It resets at midnight UTC.")
         reply = generate_sql(system, question)

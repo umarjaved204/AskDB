@@ -1,7 +1,8 @@
 """Settings: limits, timeout, model names."""
+import os
 from pathlib import Path
 
-DB_HOST = "127.0.0.1"
+DB_HOST = os.getenv("DB_HOST", "127.0.0.1")  # docker-compose sets the service name
 DB_PORT = 5432
 DB_NAME = "chinook"
 DB_USER = "askdb_readonly"
@@ -37,6 +38,8 @@ LOW_CONFIDENCE = 60  # a score below this gives a warning
 MAX_QUESTION_LENGTH = 500  # characters
 MAX_SQL_LENGTH = 5000  # characters of SQL that the user edited
 MAX_QUESTIONS_PER_DAY = 100  # all users together, by UTC day; one question makes about 4 LLM calls
+MAX_QUESTIONS_PER_SESSION = 10  # within the time below, so that one user cannot use up the daily limit
+SESSION_WINDOW_SECONDS = 600
 
 LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored
 AUDIT_LOG = LOG_DIR / "queries.jsonl"  # every run and block

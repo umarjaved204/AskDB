@@ -1,12 +1,31 @@
-"""Daily cap on questions, to protect the free LLM quota."""
+"""Session and daily caps on questions, to protect the free LLM quota."""
 import logging
 from datetime import UTC, datetime
 from threading import Lock
+from time import monotonic
 
-from askdb.config import LOG_DIR, MAX_QUESTIONS_PER_DAY
+from askdb.config import LOG_DIR, MAX_QUESTIONS_PER_DAY, MAX_QUESTIONS_PER_SESSION, SESSION_WINDOW_SECONDS
 
 log = logging.getLogger(__name__)
 _lock = Lock()
+_sessions: dict[str, list[float]] = {}  # when each session asked its recent questions
+
+
+def count_session_question(session_id: str) -> bool:
+    """Count one question of this session. False when it already asked too many in the last minutes."""
+    # shortcut: a page reload or a new id starts a new session, so only the daily cap is a hard limit.
+    # Limit by login or address before any public hosting.
+    global _sessions
+    now = monotonic()
+    with _lock:
+        recent = {key: [time for time in times if now - time < SESSION_WINDOW_SECONDS]
+                  for key, times in _sessions.items()}
+        _sessions = {key: times for key, times in recent.items() if times}
+        times = _sessions.setdefault(session_id, [])
+        if len(times) >= MAX_QUESTIONS_PER_SESSION:
+            return False
+        times.append(now)
+    return True
 
 
 def count_question() -> bool:

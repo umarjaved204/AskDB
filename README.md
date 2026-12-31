@@ -6,7 +6,27 @@ Work in progress. See [PLAN.md](PLAN.md).
 
 Sample data: [Chinook database](https://github.com/lerocha/chinook-database) v1.4.5.
 
-## App
+## Run with Docker
+
+Copy `.env.example` to `.env`, and fill in the two free API keys and two database passwords of your choice. Then:
+
+```powershell
+docker compose up --build
+```
+
+This starts the database, the app at http://localhost:8501 and the API at http://localhost:8000/docs. The first build downloads PyTorch and the embedding model, which takes a while. All ports are open to this computer only.
+
+The database passwords are set when the database is first created. The containers write to `logs/` in this folder. After a change to the code, the example queries or the eval report, build again.
+
+## App without Docker
+
+Only the database runs in Docker here:
+
+```powershell
+docker compose up -d postgres
+```
+
+Then start the app:
 
 ```powershell
 python -m streamlit run app/streamlit_app.py
@@ -50,7 +70,9 @@ Try it at http://127.0.0.1:8000/docs.
 
 `/v1/query` and `/v1/history` need an `X-Session-Id` header with a random UUID that the client makes and keeps. It is not a login: whoever has the id can read that history.
 
-`MAX_QUESTIONS_PER_DAY` in `src/askdb/config.py` limits all users together. After that, the API answers with status `limit_reached` until midnight UTC.
+Each session can ask 10 questions in 10 minutes, and all users together `MAX_QUESTIONS_PER_DAY`, until midnight UTC. Above either limit, the API answers with status `limit_reached`. The app has the same limits. Running edited SQL does not count, because it asks no AI service. The settings are in `src/askdb/config.py`.
+
+A page reload or a new id starts a new session, so only the daily limit is a hard one.
 
 ## Known limits
 

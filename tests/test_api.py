@@ -129,6 +129,22 @@ def test_daily_limit(monkeypatch, fake_llm):
     assert "daily limit" in response.json()["message"]
 
 
+def test_session_limit(monkeypatch, fake_llm):
+    now = 1000.0
+    monkeypatch.setattr(ratelimit, "monotonic", lambda: now)
+    monkeypatch.setattr(ratelimit, "MAX_QUESTIONS_PER_DAY", 12)
+    fake_llm("SELECT 1 AS n")
+    assert [ask().status_code for _ in range(10)] == [200] * 10
+    refused = ask()
+    assert (refused.status_code, refused.json()["status"]) == (429, "limit_reached")
+    assert "few minutes" in refused.json()["message"]
+    assert ask(headers={"X-Session-Id": str(uuid4())}).status_code == 200
+    now += 599
+    assert ask().status_code == 429
+    now += 1
+    assert ask().status_code == 200  # question 12: the refused ones did not use up the daily limit
+
+
 def test_a_broken_counter_does_not_stop_the_app(monkeypatch, tmp_path, fake_llm):
     (tmp_path / "file").touch()
     monkeypatch.setattr(ratelimit, "LOG_DIR", tmp_path / "file")

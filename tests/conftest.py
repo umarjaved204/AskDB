@@ -8,10 +8,11 @@ from askdb.validation import backtranslate
 
 @pytest.fixture(autouse=True)
 def temporary_logs(monkeypatch, tmp_path):
-    """Keep test queries out of the real logs and the real daily count."""
+    """Keep test queries out of the real logs and the real question counts."""
     monkeypatch.setattr(feedback, "FEEDBACK_LOG", tmp_path / "feedback.jsonl")
     monkeypatch.setattr(audit, "AUDIT_LOG", tmp_path / "queries.jsonl")
     monkeypatch.setattr(ratelimit, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(ratelimit, "_sessions", {})
 
 
 @pytest.fixture(autouse=True)
