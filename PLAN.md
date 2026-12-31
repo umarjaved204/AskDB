@@ -101,7 +101,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Credit to the BASWE guide, and what is the author's own work beyond it. The Chinook dataset with its license
     - MIT `LICENSE` file. The repo goes public only after this milestone, by the user
   - [x] 6.4 Demo script under 4 minutes, LinkedIn and CV text, with numbers from `report.json` only and the same credits. The user records the video and posts the texts
-- [ ] **7. Import your own data.** PARKED, not approved yet. Do not start until the demo video is recorded, the repo is public and the user says go. Upload CSV files in the app and ask questions about them. Chinook stays the default and the only measured database.
+- [ ] **7. Import your own data.** Upload CSV files in the app and ask questions about them. Chinook stays the default and the only measured database.
   Done when: a user can import CSV files, ask about them and delete them, and the Chinook eval replay still matches exactly.
   - Rules:
     - Local use by one person, like the rest of the app. One import at a time: a new one replaces the old one after a confirmation
@@ -112,7 +112,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - The confidence score on imports is labelled "not validated on imports" and has no high-confidence styling, such as the green 100
     - Result rows from an import are never written to `logs/`. Feedback on it never becomes a Chinook example or eval case
     - No new dependencies
-  - [ ] 7.1 Second database: `imported`, for new and existing Docker volumes, without deleting data. An import writer role and an import read-only role. `REVOKE CONNECT ... FROM PUBLIC` on both databases, so that each role reaches only its own. The pipeline takes the database as a setting, and the API stays Chinook-only. Chinook prompts stay the same to the letter, because the saved replies depend on them.
+  - [x] 7.1 Second database: `imported`, for new and existing Docker volumes, without deleting data. An import writer role and an import read-only role. `REVOKE CONNECT ... FROM PUBLIC` on both databases, so that each role reaches only its own. The pipeline takes the database as a setting, and the API stays Chinook-only. Chinook prompts stay the same to the letter, because the saved replies depend on them.
     - Two new passwords, one for each role. A small script makes both with Python's `secrets` and writes them only to `.env`. It never prints them and never changes a value that is already there. `.env.example` has empty placeholders
     - The roles are created only when both passwords are set. With none or only one, the import page shows "import not set up", and Chinook, the eval replay and the quick start work as before
     Done when: tests show that neither import role can connect to Chinook, that the Chinook role cannot connect to `imported`, and that the import read-only role cannot write. The eval replay passes with and without the two passwords

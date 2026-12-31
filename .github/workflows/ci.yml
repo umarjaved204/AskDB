@@ -15,6 +15,8 @@ jobs:
     env: # only for the throwaway database of this run
       POSTGRES_PASSWORD: ci
       READONLY_DB_PASSWORD: ci
+      IMPORT_WRITER_DB_PASSWORD: ci
+      IMPORT_READONLY_DB_PASSWORD: ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,9 +45,14 @@ jobs:
   replay: # what a stranger does: a clean clone, Docker, no API keys
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      matrix:
+        import_password: ["", "ci"] # the CSV import is optional and must not change the numbers
     env:
       POSTGRES_PASSWORD: ci
       READONLY_DB_PASSWORD: ci
+      IMPORT_WRITER_DB_PASSWORD: ${{ matrix.import_password }}
+      IMPORT_READONLY_DB_PASSWORD: ${{ matrix.import_password }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
