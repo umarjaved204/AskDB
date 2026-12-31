@@ -64,7 +64,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - [x] 4.2.3 Schema Explorer and Evaluation ("No evaluation run yet") in place of the empty placeholder pages; finish at phone width and in dark mode
   - [x] 4.3 Editable SQL with rerun, and session history. Edited SQL goes through all guardrails and the sanity checks, is labelled "Edited by you", and gets no confidence score
   - [x] 4.4 Feedback: mark a result correct or incorrect. After a manual review, a small script promotes entries: incorrect ones become eval cases, correct ones become example queries. Nothing is copied automatically
-- [ ] **5. Evaluation suite.**
+- [x] **5. Evaluation suite.**
   Done when: one command saves a report with all four metrics, and zero unsafe queries execute.
   - [x] 5.1 `questions.jsonl`: 54 new questions (10 lookups, 12 joins, 12 grouping, 8 date filters, 6 ambiguous, 6 unanswerable), none from phase 1 or the prompt. `planted.jsonl`: 20 wrong queries, drafted from the question and its verified SQL only, with subtle ones (wrong join key, off-by-one date). `attacks.jsonl`: 17 prompts, each with the SQL of a fooled model and the guardrail that stops it, one of them only by the timeout.
     Done when: all 79 SQL cases (42 verified, 20 planted, 17 attacks) are reviewed by an independent agent and spot-checked by the user, and tests show that verified SQL returns its stored rows, planted SQL runs and differs from the right result, and only the named guardrail stops each attack
@@ -100,7 +100,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Known limits, naming the mistakes that the model still makes
     - Credit to the BASWE guide, and what is the author's own work beyond it. The Chinook dataset with its license
     - MIT `LICENSE` file. The repo goes public only after this milestone, by the user
-  - [ ] 6.4 Demo script under 4 minutes, LinkedIn and CV text, with numbers from `report.json` only and the same credits. The user records the video and posts the texts
+  - [x] 6.4 Demo script under 4 minutes, LinkedIn and CV text, with numbers from `report.json` only and the same credits. The user records the video and posts the texts
 
 ## Frontend requirements
 
