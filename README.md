@@ -47,7 +47,7 @@ cd AskDB
 copy .env.example .env
 ```
 
-Fill in the two database passwords in `.env` with values of your choice. Then:
+Fill in the two database passwords in `.env` with values of your choice. These are all you need here. A CSV import is planned and will have two passwords of its own, which will be optional. Then:
 
 ```powershell
 docker compose run --rm --build eval

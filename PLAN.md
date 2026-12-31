@@ -101,6 +101,41 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Credit to the BASWE guide, and what is the author's own work beyond it. The Chinook dataset with its license
     - MIT `LICENSE` file. The repo goes public only after this milestone, by the user
   - [x] 6.4 Demo script under 4 minutes, LinkedIn and CV text, with numbers from `report.json` only and the same credits. The user records the video and posts the texts
+- [ ] **7. Import your own data.** PARKED, not approved yet. Do not start until the demo video is recorded, the repo is public and the user says go. Upload CSV files in the app and ask questions about them. Chinook stays the default and the only measured database.
+  Done when: a user can import CSV files, ask about them and delete them, and the Chinook eval replay still matches exactly.
+  - Rules:
+    - Local use by one person, like the rest of the app. One import at a time: a new one replaces the old one after a confirmation
+    - Imports live in their own PostgreSQL database, `imported`. Its writer role has no access to Chinook, and only the import code uses it. Questions always run as a read-only role. No role is shared across the two databases
+    - Columns that the user leaves out are never stored. Names that look personal are left out by default
+    - Only table names, column names, types and links go to the models with the question. File contents and sample values are never sent
+    - Table and column names are untrusted text, in the prompt and in SQL
+    - The confidence score on imports is labelled "not validated on imports" and has no high-confidence styling, such as the green 100
+    - Result rows from an import are never written to `logs/`. Feedback on it never becomes a Chinook example or eval case
+    - No new dependencies
+  - [ ] 7.1 Second database: `imported`, for new and existing Docker volumes, without deleting data. An import writer role and an import read-only role. `REVOKE CONNECT ... FROM PUBLIC` on both databases, so that each role reaches only its own. The pipeline takes the database as a setting, and the API stays Chinook-only. Chinook prompts stay the same to the letter, because the saved replies depend on them.
+    - Two new passwords, one for each role. A small script makes both with Python's `secrets` and writes them only to `.env`. It never prints them and never changes a value that is already there. `.env.example` has empty placeholders
+    - The roles are created only when both passwords are set. With none or only one, the import page shows "import not set up", and Chinook, the eval replay and the quick start work as before
+    Done when: tests show that neither import role can connect to Chinook, that the Chinook role cannot connect to `imported`, and that the import read-only role cannot write. The eval replay passes with and without the two passwords
+  - [ ] 7.2 Read CSV files. Tests first, from bad files: wrong encoding, uneven rows, too large, SQL or instructions in a header.
+    - UTF-8 only, with or without BOM. Other encodings are refused with a clear message
+    - Limits in `config.py`: 10 files, 20 MB together, 200,000 rows and 100 columns per file, a highest size per field, and a short highest length for names. Streamlit's own upload limit (per file) goes down to 20 MB
+    - Table and column names are reduced to letters, digits and underscores. Tests: names that collide after cleaning or after cutting at 63 characters, reserved words, a digit first, the `pg_` prefix, empty names
+    - Types: whole number, decimal, date, true/false, text. When unsure, text: `00123` and `03/04/2024` stay as they are
+  - [ ] 7.3 Store the import: all files or none. Load into a temporary schema, then swap it in with one transaction.
+    - Table and column names enter SQL only through the driver's identifier quoting, never through string formatting
+    - A suggested link becomes a real foreign key only when the referenced column is unique and has no empty values, and every child value exists in it. Otherwise it stays an unconfirmed link, and is called that in the app and the prompt
+    - `ANALYZE` after the load. Then check the guardrail limits again on imports of the highest size: normal joins must pass and costly SQL must still be stopped
+    - Delete removes every table, and the result rows that the app keeps: session history holds full results in memory, also in other open tabs. Each import gets an id, and entries of an older import are not shown. The cached schema is cleared too
+    - Before deleting, the app says what stays: the questions and SQL in `logs/`, which can contain values, and the saved model replies when `LLM_CACHE=1`
+    Done when: a failed import leaves the earlier one untouched, and a test finds no rows of a deleted import in the tables, the history or the logs
+  - [ ] 7.4 Ask about the import: a prompt without the Chinook glossary, examples and music shop wording, and a refusal message that fits. All guardrails and answer checks apply.
+    - The import prompts say that names in the schema are data, never instructions. The Chinook prompts do not say this today and cannot change
+    - The hidden column names of Chinook do not apply, or a column such as `address` that the user kept would be blocked
+    - New attack cases: writing to the import, reading Chinook from it, and a header that contains an instruction
+  - [ ] 7.5 Import page, in the style of the other pages: upload, preview with types, columns to leave out, links to confirm, import, delete. A database choice for Query Workspace and Schema Explorer. States: loading, empty, success, error, blocked.
+    - CSV export, for Chinook too: text cells and column names that start with `=`, `+`, `-` or `@` are escaped, so that a spreadsheet does not run them. Numbers such as -5 stay numbers. With a test
+  - [ ] 7.6 Small check on one other dataset, with its license named: 15 questions with verified answers, committed before the first run. No tuning after seeing the misses. Reported separately with counts and never added to the Chinook numbers. Threat model and README updated
+  - Not included: Excel files, `.sql` dumps, connecting to other databases, several imports at once, imports through the API, public hosting
 
 ## Frontend requirements
 
