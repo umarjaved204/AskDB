@@ -24,13 +24,13 @@ def embed(texts: tuple[str, ...]) -> np.ndarray:
     return _model().encode(list(texts), normalize_embeddings=True)
 
 
-def _describe(table: str, columns: dict[str, str], samples: Samples) -> tuple[str, ...]:
+def _describe(table: str, columns: dict[str, str], samples: Samples, glossary: dict[str, str]) -> tuple[str, ...]:
     """Short phrases about the table: a question about one column matches better than against one long text."""
     name = table.replace("_", " ")
     return (
         name,
         *(f"{name} {column.replace('_', ' ')}" for column in columns),
-        *(term for term, meaning in GLOSSARY.items() if re.search(rf"\b{table}\b", meaning)),
+        *(term for term, meaning in glossary.items() if re.search(rf"\b{table}\b", meaning)),
         *(f"{key.split('.')[1]}: {', '.join(values)}" for key, values in samples.items() if key.split(".")[0] == table),
     )
 
@@ -50,11 +50,13 @@ def _join_path(start: str, end: str, foreign_keys: ForeignKeys) -> list[str]:
 
 
 def filter_schema(
-    question: str, schema: Schema, foreign_keys: ForeignKeys, samples: Samples
+    question: str, schema: Schema, foreign_keys: ForeignKeys, samples: Samples,
+    glossary: dict[str, str] = GLOSSARY,
 ) -> tuple[Schema, ForeignKeys, Samples]:
     """Keep the tables closest to the question, the tables that join them and all they reference, directly or not."""
     asked = embed((question,))[0]
-    scores = {table: (embed(_describe(table, columns, samples)) @ asked).max() for table, columns in schema.items()}
+    scores = {table: (embed(_describe(table, columns, samples, glossary)) @ asked).max()
+              for table, columns in schema.items()}
     top = sorted(schema, key=scores.get, reverse=True)[:FILTER_TOP_TABLES]
     keep = set(top).union(*(_join_path(top[0], table, foreign_keys) for table in top))
     while new := {referred for table, _, referred, _ in foreign_keys if table in keep} - keep:

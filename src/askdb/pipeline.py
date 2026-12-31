@@ -13,7 +13,7 @@ from sqlalchemy import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
 from askdb.config import (
-    DB_NAME, GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MAX_SCANNED_ROWS, MAX_SCANNED_ROWS_IMPORT,
+    DB_NAME, FILTER_TOP_TABLES, GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MAX_SCANNED_ROWS, MAX_SCANNED_ROWS_IMPORT,
     MAX_SQL_LENGTH, MULTI_QUERY, QUERY_TIMEOUT_SECONDS,
 )
 from askdb.db import connect, run_sql
@@ -22,8 +22,9 @@ from askdb.guardrails.audit import record
 from askdb.guardrails.explain_cost import check_scan
 from askdb.guardrails.limits import limit_rows
 from askdb.guardrails.report import CheckResult, GuardrailReport, check_sql
+from askdb.imports import read_import
 from askdb.llm import LLMError
-from askdb.prompts import build_system_prompt, describe_schema
+from askdb.prompts import build_import_prompt, build_system_prompt, describe_import, describe_schema
 from askdb.ratelimit import count_question, count_session_question
 from askdb.schema import get_foreign_keys, get_sample_values, get_schema
 from askdb.schema_filter import filter_schema
@@ -125,7 +126,7 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
     Never those of an import."""
     is_import = conn.engine.url.database != DB_NAME
     tags = {"source": source} | ({"session_id": session_id} if session_id else {})
-    checks = {result.name: result for result in check_sql(sql, schema).results}
+    checks = {result.name: result for result in check_sql(sql, schema, conn.engine.url.database).results}
     for name in ("row_limit", "scan", "read_only"):  # read_only has no off switch
         checks[name] = CheckResult(name, None, "Not checked." if GUARDRAILS.get(name, True) else "Switched off.")
     _block_if_failed(checks, question, sql, **tags)
@@ -192,6 +193,35 @@ def _open_connection(database: str) -> Connection:
         raise UnavailableError("The database is unavailable right now. Please try again in a minute.") from error
 
 
+def _get_full_schema(conn: Connection, database: str) -> dict[str, dict[str, str]]:
+    """With the hidden columns."""
+    schema = get_schema(conn, include_hidden=True)
+    if not schema and database != DB_NAME:
+        raise QueryError("There is no import yet. Import your CSV files first.")
+    return schema
+
+
+def _get_context(conn: Connection, question: str, database: str) -> tuple[dict, list, dict | list]:
+    """What the prompts say about the database: the tables, their joins, and Chinook's sample values or the
+    unconfirmed links of an import. Values from an import never go to a model."""
+    if database == DB_NAME:
+        context = get_schema(conn), get_foreign_keys(conn), get_sample_values(conn)
+        try:
+            return filter_schema(question, *context)
+        except Exception:  # for example, the model could not be downloaded: the whole schema works too
+            log.exception("Schema filter failed, using the whole schema")
+            return context
+    schema, keys = _get_full_schema(conn, database), get_foreign_keys(conn)
+    made = read_import(conn)
+    unconfirmed = made.unconfirmed if made else []
+    if len(schema) > FILTER_TOP_TABLES:
+        try:
+            schema, *_ = filter_schema(question, schema, keys + unconfirmed, {}, {})
+        except Exception:
+            log.exception("Schema filter failed, using the whole schema")
+    return (schema, *([key for key in links if key[0] in schema and key[2] in schema] for links in (keys, unconfirmed)))
+
+
 def run_edited(question: str, sql: str, database: str = DB_NAME) -> Edited:
     """Run SQL that the user edited, with the same guardrails and sanity checks. The question is only for the log."""
     sql = sql.strip()
@@ -200,7 +230,7 @@ def run_edited(question: str, sql: str, database: str = DB_NAME) -> Edited:
     if len(sql) > MAX_SQL_LENGTH:
         raise InvalidQuestionError(f"That SQL is too long. Please use at most {MAX_SQL_LENGTH} characters.")
     with _open_connection(database) as conn:
-        schema = get_schema(conn, include_hidden=True)
+        schema = _get_full_schema(conn, database)
         ran, data, seconds, _, guardrails = _run(conn, question, sql, schema, "edited")
         return Edited(ran, data, seconds, check_result(conn, sql, data, schema), guardrails)
 
@@ -213,14 +243,8 @@ def answer(question: str, session_id: str | None = None, database: str = DB_NAME
     if len(question) > MAX_QUESTION_LENGTH:
         raise InvalidQuestionError(f"That question is too long. Please use at most {MAX_QUESTION_LENGTH} characters.")
     with _open_connection(database) as conn:
-        # The sample columns are Chinook's. Values from an import never go to a model.
-        samples = get_sample_values(conn) if database == DB_NAME else {}
-        context = get_schema(conn), get_foreign_keys(conn), samples
-        try:
-            context = filter_schema(question, *context)
-        except Exception:  # for example, the model could not be downloaded: the whole schema works too
-            log.exception("Schema filter failed, using the whole schema")
-        system = build_system_prompt(*context)
+        context = _get_context(conn, question, database)
+        system = (build_system_prompt if database == DB_NAME else build_import_prompt)(*context)
         # The session first: a refused question should not use up the daily limit. No session: the terminal and the eval.
         if session_id and not count_session_question(session_id):
             raise LimitError("You have asked a lot of questions in a short time. Please try again in a few minutes.")
@@ -228,17 +252,21 @@ def answer(question: str, session_id: str | None = None, database: str = DB_NAME
             raise LimitError("The daily limit of questions is reached. It resets at midnight UTC.")
         reply = generate_sql(system, question)
         if not reply.answerable:
-            raise QueryError("This database cannot answer that. Try a question about its music, customers or sales.")
+            raise QueryError(
+                "This database cannot answer that. Try a question about its music, customers or sales."
+                if database == DB_NAME else
+                "Your imported files cannot answer that. Try a question about the tables and columns in them.")
         if len(reply.interpretations) > 1:  # a single one leaves nothing to choose
             # With the original question, because the LLM can drop a detail such as "5" when it rewrites one.
             return Clarification([f"{question} (meaning: {text})" for text in reply.interpretations])
-        full_schema = get_schema(conn, include_hidden=True)
+        full_schema = _get_full_schema(conn, database)
         generated_sql = reply.sql  # without the added row limit, which is not part of the question
         reply.sql, data, seconds, plan, guardrails = _run(
             conn, question, reply.sql, full_schema, "question", session_id)
         warnings = check_result(conn, generated_sql, data, full_schema)
     # After the connection is closed: the other LLM calls should not hold a transaction open.
-    back_translation = back_translate(question, generated_sql, describe_schema(*context))
+    described = (describe_schema if database == DB_NAME else describe_import)(*context)
+    back_translation = back_translate(question, generated_sql, described, database)
     second = _ask_second(system, question, reply, data, full_schema, database) if MULTI_QUERY else None
     confidence = score_confidence(generated_sql, full_schema, context[0], back_translation, warnings,
                                   None if second is None else second.difference is None)

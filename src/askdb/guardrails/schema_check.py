@@ -38,13 +38,13 @@ def _real_tables(node: exp.Expr) -> list[exp.Table]:
             if isinstance(table.this, exp.Identifier) and not _is_cte(table)]
 
 
-def check_names(statement: exp.Expr, schema: Schema) -> str | None:
+def check_names(statement: exp.Expr, schema: Schema, database: str = DB_NAME) -> str | None:
     """Return why the SQL is blocked, or None. The schema must include the hidden columns."""
     for table in _real_tables(statement):
         name, db, catalog = _name(table.this), table.db.lower(), table.catalog.lower()
         if db in SYSTEM_SCHEMAS or name.startswith("pg_"):
             return "The query uses internal database tables, which are not allowed."
-        if name not in schema or db not in ("", "public") or catalog not in ("", DB_NAME):
+        if name not in schema or db not in ("", "public") or catalog not in ("", database):
             return "The query uses a table that does not exist in this database."
     try:
         qualify(statement.copy(), schema=schema, dialect="postgres")

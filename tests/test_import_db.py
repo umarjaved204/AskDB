@@ -76,6 +76,8 @@ def test_the_pipeline_asks_the_chosen_database_and_logs_no_rows_of_an_import(mon
         answerable=True, interpretations=[], sql="SELECT CURRENT_CATALOG AS name", explanation="Why", confidence=0.9,
         tables=[], columns=[]))
     monkeypatch.setattr(pipeline, "get_sample_values", lambda conn: {})
+    # Without any table there is no import to ask about.
+    monkeypatch.setattr(pipeline, "get_schema", lambda conn, include_hidden=False: {"item": {"id": "BIGINT"}})
     for database in (DB_NAME, IMPORT_DB_NAME):
         result = pipeline.answer("Which database?", "session", database)
         assert result.data["name"].tolist() == [database]
