@@ -87,13 +87,13 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - The 10 new questions are "the fairer check, not used to find the bug". They need 3 or more tables, so they test the fix and are not a general sample. Their false alarms (1 of 9 right answers) are always stated with them
     - The fix explains 2 of the 3 gained answers. `docs/eval-changes.md` lists every case that changed, in each direction, with its cause
     - The complexity limit and the timeout are reported together as "blocked or stopped", because the timeout depends on the speed of the machine
-  - [ ] 6.1 Same numbers for a stranger: `docker compose run --rm eval` repeats the eval from the committed replies, without API keys.
+  - [x] 6.1 Same numbers for a stranger: `docker compose run --rm eval` repeats the eval from the committed replies, without API keys.
     Done when:
     - A missing or damaged reply ends the run with a clear error, and no API is ever called
     - Every metric, and the outcome, SQL, score and verdict of every case, match `report.json` exactly. The one exception is "blocked" or "timeout" for the costly SQL
     - The embedding model, all Python packages and PostgreSQL have exact versions
     - CI repeats it from a clean checkout
-  - [ ] 6.2 Threat model in `docs/threat-model.md`: each risk with its control, the test that proves it and what remains. Includes the confidence judge: a crafted question may influence its score, with a test or as a remaining risk. Names the version of the OWASP Top 10 for LLM Applications and the date it was checked
+  - [x] 6.2 Threat model in `docs/threat-model.md`: each risk with its control, the test that proves it and what remains. Includes the confidence judge: a crafted question may influence its score, with a test or as a remaining risk. Names the version of the OWASP Top 10 for LLM Applications and the date it was checked
   - [ ] 6.3 README:
     - Execution match, SQL exact match, hallucination detection with false alarms, guardrail effectiveness, ambiguous handling and attack prompts resisted, all with counts
     - Architecture, quick start, screenshots of the real app
