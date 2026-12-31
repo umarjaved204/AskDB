@@ -13,8 +13,8 @@ from sqlalchemy import Connection
 from sqlalchemy.exc import SQLAlchemyError
 
 from askdb.config import (
-    DB_NAME, GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MAX_SQL_LENGTH, MULTI_QUERY,
-    QUERY_TIMEOUT_SECONDS,
+    DB_NAME, GUARDRAILS, HISTORY_ROWS, MAX_QUESTION_LENGTH, MAX_ROWS, MAX_SCANNED_ROWS, MAX_SCANNED_ROWS_IMPORT,
+    MAX_SQL_LENGTH, MULTI_QUERY, QUERY_TIMEOUT_SECONDS,
 )
 from askdb.db import connect, run_sql
 from askdb.generate import SQLReply, generate_sql
@@ -123,6 +123,7 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
     """Check the SQL and run it. Return the SQL that ran, its result, the seconds it took, its plan and the checks.
     With a session id, the log line also keeps the first rows, for the history of that session.
     Never those of an import."""
+    is_import = conn.engine.url.database != DB_NAME
     tags = {"source": source} | ({"session_id": session_id} if session_id else {})
     checks = {result.name: result for result in check_sql(sql, schema).results}
     for name in ("row_limit", "scan", "read_only"):  # read_only has no off switch
@@ -141,7 +142,7 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
             run_sql(conn, f"SET LOCAL statement_timeout = {int(QUERY_TIMEOUT_SECONDS * 1000)}")  # milliseconds
         if GUARDRAILS["scan"]:
             plan = run_sql(conn, f"EXPLAIN (FORMAT JSON) {sql}").scalar_one()
-            reason = check_scan(plan)
+            reason = check_scan(plan, MAX_SCANNED_ROWS_IMPORT if is_import else MAX_SCANNED_ROWS)
             checks["scan"] = CheckResult("scan", reason is None, reason or "")
             _block_if_failed(checks, question, sql, **tags)
         start = perf_counter()
@@ -158,7 +159,7 @@ def _run(conn: Connection, question: str, sql: str, schema: dict[str, dict[str, 
         raise QueryError(message) from error
     # dtype=object: otherwise a NULL turns whole numbers into decimals, such as 2 into 2.0
     data = pd.DataFrame(rows, columns=list(result.keys()), dtype=object)
-    if session_id and conn.engine.url.database == DB_NAME:
+    if session_id and not is_import:
         tags["result"] = to_records(data.head(HISTORY_ROWS))
     record("ran", question, sql, rows=len(rows), seconds=round(seconds, 4), **tags)
     return sql, data, seconds, plan, list(checks.values())

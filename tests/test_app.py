@@ -9,7 +9,7 @@ from markdown_it import MarkdownIt
 from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
-from askdb import feedback, pipeline
+from askdb import feedback, imports, pipeline
 from askdb.config import EVAL_REPORT, HIDDEN_COLUMNS
 from askdb.generate import SQLReply
 from askdb.guardrails.report import CheckResult
@@ -17,6 +17,7 @@ from askdb.llm import LLMError
 from askdb.validation.backtranslate import BackTranslation
 from askdb.validation.confidence import Confidence
 from askdb.validation.multi_query import SecondVersion
+from components.history import Entry
 
 ROOT = Path(__file__).parents[1]
 NAMES = ["statement", "names", "functions", "personal_columns", "nesting", "row_limit", "scan", "read_only"]
@@ -452,3 +453,17 @@ def test_feedback_that_cannot_be_saved(ask, monkeypatch, tmp_path):
     pipeline.BlockedError("Blocked.", BLOCKED), LLMError("Unavailable."), pipeline.Clarification(["A", "B"])])
 def test_feedback_needs_a_result(ask, outcome):
     assert "Correct" not in labels(ask(outcome))
+
+
+@pytest.mark.parametrize("current, questions", [("new", ["Chinook?", "Kept?"]), (None, ["Chinook?"])])
+def test_results_of_an_old_import_are_forgotten(ask, monkeypatch, current, questions):
+    monkeypatch.setattr(imports, "current", lambda: current and imports.Import(current, []))
+    app = ask(answered(rows=((1, "Zanzibar"),)))
+    [shown] = app.session_state["history"]
+    app.session_state["history"] = [
+        Entry("Chinook?", None, shown.outcome, "1"), Entry("Kept?", None, shown.outcome, "2", "new"),
+        Entry("Gone?", None, shown.outcome, shown.run_id, "old")]
+    app.run()
+    assert not app.exception
+    assert [entry.question for entry in app.session_state["history"]] == questions
+    assert "outcome" not in app.session_state and not app.dataframe

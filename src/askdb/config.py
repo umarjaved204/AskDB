@@ -25,6 +25,8 @@ GUARDRAILS = {
 MAX_ROWS = 1000
 MAX_NESTING = 3  # subqueries inside each other, not counting the outer query
 MAX_SCANNED_ROWS = 1_000_000  # estimated by EXPLAIN
+# With the largest files, normal joins of 4 tables need up to 2.8 million and costly ones more than 20 million.
+MAX_SCANNED_ROWS_IMPORT = 5_000_000
 QUERY_TIMEOUT_SECONDS = 5
 
 MAX_NULL_SHARE = 0.5  # a result column with more empty values than this gives a warning
@@ -50,6 +52,7 @@ MAX_IMPORT_ROWS = 200_000  # per file
 MAX_IMPORT_COLUMNS = 100  # per file
 MAX_IMPORT_FIELD_LENGTH = 10_000  # characters
 MAX_IMPORT_NAME_LENGTH = 63  # bytes; PostgreSQL cuts longer names; they are part of the prompt, so never raise it
+IMPORT_LOCK_TIMEOUT_SECONDS = 15  # how long an import waits for questions that still run
 
 LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored
 AUDIT_LOG = LOG_DIR / "queries.jsonl"  # every run and block

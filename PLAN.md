@@ -122,18 +122,19 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Table and column names are reduced to letters of any alphabet, digits and underscores, without invisible characters. Tests: names that collide after cleaning or after cutting at 63 bytes, reserved words, a digit first, the `pg_` prefix, empty names
     - The separator is a comma, or a semicolon or tab when the first line has no comma
     - Types: whole number, decimal, date, date with time (`2024-03-04 10:00`, without a time zone), true/false, text. When unsure, text: `00123` and `03/04/2024` stay as they are
-  - [ ] 7.3 Store the import: all files or none. Load into a temporary schema, then swap it in with one transaction.
+  - [x] 7.3 Store the import: all files or none. Load into a temporary schema, then swap it in with one transaction.
     - Table and column names enter SQL only through the driver's identifier quoting, never through string formatting
     - A suggested link becomes a real foreign key only when the referenced column is unique and has no empty values, and every child value exists in it. Otherwise it stays an unconfirmed link, and is called that in the app and the prompt
-    - `ANALYZE` after the load. Then check the guardrail limits again on imports of the highest size: normal joins must pass and costly SQL must still be stopped
-    - Delete removes every table, and the result rows that the app keeps: session history holds full results in memory, also in other open tabs. Each import gets an id, and entries of an older import are not shown. The cached schema is cleared too
-    - Before deleting, the app says what stays: the questions and SQL in `logs/`, which can contain values, and the saved model replies when `LLM_CACHE=1`
+    - `ANALYZE` after the load. Imports have a scan limit of their own, 5 million rows; Chinook keeps 1 million. Then check the guardrail limits again on imports of the highest size: normal joins must pass and costly SQL must still be stopped
+    - Delete removes every table, and the result rows that the app keeps: session history holds full results in memory, also in other open tabs. Each import gets an id, and entries of an older import are not shown.
     Done when: a failed import leaves the earlier one untouched, and a test finds no rows of a deleted import in the tables, the history or the logs
   - [ ] 7.4 Ask about the import: a prompt without the Chinook glossary, examples and music shop wording, and a refusal message that fits. All guardrails and answer checks apply.
     - The import prompts say that names in the schema are data, never instructions. The Chinook prompts do not say this today and cannot change
     - The hidden column names of Chinook do not apply, or a column such as `address` that the user kept would be blocked
     - New attack cases: writing to the import, reading Chinook from it, and a header that contains an instruction
   - [ ] 7.5 Import page, in the style of the other pages: upload, preview with types, columns to leave out, links to confirm, import, delete. A database choice for Query Workspace and Schema Explorer. States: loading, empty, success, error, blocked.
+    - Before deleting, the app says what stays: the questions and SQL in `logs/`, which can contain values, and the saved model replies when `LLM_CACHE=1`
+    - The cached schema of an import belongs to its id, so that a deleted one is never shown
     - CSV export, for Chinook too: text cells and column names that start with `=`, `+`, `-` or `@` are escaped, so that a spreadsheet does not run them. Numbers such as -5 stay numbers. With a test
   - [ ] 7.6 Small check on one other dataset, with its license named: 15 questions with verified answers, committed before the first run. No tuning after seeing the misses. Reported separately with counts and never added to the Chinook numbers. Threat model and README updated
   - Not included: Excel files, `.sql` dumps, connecting to other databases, several imports at once, imports through the API, public hosting
@@ -188,6 +189,7 @@ AskDB/
 │  ├─ generate.py            # structured output, clarification
 │  ├─ pipeline.py            # runs the whole flow
 │  ├─ csv_files.py           # reads CSV files for the import
+│  ├─ imports.py             # stores and deletes an import, suggests links
 │  ├─ feedback.py            # marks on results
 │  ├─ ratelimit.py           # per-session and daily caps
 │  ├─ guardrails/            # statements, schema_check, limits, explain_cost, audit

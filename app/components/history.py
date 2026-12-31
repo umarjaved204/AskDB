@@ -13,6 +13,7 @@ class Entry(NamedTuple):
     edited: str | None  # the SQL that the user ran; None: the question was asked
     outcome: Answer | Edited | Clarification | Exception
     run_id: str
+    import_id: str | None = None  # the import that was asked, read before asking; None: Chinook
 
 
 def _chip(entry: Entry) -> None:
