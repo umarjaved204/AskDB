@@ -5,9 +5,12 @@ from contextlib import contextmanager
 import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
+from askdb.config import DB_NAME
+from askdb.csv_files import CSVError
 from askdb.db import connect, run_sql
 from askdb.guardrails.report import CheckResult, GuardrailReport
 from askdb.pipeline import InvalidQuestionError, LimitError, QueryError, UnavailableError
+from components import database
 from components.checklist import guardrails
 from components.text import plain
 
@@ -29,8 +32,9 @@ def header(title: str, text: str) -> None:
         with st.container(key="status", horizontal=True, horizontal_alignment="distribute",
                           vertical_alignment="center"):
             st.title(title, anchor=False, width="content")
-            st.markdown(":green[●] Connected to Chinook" if database_ready() else ":red[■] Database offline",
-                        width="content")
+            chosen = database.chosen()  # the import was found in this run, so only Chinook needs a check
+            st.markdown(f":green[●] Connected to {database.NAMES[chosen].replace('Your', 'your')}"
+                        if chosen != DB_NAME or database_ready() else ":red[■] Database offline", width="content")
         st.markdown(text)
 
 
@@ -63,6 +67,12 @@ def blocked(checks: list[CheckResult]) -> None:
         st.markdown(plain(f"{GuardrailReport(checks).message} Nothing in the database changed."),
                     text_alignment="center")
     guardrails(checks)
+
+
+def refused(problem: CSVError) -> None:
+    with st.container(key="tint-blocked", horizontal_alignment="center"):
+        st.markdown(":red[:material/gpp_bad: **Files refused**]", text_alignment="center")
+        st.markdown(plain(f"{problem} Nothing was stored."), text_alignment="center")
 
 
 def error(problem: Exception, retry: Callable[[], None]) -> None:

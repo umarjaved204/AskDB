@@ -10,7 +10,10 @@ import psycopg
 from psycopg import sql
 from sqlalchemy import Connection
 
-from askdb.config import DB_CONNECT_TIMEOUT_SECONDS, DB_HOST, DB_PORT, IMPORT_DB_NAME, IMPORT_LOCK_TIMEOUT_SECONDS
+from askdb.config import (
+    DB_CONNECT_TIMEOUT_SECONDS, DB_HOST, DB_PORT, IMPORT_DB_NAME, IMPORT_LOCK_TIMEOUT_SECONDS, PERSONAL_NAMES,
+    PERSONAL_WORDS,
+)
 from askdb.csv_files import Table
 from askdb.db import connect, run_sql  # also loads .env
 
@@ -60,6 +63,23 @@ def read_import(conn: Connection) -> Import | None:
         return None
     details = json.loads(comment)
     return Import(details["id"], [Link(*link) for link in details["unconfirmed"]])
+
+
+def looks_personal(column: str) -> bool:
+    """By its name only. Mistakes are possible in both directions, so the user has the last word."""
+    return (not PERSONAL_WORDS.isdisjoint(column.split("_"))
+            or any(name in column.replace("_", "") for name in PERSONAL_NAMES))
+
+
+def leave_out(tables: list[Table], columns: dict[str, list[str]]) -> list[Table]:
+    """The tables without these columns. A table without any column left is dropped."""
+    kept = []
+    for table in tables:
+        keep = [i for i, column in enumerate(table.columns) if column.name not in columns.get(table.name, [])]
+        if keep:
+            kept.append(Table(table.name, table.filename, [table.columns[i] for i in keep],
+                              [[row[i] for i in keep] for row in table.rows]))
+    return kept
 
 
 def suggest_links(tables: list[Table]) -> list[Link]:

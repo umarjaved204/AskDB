@@ -133,8 +133,9 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - The hidden column names of Chinook do not apply, or a column such as `address` that the user kept would be blocked
     - The table filter runs only on imports of more than 6 tables, and also follows unconfirmed links
     - New attack cases: writing to the import, reading Chinook from it, and a header that contains an instruction
-  - [ ] 7.5 Import page, in the style of the other pages: upload, preview with types, columns to leave out, links to confirm, import, delete. A database choice for Query Workspace and Schema Explorer. States: loading, empty, success, error, blocked.
+  - [x] 7.5 Import page, in the style of the other pages: upload, preview with types, columns to leave out, links to confirm, import, delete. A database choice for Query Workspace and Schema Explorer. States: loading, empty, success, error, blocked.
     - Before deleting, the app says what stays: the questions and SQL in `logs/`, which can contain values, and the saved model replies when `LLM_CACHE=1`
+    - No feedback buttons on imports: the marks are only used for Chinook's examples and eval cases
     - The cached schema of an import belongs to its id, so that a deleted one is never shown
     - CSV export, for Chinook too: text cells and column names that start with `=`, `+`, `-` or `@` are escaped, so that a spreadsheet does not run them. Numbers such as -5 stay numbers. With a test
   - [ ] 7.6 Small check on one other dataset, with its license named: 15 questions with verified answers, committed before the first run. No tuning after seeing the misses. Reported separately with counts and never added to the Chinook numbers. Threat model and README updated

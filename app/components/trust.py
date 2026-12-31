@@ -13,14 +13,18 @@ LABELS = {
 }
 
 
-def confidence(value: Confidence) -> None:
+def confidence(value: Confidence, validated: bool = True) -> None:
+    """Validated: the eval measured the score on this database. Otherwise a high score gets no green."""
     parts, cap = breakdown(value)
     with st.container(key="card-confidence", height="stretch"):
         st.markdown("**Confidence**")
         with st.container(key="score", horizontal=True, vertical_alignment="center"):
-            st.markdown(f"**{value.score} / :{'orange' if value.low else 'green'}[100]**", width="content")
+            color = "orange" if value.low else "green" if validated else "gray"
+            st.markdown(f"**{value.score} / :{color}[100]**", width="content")
             if value.low:
                 st.badge("Low", icon=":material/warning:", color="orange")
+        if not validated:
+            st.markdown(":gray-badge[:material/info: Not validated on imports]")
         with st.container(key="parts", gap=None):
             for part in parts:
                 with st.container(horizontal=True, vertical_alignment="center", wrap=False):
