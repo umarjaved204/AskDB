@@ -19,3 +19,6 @@ GRANT SELECT (employee_id, last_name, first_name, title, reports_to, hire_date, 
     ON employee TO askdb_readonly;
 GRANT SELECT (invoice_id, customer_id, invoice_date, billing_city, billing_state, billing_country, total)
     ON invoice TO askdb_readonly;
+
+-- Without statistics the scan limit guesses too low, until PostgreSQL gathers them itself about a minute later.
+ANALYZE;
