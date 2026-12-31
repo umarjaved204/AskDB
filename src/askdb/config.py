@@ -43,6 +43,14 @@ MAX_QUESTIONS_PER_DAY = 100  # all users together, by UTC day; one question make
 MAX_QUESTIONS_PER_SESSION = 10  # within the time below, so that one user cannot use up the daily limit
 SESSION_WINDOW_SECONDS = 600
 
+# CSV import. The upload limit in .streamlit/config.toml must match MAX_IMPORT_BYTES.
+MAX_IMPORT_FILES = 10
+MAX_IMPORT_BYTES = 20 * 1024 * 1024  # all files together
+MAX_IMPORT_ROWS = 200_000  # per file
+MAX_IMPORT_COLUMNS = 100  # per file
+MAX_IMPORT_FIELD_LENGTH = 10_000  # characters
+MAX_IMPORT_NAME_LENGTH = 63  # PostgreSQL cuts longer names; they are part of the prompt, so never raise it
+
 LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored
 AUDIT_LOG = LOG_DIR / "queries.jsonl"  # every run and block
 FEEDBACK_LOG = LOG_DIR / "feedback.jsonl"  # results that users marked as correct or incorrect

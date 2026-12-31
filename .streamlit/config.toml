@@ -2,6 +2,9 @@
 toolbarMode = "viewer"
 showErrorDetails = "none"
 
+[server]
+maxUploadSize = 20  # MB per file, the same as MAX_IMPORT_BYTES
+
 [browser]
 gatherUsageStats = false
 
