@@ -39,6 +39,8 @@ services:
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
       READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:?Set it in .env}
+      IMPORT_WRITER_DB_PASSWORD: ${IMPORT_WRITER_DB_PASSWORD-} # optional: without both, there is no import
+      IMPORT_READONLY_DB_PASSWORD: ${IMPORT_READONLY_DB_PASSWORD-}
     ports:
       - "127.0.0.1:5432:5432" # this PC only
     volumes:

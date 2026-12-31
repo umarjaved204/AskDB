@@ -158,7 +158,7 @@ def test_unavailable(monkeypatch):
     monkeypatch.setattr(pipeline, "generate_sql", no_llm)
     assert (ask().status_code, ask().json()["status"]) == (503, "unavailable")
 
-    def no_database():
+    def no_database(*args):
         raise OperationalError("secret_detail", None, Exception("secret_detail"))
     monkeypatch.setattr(pipeline, "connect", no_database)
     monkeypatch.setattr(routes, "connect", no_database)

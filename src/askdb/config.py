@@ -6,6 +6,8 @@ DB_HOST = os.getenv("DB_HOST", "127.0.0.1")  # docker-compose sets the service n
 DB_PORT = 5432
 DB_NAME = "chinook"
 DB_USER = "askdb_readonly"
+IMPORT_DB_NAME = "imported"  # the user's own CSV files; made by db/init/03_imported.sql
+IMPORT_DB_USER = "askdb_import_readonly"
 DB_CONNECT_TIMEOUT_SECONDS = 5
 
 # Personal data: never included in the schema, whichever table it appears in.

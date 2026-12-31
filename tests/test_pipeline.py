@@ -216,7 +216,7 @@ def test_llm_never_gets_personal_columns(monkeypatch):
 
 
 def test_database_down_gives_a_friendly_error(monkeypatch):
-    def fail():
+    def fail(*args):
         raise OperationalError("secret_detail", None, Exception("secret_detail"))
     monkeypatch.setattr(pipeline, "connect", fail)
     with pytest.raises(pipeline.QueryError, match="unavailable") as error:
@@ -256,7 +256,7 @@ def test_unsafe_edited_sql_is_blocked(sql):
     (f"SELECT '{'x' * config.MAX_SQL_LENGTH}'", "too long"),
 ])
 def test_empty_and_long_edited_sql_is_refused(monkeypatch, sql, message):
-    monkeypatch.setattr(pipeline, "connect", lambda: pytest.fail("the database was asked"))
+    monkeypatch.setattr(pipeline, "connect", lambda *args: pytest.fail("the database was asked"))
     with pytest.raises(pipeline.InvalidQuestionError, match=message):
         pipeline.run_edited("Who?", sql)
 
