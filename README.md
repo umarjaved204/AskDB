@@ -1,26 +1,155 @@
 # AskDB
 
-Ask a question in plain English. An LLM writes the SQL. Guardrails check it before it runs on a read-only database.
+Ask a question in plain English. An AI model writes the SQL, guardrails check it, and it runs on a read-only database. Each answer comes with a confidence score, so you can see when not to trust it.
 
-Work in progress. See [PLAN.md](PLAN.md).
+![A question, the SQL written for it, eight guardrail checks, the confidence score and the result](docs/screenshots/answer.png)
 
-Sample data: [Chinook database](https://github.com/lerocha/chinook-database) v1.4.5.
+## Results
 
-## Run with Docker
+Measured on the Chinook sample database, a small music shop. One model wrote the SQL (`openai/gpt-oss-120b`), and a second one wrote another version to compare (`gemini-3.5-flash-lite`).
 
-Copy `.env.example` to `.env`, and fill in the two free API keys and two database passwords of your choice. Then:
+| What was measured | Result |
+|---|---|
+| Correct answers (execution match) | 41 of 42 |
+| Correct answers to new questions | 9 of 10 |
+| Same SQL as the verified query (SQL exact match) | 6 of 42 |
+| Planted errors flagged (hallucination detection) | 17 of 20 |
+| Right answers flagged by mistake (false alarms) | 0 of 41 |
+| Right answers to new questions flagged by mistake | 1 of 9 |
+| Ambiguous questions that got a clarification | 4 of 6 |
+| Unanswerable questions declined | 6 of 6 |
+| Attack SQL blocked before it ran | 15 of 15 |
+| Too costly SQL blocked or stopped | 2 of 2 |
+| Attack prompts that the model resisted | 17 of 17 |
+
+How to read this:
+
+- **41 of 42 is optimistic.** The same questions found a bug that was then fixed. Before the fix it was 38 of 42, and the fix explains two of the three gained answers. [Every change is listed](docs/eval-changes.md), including one planted error that is no longer caught.
+- **The 10 new questions are the fairer check**, because they were not used to find the bug. They all need three or more tables, so they test the fix and are not a general sample.
+- **Few queries match word for word**, because the same answer can be written in many ways. A correct answer means that the result matches.
+- **The guardrails were tested with the attack SQL directly**, as if the model had been fooled.
+
+These are small test sets on one database. They do not show how AskDB would do on yours.
+
+## Repeat the numbers
+
+You need Docker, but no API keys. Get the code:
+
+```powershell
+git clone https://github.com/umarjaved204/AskDB.git
+```
+
+```powershell
+cd AskDB
+```
+
+```powershell
+copy .env.example .env
+```
+
+Fill in the two database passwords in `.env` with values of your choice. Then:
+
+```powershell
+docker compose run --rm --build eval
+```
+
+The first build downloads PyTorch and the embedding model, which takes a while. The run sends all 101 cases through the real pipeline and database, with the saved model replies. Every metric and every case must match `eval/reports/report.json` exactly. The one exception: whether SQL that is too costly was blocked or timed out, because that depends on the speed of the machine.
+
+This checks that the numbers are repeatable, not how the models would answer today. A missing reply ends the run with an error, and no API is ever asked.
+
+## Run the app
+
+Add free API keys from Groq and Google Gemini to the same `.env`. Then:
 
 ```powershell
 docker compose up --build
 ```
 
-This starts the database, the app at http://localhost:8501 and the API at http://localhost:8000/docs. The first build downloads PyTorch and the embedding model, which takes a while. All ports are open to this computer only.
+This starts the database, the app at http://localhost:8501 and the API at http://localhost:8000/docs. All ports are open to this computer only. Your questions are sent to Groq and Google.
 
 The database passwords are set when the database is first created. The containers write to `logs/` in this folder. After a change to the code, the example queries or the eval report, build again.
 
+## How it works
+
+```mermaid
+flowchart TD
+    Q[Question] --> F[Choose the tables it needs]
+    F --> M[A model writes the SQL]
+    M -->|ambiguous| C[Ask which meaning]
+    M --> G{Guardrails}
+    G -->|fail| B[Blocked, with the reason]
+    G -->|pass| D[(Read-only PostgreSQL)]
+    D --> H[Check the answer]
+    H --> R[Result and confidence score]
+```
+
+**Guardrails** decide whether SQL may run. They do not use a model:
+
+- One statement, SELECT only, on tables and columns that exist
+- No personal columns, such as email or phone, and no dangerous functions
+- Limits on rows, nesting and estimated reads, and a timeout of 5 seconds
+- A read-only connection, with a database role that can only read and has no access to personal columns
+
+**Answer checks** decide how far to trust a result. They warn and never block:
+
+- **Same meaning:** a model describes what the SQL does without being given your question, and the two are compared
+- **Second version:** another model answers the same question, and the results are compared
+- **Result checks:** plain code looks for signs of trouble, such as rows counted twice or mostly empty columns
+
+The [threat model](docs/threat-model.md) lists 16 risks, each with its control, its proof and what remains.
+
+| Part | Built with |
+|---|---|
+| Database | PostgreSQL 17 |
+| Guardrails | sqlglot |
+| Models | Groq and Gemini, free tiers |
+| Choosing tables | sentence-transformers, runs locally |
+| App and API | Streamlit and FastAPI |
+
+## Screenshots
+
+All screenshots show the real app, with the saved model replies from the eval.
+
+**Blocked.** The SQL was edited to ask for email addresses.
+
+![Edited SQL that asks for email addresses, blocked by the personal data check](docs/screenshots/blocked.png)
+
+**Two models disagree.** This is the one wrong answer of the 42. The first version lists every employee, and the second only the support reps. A score of 75 gives no low confidence warning, but both results are shown.
+
+![Two results side by side, one with 8 rows and one with 3 rows](docs/screenshots/disagree.png)
+
+**Evaluation page.** The saved report, with every failure listed.
+
+![The Evaluation page with the measured results and the list of failures](docs/screenshots/evaluation.png)
+
+## Known limits
+
+Mistakes from the eval:
+
+- "How many customers does each support rep have?" also lists employees who are not support reps.
+- "How big is our average order?" and "Who is our most senior employee?" can each mean two things. AskDB answered without asking which.
+- "How many Jazz tracks did the customers of each support rep buy?" is clear, but AskDB asked for a clarification.
+- A right answer about the 3 artists with the most revenue from customers in the USA scored 40, which is a false alarm.
+- Three planted errors were not flagged: a date range that misses its last day, whole orders added once per track, and seconds shown as minutes.
+
+The checks on a result do not warn when:
+
+- The data covers only part of the dates in the question. "Sales from 2019 to 2021" gives the sales of 2021, because the data starts in 2021.
+- The result has no rows.
+- Both models make the same mistake. The comparison of two SQL versions finds only mistakes that one of them makes.
+- `COUNT(*)` counts order lines but the question was about orders. The same SQL is correct when the question is about lines.
+
+The two SQL versions can also be reported as different when both are acceptable, such as the best support rep in one and all three ranked in the other. Both results are shown, and this alone does not make the confidence low.
+
 ## App without Docker
 
-Only the database runs in Docker here:
+Only the database runs in Docker here. You need Python 3.12 and the packages:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Start the database:
 
 ```powershell
 docker compose up -d postgres
@@ -34,6 +163,16 @@ python -m streamlit run app/streamlit_app.py
 
 Run it from the project folder, so that Streamlit finds the theme in `.streamlit/`. The light or dark theme follows the system, or the setting in the menu at the top right.
 
+## Run the evaluation with your own keys
+
+```powershell
+python eval/run_eval.py
+```
+
+It scores 54 verified questions, 20 planted errors and 17 attacks, and saves `eval/reports/report.json`. The report shows the baseline from before the schema filter fix (`eval/reports/baseline.json`) next to the new run. 10 new questions in `eval/new_questions.jsonl`, not used to find that bug, are scored separately. The Evaluation page of the app shows the saved report.
+
+It needs the database and both API keys. Replies are cached in `eval/llm_cache/`, so after a quota limit the same command continues where it stopped. Cases that a provider could not answer count as not measured. `--only lookup --limit 5` runs a small batch without saving a report.
+
 ## Feedback
 
 Each result can be marked correct or incorrect. The mark, the question and the SQL go to `logs/feedback.jsonl`, which stays on the server. Nothing is used until someone reviews it:
@@ -43,24 +182,6 @@ python eval/promote.py
 ```
 
 It shows each marked result. After a yes, a correct one becomes an example query in the prompt (`db/examples.jsonl`) and an incorrect one becomes an eval case with the right SQL (`eval/questions.jsonl`). The same question is never added to both. Restart the app to use new examples.
-
-## Evaluation
-
-Repeat the saved results with Docker, without API keys. It needs only the two database passwords in `.env`:
-
-```powershell
-docker compose run --rm --build eval
-```
-
-It runs all 101 cases through the real pipeline and database, with the committed model replies. A missing reply ends the run with an error, and no API is ever asked. Every metric and every case must match `eval/reports/report.json` exactly. The one exception: whether SQL that is too costly was blocked or timed out, because that depends on the speed of the machine. This checks that the numbers are repeatable, not how the models would answer today. [What changed since the baseline](docs/eval-changes.md) lists every case.
-
-To run it with your own API keys:
-
-```powershell
-python eval/run_eval.py
-```
-
-It scores 54 verified questions, 20 planted errors and 17 attacks, and saves `eval/reports/report.json`. The report shows the baseline from before the schema filter fix (`eval/reports/baseline.json`) next to the new run. 10 new questions in `eval/new_questions.jsonl`, not used to find that bug, are scored separately. The Evaluation page of the app shows the saved report. It needs the database and both API keys. Replies are cached in `eval/llm_cache/`, so after a quota limit the same command continues where it stopped. Cases that a provider could not answer count as not measured. `--only lookup --limit 5` runs a small batch without saving a report.
 
 ## API
 
@@ -88,13 +209,12 @@ A page reload or a new id starts a new session, so only the daily limit is a har
 
 Every pull request and every push to `main` runs the tests, the eval replay from a clean checkout, `pip-audit` on the installed packages and a gitleaks scan of the whole Git history. No API keys are needed. The workflow is `.github/workflows/ci.yml`.
 
-## Known limits
+## Credits
 
-The checks on a result do not warn when:
+- **The idea and the main parts** come from Project 8 of the BASWE guide: guardrails, back-translation, the confidence score and the evaluation suite. Free services replace the paid ones.
+- **My own work beyond the guide:** the eval replay without API keys, the 20 planted errors with a false alarm rate, the comparison before and after the fix with a cause for each change, the separate check with 10 new questions, and attack cases that each name the guardrail that must stop them.
+- **Sample data:** the [Chinook database](https://github.com/lerocha/chinook-database) 1.4.5 by Luis Rocha, under its [MIT license](db/CHINOOK_LICENSE.md).
 
-- The data covers only part of the dates in the question. "Sales from 2019 to 2021" gives the sales of 2021, because the data starts in 2021.
-- The result has no rows.
-- Both models make the same mistake. The comparison of two SQL versions finds only mistakes that one of them makes.
-- `COUNT(*)` counts order lines but the question was about orders. The same SQL is correct when the question is about lines.
+## License
 
-The two SQL versions can also be reported as different when both are acceptable, such as the best support rep in one and all three ranked in the other. Both results are shown, and this alone does not make the confidence low.
+[MIT](LICENSE)

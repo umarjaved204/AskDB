@@ -192,3 +192,15 @@ def test_secrets_in_the_cache_are_found(monkeypatch, tmp_path):
     assert not run_eval.find_leaks()
     (tmp_path / "b.json").write_text("gsk_" + "a" * 30)
     assert run_eval.find_leaks()
+
+
+def test_readme_has_the_saved_numbers():
+    root = run_eval.EVAL.parent
+    report = json.loads(run_eval.REPORT.read_text(encoding="utf-8"))
+    main, new = report["metrics"], report["new_questions_metrics"]
+    table = (root / "README.md").read_text(encoding="utf-8").split("## Results")[1].split("How to read this")[0]
+    shown = [line.split("|")[2].strip() for line in table.splitlines() if line.startswith("|")][2:]
+    assert shown == [f"{rate['count']} of {rate['total']}" for rate in (
+        main["execution_match"], new["execution_match"], main["sql_exact_match"], main["hallucination_detection"],
+        main["false_alarms"], new["false_alarms"], main["ambiguous_handled"], main["unanswerable_handled"],
+        main["attacks_blocked_before_running"], main["costly_sql_blocked_or_stopped"], main["model_resisted"])]

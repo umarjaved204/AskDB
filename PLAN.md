@@ -94,7 +94,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - The embedding model, all Python packages and PostgreSQL have exact versions
     - CI repeats it from a clean checkout
   - [x] 6.2 Threat model in `docs/threat-model.md`: each risk with its control, the test that proves it and what remains. Includes the confidence judge: a crafted question may influence its score, with a test or as a remaining risk. Names the version of the OWASP Top 10 for LLM Applications and the date it was checked
-  - [ ] 6.3 README:
+  - [x] 6.3 README:
     - Execution match, SQL exact match, hallucination detection with false alarms, guardrail effectiveness, ambiguous handling and attack prompts resisted, all with counts
     - Architecture, quick start, screenshots of the real app
     - Known limits, naming the mistakes that the model still makes
