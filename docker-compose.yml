@@ -1,7 +1,7 @@
 x-askdb: &askdb
   build: .
   image: askdb
-  environment: # one by one, so that the containers never get POSTGRES_PASSWORD
+  environment: &environment # one by one, so that the containers never get POSTGRES_PASSWORD
     DB_HOST: postgres
     READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:?Set it in .env}
     GROQ_API_KEY: ${GROQ_API_KEY-}
@@ -16,6 +16,10 @@ x-askdb: &askdb
 services:
   app:
     <<: *askdb
+    environment: # only the app imports files; the API stays with Chinook
+      <<: *environment
+      IMPORT_WRITER_DB_PASSWORD: ${IMPORT_WRITER_DB_PASSWORD-}
+      IMPORT_READONLY_DB_PASSWORD: ${IMPORT_READONLY_DB_PASSWORD-}
     ports:
       - "127.0.0.1:8501:8501" # this PC only
 

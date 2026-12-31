@@ -51,7 +51,7 @@ cd AskDB
 copy .env.example .env
 ```
 
-Fill in `POSTGRES_PASSWORD` and `READONLY_DB_PASSWORD` in `.env` with values of your choice. These are all you need here. Leave the two import passwords empty: they are for a CSV import that is not finished yet. Then:
+Fill in `POSTGRES_PASSWORD` and `READONLY_DB_PASSWORD` in `.env` with values of your choice. These are all you need here. Leave the two import passwords empty: they are only for [importing your own CSV files](#database-for-the-csv-import). Then:
 
 ```powershell
 docker compose run --rm --build eval
@@ -169,7 +169,7 @@ Run it from the project folder, so that Streamlit finds the theme in `.streamlit
 
 ## Database for the CSV import
 
-In progress: the database and its roles exist, but the app cannot import files yet. The import is optional, and everything else works without it. This adds two random passwords to `.env`, without showing them or changing values that are already there. It needs Python and the packages:
+With this, the Import Data page of the app can store your own CSV files, and you can ask about them. It is optional, and everything else works without it. This adds two random passwords to `.env`, without showing them or changing values that are already there. It needs Python and the packages:
 
 ```powershell
 python db/add_import_passwords.py
@@ -186,6 +186,8 @@ If the database already existed, create the import database and its roles. This 
 ```powershell
 docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/03_imported.sql
 ```
+
+Then start the app again, so that it reads the new passwords.
 
 ## Run the evaluation with your own keys
 

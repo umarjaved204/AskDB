@@ -10,13 +10,14 @@ from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
 from askdb import feedback, imports, pipeline
-from askdb.config import EVAL_REPORT, HIDDEN_COLUMNS
+from askdb.config import DB_NAME, EVAL_REPORT, HIDDEN_COLUMNS, IMPORT_DB_NAME
 from askdb.generate import SQLReply
 from askdb.guardrails.report import CheckResult
 from askdb.llm import LLMError
 from askdb.validation.backtranslate import BackTranslation
 from askdb.validation.confidence import Confidence
 from askdb.validation.multi_query import SecondVersion
+from components import results
 from components.history import Entry
 
 ROOT = Path(__file__).parents[1]
@@ -38,14 +39,25 @@ def answered(rows=((1, "AC/DC"),), columns=("id", "name"), sql="SELECT 1", expla
                            list(warnings), second, confidence, PASSED)
 
 
+@pytest.fixture(autouse=True)
+def stored(monkeypatch):
+    """No import, also when the developer has one. A test can store one with this function."""
+    def store(id, unconfirmed=()):
+        monkeypatch.setattr(imports, "current", lambda: id and imports.Import(id, list(unconfirmed)))
+    monkeypatch.setattr(imports, "is_set_up", lambda: True)
+    store(None)
+    return store
+
+
 @pytest.fixture
-def ask(monkeypatch):
+def ask(monkeypatch, stored):
     """Start the app, ask a question and return the page. An exception as outcome is raised."""
     def run(outcome, question="Who?"):
-        asked, sessions = [], []
+        asked, sessions, databases = [], [], []
 
-        def answer(text, session_id):
+        def answer(text, session_id, database):
             asked.append(text)
+            databases.append(database)
             sessions.append(session_id)
             if isinstance(outcome, Exception):
                 raise outcome
@@ -56,7 +68,7 @@ def ask(monkeypatch):
         next(button for button in app.button if button.label == "Run Query").click()
         app.run()
         assert not app.exception
-        app.asked, app.sessions = asked, sessions
+        app.asked, app.sessions, app.databases = asked, sessions, databases
         return app
     return run
 
@@ -255,7 +267,7 @@ def test_schema_search():
 
 
 def test_schema_when_the_database_is_down(monkeypatch):
-    def fail():
+    def fail(*args):
         raise OperationalError("secret_detail", None, Exception("secret_detail"))
     st.cache_data.clear()
     monkeypatch.setattr("askdb.db.connect", fail)
@@ -313,7 +325,7 @@ def edit(ask, monkeypatch):
         app = ask(answered())
         app.edited = []
 
-        def run_edited(question, text):
+        def run_edited(question, text, database):
             app.edited.append((question, text))
             if isinstance(outcome, Exception):
                 raise outcome
@@ -456,8 +468,8 @@ def test_feedback_needs_a_result(ask, outcome):
 
 
 @pytest.mark.parametrize("current, questions", [("new", ["Chinook?", "Kept?"]), (None, ["Chinook?"])])
-def test_results_of_an_old_import_are_forgotten(ask, monkeypatch, current, questions):
-    monkeypatch.setattr(imports, "current", lambda: current and imports.Import(current, []))
+def test_results_of_an_old_import_are_forgotten(ask, stored, current, questions):
+    stored(current)
     app = ask(answered(rows=((1, "Zanzibar"),)))
     [shown] = app.session_state["history"]
     app.session_state["history"] = [
@@ -467,3 +479,52 @@ def test_results_of_an_old_import_are_forgotten(ask, monkeypatch, current, quest
     assert not app.exception
     assert [entry.question for entry in app.session_state["history"]] == questions
     assert "outcome" not in app.session_state and not app.dataframe
+
+
+def test_the_export_never_starts_a_formula():
+    data = pd.DataFrame({"=name": ["=1+1", "+a", "-a", "@a", "a=b", None], "n": [-5, 1, 2, 3, 4, None]}, dtype=object)
+    assert results.to_csv(results.to_table(data)).decode("utf-8-sig").splitlines() == [
+        "'=name,n", "'=1+1,-5", "'+a,1", "'-a,2", "'@a,3", "a=b,4", ","]
+    assert results.to_csv(results.to_table(pd.DataFrame({"@a": []}))).decode("utf-8-sig").split() == ["'@a"]
+
+
+def test_without_an_import_there_is_no_choice(ask):
+    app = ask(answered())
+    assert not app.radio and app.databases == [DB_NAME] and "Connected to Chinook" in texts(app)
+
+
+def test_questions_go_to_the_chosen_database(ask, stored):
+    stored("one")
+    app = ask(answered())
+    assert app.databases == [DB_NAME] and "**Try these examples:**" in texts(app)
+    app.radio(key="chosen_database").set_value(IMPORT_DB_NAME).run()
+    assert not app.dataframe and "Connected to your files" in texts(app) and "**Try these" not in texts(app)
+    app.text_input(key="question").set_value("Mine?")
+    button(app, "Run Query").click().run()
+    assert app.databases == [DB_NAME, IMPORT_DB_NAME]
+    assert [entry.import_id for entry in app.session_state["history"]] == [None, "one"]
+    # An earlier result comes back with its own database, because the edited SQL must run there.
+    app.button(key="history-0").click().run()
+    assert app.radio(key="chosen_database").value == DB_NAME and app.dataframe
+    app.button(key="history-1").click().run()
+    assert app.radio(key="chosen_database").value == IMPORT_DB_NAME and app.dataframe
+
+
+def test_an_import_has_no_high_confidence_styling_and_no_feedback(ask, stored):
+    stored("one")
+    app = ask(answered())
+    app.radio(key="chosen_database").set_value(IMPORT_DB_NAME).run()
+    app.text_input(key="question").set_value("Mine?")
+    button(app, "Run Query").click().run()
+    assert "Not validated on imports" in texts(app) and "**100 / :gray[100]**" in texts(app)
+    assert "Correct" not in labels(app)
+
+
+def test_a_question_never_moves_to_chinook_when_the_import_is_gone(ask, stored):
+    stored("one")
+    app = ask(answered())
+    app.radio(key="chosen_database").set_value(IMPORT_DB_NAME).run()
+    app.text_input(key="question").set_value("Mine?")
+    stored(None)
+    button(app, "Run Query").click().run()
+    assert not app.exception and app.asked == ["Who?"] and "Connected to Chinook" in texts(app)

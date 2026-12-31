@@ -69,9 +69,16 @@ def _heading(rows: int, seconds: float) -> None:
         st.caption(f"{_returned(rows)} • {seconds:.3f}s", width="content")
 
 
+def to_csv(shown: pd.DataFrame) -> bytes:
+    """Text that a spreadsheet would run as a formula gets a quote in front. Numbers such as -5 stay numbers."""
+    def safe(value):
+        return f"'{value}" if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")) else value
+    return shown.astype(object).map(safe).rename(columns=safe).to_csv(index=False).encode("utf-8-sig")
+
+
 def _export(shown: pd.DataFrame) -> None:
     with st.container(key="export", horizontal_alignment="right"):
-        st.download_button("Export CSV", shown.to_csv(index=False).encode("utf-8-sig"), "askdb-results.csv",
+        st.download_button("Export CSV", to_csv(shown), "askdb-results.csv",
                            "text/csv", icon=":material/download:", on_click="ignore")
 
 

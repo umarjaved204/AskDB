@@ -52,6 +52,12 @@ MAX_IMPORT_ROWS = 200_000  # per file
 MAX_IMPORT_COLUMNS = 100  # per file
 MAX_IMPORT_FIELD_LENGTH = 10_000  # characters
 MAX_IMPORT_NAME_LENGTH = 63  # bytes; PostgreSQL cuts longer names; they are part of the prompt, so never raise it
+# Column names of an import that hold one of these, without underscores, are left out unless the user wants them.
+PERSONAL_NAMES = (
+    "address", "birth", "email", "firstname", "fullname", "iban", "lastname", "mobile", "passport", "password", "phone",
+    "postalcode", "postcode", "surname", "zipcode",
+)
+PERSONAL_WORDS = {"dob", "fax", "ssn", "street", "zip"}  # only as a whole word: too short, or part of others
 IMPORT_LOCK_TIMEOUT_SECONDS = 15  # how long an import waits for questions that still run
 
 LOG_DIR = Path(__file__).parents[2] / "logs"  # gitignored

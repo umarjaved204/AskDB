@@ -234,6 +234,15 @@
 .st-key-card-problems { gap: 0 !important; }
 .st-key-card-problems > div:not(:first-child) { border-top: 1px solid var(--line); padding: 8px 0; }
 
+/* Import Data */
+[class*="st-key-card-file"], .st-key-card-stored, .st-key-card-upload, .st-key-card-links { gap: 10px !important; }
+:is(.st-key-card-stored, .st-key-card-upload, .st-key-card-links) > div:first-child strong { font-size: 16px; }
+.st-key-card-stored .stMarkdownBadge { line-height: 18px; white-space: normal; overflow-wrap: anywhere; }
+.st-key-card-stored p { line-height: 28px; overflow-wrap: anywhere; }
+
+.st-key-tint-limit > div:first-child:not(:only-child) span[role="img"] { font-size: 20px; line-height: 20px; }
+.st-key-database [data-testid="stRadioGroup"] { gap: 8px; padding-bottom: 6px; }
+
 /* While a question runs, hide the previous result instead of fading it. */
 .st-key-body:has(.st-key-tint-loading) [data-stale="true"],
 .st-key-body:has(.st-key-tint-loading) [data-testid="stLayoutWrapper"]:not(:has([data-stale="false"])) { display: none; }
