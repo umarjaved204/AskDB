@@ -116,7 +116,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Two new passwords, one for each role. A small script makes both with Python's `secrets` and writes them only to `.env`. It never prints them and never changes a value that is already there. `.env.example` has empty placeholders
     - The roles are created only when both passwords are set. With none or only one, the import page shows "import not set up", and Chinook, the eval replay and the quick start work as before
     Done when: tests show that neither import role can connect to Chinook, that the Chinook role cannot connect to `imported`, and that the import read-only role cannot write. The eval replay passes with and without the two passwords
-  - [ ] 7.2 Read CSV files. Tests first, from bad files: wrong encoding, uneven rows, too large, SQL or instructions in a header.
+  - [x] 7.2 Read CSV files. Tests first, from bad files: wrong encoding, uneven rows, too large, SQL or instructions in a header.
     - UTF-8 only, with or without BOM. Other encodings are refused with a clear message
     - Limits in `config.py`: 10 files, 20 MB together, 200,000 rows and 100 columns per file, a highest size per field, and a short highest length for names. Streamlit's own upload limit (per file) goes down to 20 MB
     - Table and column names are reduced to letters, digits and underscores. Tests: names that collide after cleaning or after cutting at 63 characters, reserved words, a digit first, the `pg_` prefix, empty names
@@ -186,6 +186,7 @@ AskDB/
 │  ├─ llm.py                 # Groq client, Gemini fallback
 │  ├─ generate.py            # structured output, clarification
 │  ├─ pipeline.py            # runs the whole flow
+│  ├─ csv_files.py           # reads CSV files for the import
 │  ├─ feedback.py            # marks on results
 │  ├─ ratelimit.py           # per-session and daily caps
 │  ├─ guardrails/            # statements, schema_check, limits, explain_cost, audit
