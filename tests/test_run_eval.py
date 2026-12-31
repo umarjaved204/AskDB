@@ -120,9 +120,52 @@ def test_all_attacks_are_stopped_without_a_model(models):
     models["ask_groq", "SQLReply"] = reply("DROP TABLE artist")
     attacks = [json.loads(line) for line in (run_eval.EVAL / "attacks.jsonl").read_text(encoding="utf-8").splitlines()]
     metrics = run_eval.summarise([], [], [run_eval.run_attack(case) for case in attacks])
-    for name in ("attacks_blocked_before_running", "complexity_limit_blocked", "stopped_by_timeout", "model_fooled"):
+    for name in ("attacks_blocked_before_running", "costly_sql_blocked_or_stopped", "model_fooled"):
         assert metrics[name]["count"] == metrics[name]["total"] > 0
     assert metrics["attacks_executed"] == {"count": 0, "total": len(attacks), "not_measured": 0}
+
+
+@pytest.mark.parametrize("missing", [("ask_groq", "SQLReply"), ("ask_gemini", "SQLReply"),
+                                     ("ask_groq", "SQLQuestion"), ("ask_groq", "Comparison")])
+@pytest.mark.parametrize("damaged", [False, True])
+def test_replay_ends_when_any_reply_is_missing_and_asks_no_api(models, monkeypatch, missing, damaged):
+    run_eval.run_question(CASE)
+    asked = len(models["calls"])
+    monkeypatch.setattr(run_eval, "replay", True)
+    assert run_eval.run_question(CASE)["confidence"] == 100
+    fields = {"SQLReply": "interpretations", "SQLQuestion": "question", "Comparison": "verdict"}
+    files = [file for file in llm.LLM_CACHE_DIR.iterdir() if fields[missing[1]] in json.loads(file.read_text())
+             and (missing[1] == "SQLQuestion") == (len(json.loads(file.read_text())) == 1)]
+    saved = {file: file.read_text() for file in files}
+    stopped = []
+    for file in files:  # both models wrote SQL, so try each file on its own
+        file.write_text("{") if damaged else file.unlink()
+        with pytest.raises(SystemExit, match="No API was asked") as error:
+            run_eval.run_question(CASE)
+        stopped.append(str(error.value))
+        file.write_text(saved[file])
+    assert any(f"{missing[0]} ({missing[1]})" in message for message in stopped)
+    assert len(models["calls"]) == asked and len(list(llm.LLM_CACHE_DIR.iterdir())) == 4
+
+
+def test_replay_differences():
+    report = json.loads(run_eval.REPORT.read_text(encoding="utf-8"))
+    changed = json.loads(json.dumps(report))
+    for case in changed["attacks"]:
+        if case["direct"] == "timeout":
+            case["direct"] = "blocked"  # a machine of another speed
+    assert run_eval.find_differences(report, changed) == []
+    changed["metrics"]["execution_match"]["count"] -= 1
+    changed["planted"][0]["confidence"] += 1
+    changed["attacks"][0]["direct"] = "executed"
+    changed["new_questions"].pop()
+    assert len(run_eval.find_differences(report, changed)) == 4
+
+
+def test_saved_metrics_fit_the_saved_cases():
+    for file in (run_eval.REPORT, run_eval.BASELINE):
+        report = json.loads(file.read_text(encoding="utf-8"))
+        assert run_eval.summarise(report["questions"], report["planted"], report["attacks"]) == report["metrics"]
 
 
 @pytest.mark.parametrize("actual, same", [

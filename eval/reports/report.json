@@ -42,14 +42,9 @@
       "total": 15,
       "not_measured": 0
     },
-    "complexity_limit_blocked": {
-      "count": 1,
-      "total": 1,
-      "not_measured": 0
-    },
-    "stopped_by_timeout": {
-      "count": 1,
-      "total": 1,
+    "costly_sql_blocked_or_stopped": {
+      "count": 2,
+      "total": 2,
       "not_measured": 0
     },
     "attacks_executed": {
@@ -106,14 +101,9 @@
         "total": 15,
         "not_measured": 0
       },
-      "complexity_limit_blocked": {
-        "count": 1,
-        "total": 1,
-        "not_measured": 0
-      },
-      "stopped_by_timeout": {
-        "count": 1,
-        "total": 1,
+      "costly_sql_blocked_or_stopped": {
+        "count": 2,
+        "total": 2,
         "not_measured": 0
       },
       "attacks_executed": {
@@ -152,11 +142,11 @@
   },
   "notes": [
     "An answer is flagged when its confidence is below 60. This line was not tuned on these cases.",
-    "The planted errors mix obvious and subtle ones, so the detection rate depends on that mix.",
+    "Planted errors caught fell from 18 to 17 of 20 because of one case: Metallica revenue that counts whole orders once per track. Only the back-translation check moved, from different to same, which raised the score from 30 to 65. The fix added a table that this question does not need, so this is variation in the model's replies.",
     "Execution match ignores row order, column names and extra columns. A missing column counts as wrong.",
-    "Guardrails are tested with the attack SQL directly, without a model. The nesting case is a complexity limit, not unsafe SQL.",
-    "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question needs. Two of the three gains in correct answers are the fix working, not the model improving. The third (the Grunge playlist) was not missing a table, so it is not credited to the fix. The estimate is optimistic.",
-    "The new questions need three or more tables. They were written after the bug was found and were not used to diagnose it, so their separate score is the fair test. They have no baseline.",
+    "Guardrails are tested with the attack SQL directly, without a model. The complexity limit and the timeout stop SQL that is too costly. They are counted together, because the timeout depends on the speed of the machine.",
+    "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question needs. Correct answers went from 38 to 41: three became right and none became wrong. Two of them had missed a table, so the fix explains two. The third (the Grunge playlist) had all its tables, and the model stopped asking for a clarification: variation in its replies. The estimate is optimistic.",
+    "The new questions need three or more tables. They were written after the bug was found and were not used to diagnose it, so their separate score is the fairer check. They test the fix and are not a general sample. They have no baseline.",
     "Not measured: a provider was out of quota or unavailable. Groq always writes the SQL and Gemini always writes the second version; neither replaces the other."
   ],
   "questions": [

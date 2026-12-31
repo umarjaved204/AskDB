@@ -26,7 +26,7 @@ jobs:
         run: |
           pip install "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
-          pip install --upgrade pip==26.3.1 setuptools==84.2.1
+          pip install --upgrade pip==26.3.1
       - name: Start the database
         run: docker compose up -d --wait postgres
       - name: Tests
@@ -39,6 +39,19 @@ jobs:
           pipx run pip-audit==2.10.1 --ignore-vuln CVE-2026-137940 --path "$(python -c 'import site; print(site.getsitepackages()[0])')"
           grep '^torch==' requirements.txt > "$RUNNER_TEMP/torch.txt"
           pipx run pip-audit==2.10.1 --no-deps --disable-pip -r "$RUNNER_TEMP/torch.txt"
+
+  replay: # what a stranger does: a clean clone, Docker, no API keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POSTGRES_PASSWORD: ci
+      READONLY_DB_PASSWORD: ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Repeat the eval from the saved replies
+        run: docker compose run --rm --build eval
 
   secrets:
     runs-on: ubuntu-latest

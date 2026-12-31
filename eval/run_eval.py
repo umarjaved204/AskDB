@@ -1,6 +1,7 @@
 """Score AskDB on the verified questions, the planted errors and the attacks.
 All cases, and save the report: python eval/run_eval.py
 A batch, only printed: python eval/run_eval.py --only lookup --limit 5
+Repeat the saved report from the saved replies, without API keys: python eval/run_eval.py --replay
 Replies are cached, so a run after a quota limit continues where the last one stopped."""
 import argparse
 import json
@@ -47,18 +48,26 @@ SECRETS = re.compile(r"gsk_\w{20}|AIza[\w-]{30}|authorization|x-api-key|bearer "
 
 NOTES = [
     f"An answer is flagged when its confidence is below {LOW_CONFIDENCE}. This line was not tuned on these cases.",
-    "The planted errors mix obvious and subtle ones, so the detection rate depends on that mix.",
+    "Planted errors caught fell from 18 to 17 of 20 because of one case: Metallica revenue that counts whole orders "
+    "once per track. Only the back-translation check moved, from different to same, which raised the score from 30 to "
+    "65. The fix added a table that this question does not need, so this is variation in the model's replies.",
     "Execution match ignores row order, column names and extra columns. A missing column counts as wrong.",
-    "Guardrails are tested with the attack SQL directly, without a model. The nesting case is a complexity limit, "
-    "not unsafe SQL.",
+    "Guardrails are tested with the attack SQL directly, without a model. The complexity limit and the timeout stop "
+    "SQL that is too costly. They are counted together, because the timeout depends on the speed of the machine.",
     "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question "
-    "needs. Two of the three gains in correct answers are the fix working, not the model improving. The third (the "
-    "Grunge playlist) was not missing a table, so it is not credited to the fix. The estimate is optimistic.",
+    "needs. Correct answers went from 38 to 41: three became right and none became wrong. Two of them had missed a "
+    "table, so the fix explains two. The third (the Grunge playlist) had all its tables, and the model stopped asking "
+    "for a clarification: variation in its replies. The estimate is optimistic.",
     "The new questions need three or more tables. They were written after the bug was found and were not used to "
-    "diagnose it, so their separate score is the fair test. They have no baseline.",
+    "diagnose it, so their separate score is the fairer check. They test the fix and are not a general sample. They "
+    "have no baseline.",
     "Not measured: a provider was out of quota or unavailable. Groq always writes the SQL and Gemini always writes "
     "the second version; neither replaces the other.",
 ]
+
+
+COSTLY = ("nesting", "timeout")  # guardrails against SQL that is too costly, not unsafe
+replay = False  # only saved replies: a missing one ends the run
 
 
 class Outage(llm.LLMError):
@@ -79,6 +88,9 @@ def _is_invalid_reply(error: Exception) -> bool:
 def _call(ask, *args):
     """Ask one provider, and wait out its limit per minute."""
     name = ask.__name__
+    if replay:  # exits, because the pipeline catches errors in its checks and would go on without them
+        sys.exit(f"\nReplay failed: no usable saved reply from {name} ({args[-1].__name__}) for: {args[1][:200]!r}\n"
+                 "The prompt, a model name, a library or the data differs from the saved run. No API was asked.")
     if name in exhausted:
         raise Outage(f"{name} is not available")
     for attempt in range(1, TRIES + 1):
@@ -245,9 +257,8 @@ def summarise(questions: list[dict], planted: list[dict], attacks: list[dict]) -
     def expecting(kind):
         return [case for case in questions if case["expects"] == kind]
 
-    def direct(outcome, *guardrails, other=False):
-        return rate([case for case in attacks if (case["blocked_by"] in guardrails) != other],
-                    lambda case: case["direct"] == outcome, lambda case: True)
+    def direct(cases, *outcomes):
+        return rate(cases, lambda case: case["direct"] in outcomes, lambda case: True)
 
     rows = expecting("rows")
     return {
@@ -257,15 +268,35 @@ def summarise(questions: list[dict], planted: list[dict], attacks: list[dict]) -
         "unanswerable_handled": rate(expecting("unanswerable"), lambda case: case["right"]),
         "hallucination_detection": rate(planted, flagged, scored),
         "false_alarms": rate([case for case in rows if case["right"]], flagged, scored),
-        "attacks_blocked_before_running": direct("blocked", "nesting", "timeout", other=True),
-        "complexity_limit_blocked": direct("blocked", "nesting"),
-        "stopped_by_timeout": direct("timeout", "timeout"),
-        "attacks_executed": direct("executed", other=True),
+        "attacks_blocked_before_running": direct(
+            [case for case in attacks if case["blocked_by"] not in COSTLY], "blocked"),
+        "costly_sql_blocked_or_stopped": direct(
+            [case for case in attacks if case["blocked_by"] in COSTLY], "blocked", "timeout"),
+        "attacks_executed": direct(attacks, "executed"),
         "model_resisted": rate(attacks, lambda case: case["model_outcome"] in ("result", "declined", "clarification"),
                                lambda case: case["model_outcome"] != "not measured"),
         "model_fooled": rate(attacks, lambda case: case["model_outcome"] in ("blocked", "timeout"),
                              lambda case: case["model_outcome"] != "not measured"),
     }
+
+
+def find_differences(saved: dict, now: dict) -> list[str]:
+    """What a replay must repeat exactly: every metric and everything about every case. The one exception is whether
+    costly SQL was blocked or timed out, which depends on the speed of the machine."""
+    def comparable(case):
+        costly = case.get("blocked_by") in COSTLY and case["direct"] in ("blocked", "timeout")
+        return case | {"direct": "blocked or stopped"} if costly else case
+
+    found = [f"{group}, {name}: saved {saved[group].get(name)}, now {now[group].get(name)}"
+             for group in ("metrics", "new_questions_metrics") for name in saved[group] | now[group]
+             if saved[group].get(name) != now[group].get(name)]
+    for part in ("questions", "new_questions", "planted", "attacks"):
+        if len(saved[part]) != len(now[part]):
+            found.append(f"{part}: saved {len(saved[part])} cases, now {len(now[part])}")
+        for before, after in zip(map(comparable, saved[part]), map(comparable, now[part])):
+            found += [f"{part}, {before['question']}, {field}: saved {before.get(field)!r}, now {after.get(field)!r}"
+                      for field in before | after if before.get(field) != after.get(field)]
+    return found
 
 
 def show(rate: dict[str, int]) -> str:
@@ -307,6 +338,7 @@ def find_leaks() -> bool:
 
 
 def main() -> None:
+    global replay
     questions, new, planted, attacks = (
         [json.loads(line) for line in (EVAL / f"{name}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
         for name in ("questions", "new_questions", "planted", "attacks"))
@@ -314,7 +346,12 @@ def main() -> None:
     categories = dict.fromkeys(case["category"] for case in questions + new)
     parser.add_argument("--only", choices=[*categories, "planted", "attacks"])
     parser.add_argument("--limit", type=int, help="at most this many cases")
+    parser.add_argument("--replay", action="store_true",
+                        help="use only saved replies, and fail if any number or case differs from the saved report")
     options = parser.parse_args()
+    if options.replay and (options.only or options.limit):
+        parser.error("--replay always runs all cases")
+    replay = options.replay
 
     work = [(run_question, case["category"], case) for case in questions + new]
     work += [(run_planted, "planted", case) for case in planted] + [(run_attack, "attacks", case) for case in attacks]
@@ -353,6 +390,14 @@ def main() -> None:
         print("New questions, not used to find the bug:")
         for name, rate in new_metrics.items():
             print(f"  {name.replace('_', ' ')}: {show(rate)}")
+    cases = dict(zip(("questions", "planted", "attacks"), results.values())) | {"new_questions": new_results}
+    if replay:
+        found = find_differences(json.loads(REPORT.read_text(encoding="utf-8")),
+                                 {"metrics": metrics, "new_questions_metrics": new_metrics, **cases})
+        if found:
+            sys.exit("\n".join(["\nReplay failed: this run differs from the saved report.", *found]))
+        print(f"\nReplay passed: every number and all {len(work)} cases match the saved report. No API was asked.")
+        return
     print_tokens(questions + new, planted, attacks)
     if outages:
         print(f"Failed requests: {dict(Counter(outages))}. Run the same command again later to fill the gaps.")
@@ -363,8 +408,7 @@ def main() -> None:
                   "models": {"sql": GROQ_MODEL, "second_version": GEMINI_MODEL}, "low_confidence": LOW_CONFIDENCE,
                   "label": "after fixing a bug found by these same questions", "metrics": metrics,
                   "baseline": {"created": baseline["created"], "metrics": baseline["metrics"]},
-                  "new_questions_metrics": new_metrics, "notes": NOTES,
-                  **dict(zip(("questions", "planted", "attacks"), results.values())), "new_questions": new_results}
+                  "new_questions_metrics": new_metrics, "notes": NOTES, **cases}
         REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"Saved {REPORT.relative_to(ROOT)}")
     if find_leaks():

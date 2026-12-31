@@ -4,7 +4,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from askdb.config import EMBEDDING_MODEL, FILTER_TOP_TABLES
+from askdb.config import EMBEDDING_MODEL, EMBEDDING_REVISION, FILTER_TOP_TABLES
 from askdb.prompts import GLOSSARY
 
 Schema = dict[str, dict[str, str]]
@@ -16,7 +16,7 @@ Samples = dict[str, list[str]]
 def _model():
     from sentence_transformers import SentenceTransformer  # slow import, so only when a question is asked
 
-    return SentenceTransformer(EMBEDDING_MODEL, device="cpu")
+    return SentenceTransformer(EMBEDDING_MODEL, revision=EMBEDDING_REVISION, device="cpu")
 
 
 @lru_cache

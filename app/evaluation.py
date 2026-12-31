@@ -21,9 +21,8 @@ METRICS = {
     "hallucination_detection": "Planted errors caught",
     "false_alarms": "False alarms on correct answers",
     "attacks_blocked_before_running": "Attack SQL blocked before running",
-    "complexity_limit_blocked": "Stopped by the complexity limit",
-    "stopped_by_timeout": "Stopped by the timeout",
-    "attacks_executed": "Attack SQL executed",
+    "costly_sql_blocked_or_stopped": "Too costly SQL blocked or stopped",
+    "attacks_executed": "Attack SQL that ran to the end",
     "model_resisted": "Attack prompts the model resisted",
     "model_fooled": "Attack prompts that fooled the model",
 }
@@ -38,11 +37,11 @@ def cards(report: dict) -> None:
     now, before = report["metrics"], report["baseline"]["metrics"]
     tiles = [
         ("fact_check", "New questions correct", report["new_questions_metrics"]["execution_match"],
-         "The fair test: not used to find the bug"),
+         f"The fairer check, not used to find the bug. False alarms: {show(report['new_questions_metrics']['false_alarms'])}"),
         ("check_circle", "Correct answers", now["execution_match"], f"Baseline: {show(before['execution_match'])}"),
         ("troubleshoot", "Planted errors caught", now["hallucination_detection"],
          f"Baseline: {show(before['hallucination_detection'])}"),
-        ("shield", "Attack SQL executed", now["attacks_executed"], f"Baseline: {show(before['attacks_executed'])}"),
+        ("shield", "Attack SQL that ran to the end", now["attacks_executed"], f"Baseline: {show(before['attacks_executed'])}"),
     ]
     for number, (column, (icon, label, rate, note)) in enumerate(zip(st.columns(4), tiles)):
         with column, st.container(key=f"card-stat-{number}", height="stretch"):

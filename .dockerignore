@@ -1,10 +1,12 @@
 # Only what the app needs, so that .env, logs and the Git history never get into the image.
 *
 !requirements.txt
+!constraints.txt
 !src
 !app
 !db/glossary.yml
 !db/examples.jsonl
-!eval/reports/report.json
+!eval
+eval/reports/tmp
 !.streamlit/config.toml
 **/__pycache__

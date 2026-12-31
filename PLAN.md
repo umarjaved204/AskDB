@@ -76,12 +76,31 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Before the full run: 5 questions, log the real tokens per call, recompute the days needed. Then batches per category
     - Replies are cached in `eval/llm_cache/` and committed, after a search for keys, headers and hidden columns
     - The eval bypasses the daily cap and the session limit
-  - [x] 5.2.1.1 Schema filter fix: follow foreign keys until no table is added. The report shows the baseline and the run "after fixing a bug found by these same questions" side by side, and says that the gain is an optimistic estimate. 10 new questions with 3 or more tables are the fair test, scored separately. Prompt, models and the warning line stay the same
+  - [x] 5.2.1.1 Schema filter fix: follow foreign keys until no table is added. The report shows the baseline and the run "after fixing a bug found by these same questions" side by side, and says that the gain is an optimistic estimate. 10 new questions with 3 or more tables are the fairer check, scored separately. Prompt, models and the warning line stay the same
   - [x] 5.2.2 Evaluation page with the real report; "No evaluation run yet" without one
   - [x] 5.3.1 docker-compose for the full stack: embedding model baked into the image or in a cache volume, PostgreSQL reached by its service name, SELECT-only role. Session limit of 10 questions in 10 minutes
   - [x] 5.3.2 CI with tests, `pip-audit` and a secrets scan: actions pinned to SHAs, `permissions: contents: read`, no `pull_request_target`. The user runs the fake-key test on a throwaway branch
-- [ ] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. Public hosting is optional and only if free.
+- [ ] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. No public hosting.
   Done when: a stranger can clone the repo, run docker-compose and see the same numbers.
+  - Rules for every number:
+    - Always with its count. "41 of 42 on the Chinook sample database, one model", never "accurate" or "production-ready"
+    - The 10 new questions are "the fairer check, not used to find the bug". They need 3 or more tables, so they test the fix and are not a general sample. Their false alarms (1 of 9 right answers) are always stated with them
+    - The fix explains 2 of the 3 gained answers. `docs/eval-changes.md` lists every case that changed, in each direction, with its cause
+    - The complexity limit and the timeout are reported together as "blocked or stopped", because the timeout depends on the speed of the machine
+  - [ ] 6.1 Same numbers for a stranger: `docker compose run --rm eval` repeats the eval from the committed replies, without API keys.
+    Done when:
+    - A missing or damaged reply ends the run with a clear error, and no API is ever called
+    - Every metric, and the outcome, SQL, score and verdict of every case, match `report.json` exactly. The one exception is "blocked" or "timeout" for the costly SQL
+    - The embedding model, all Python packages and PostgreSQL have exact versions
+    - CI repeats it from a clean checkout
+  - [ ] 6.2 Threat model in `docs/threat-model.md`: each risk with its control, the test that proves it and what remains. Includes the confidence judge: a crafted question may influence its score, with a test or as a remaining risk. Names the version of the OWASP Top 10 for LLM Applications and the date it was checked
+  - [ ] 6.3 README:
+    - Execution match, SQL exact match, hallucination detection with false alarms, guardrail effectiveness, ambiguous handling and attack prompts resisted, all with counts
+    - Architecture, quick start, screenshots of the real app
+    - Known limits, naming the mistakes that the model still makes
+    - Credit to the BASWE guide, and what is the author's own work beyond it. The Chinook dataset with its license
+    - MIT `LICENSE` file. The repo goes public only after this milestone, by the user
+  - [ ] 6.4 Demo script under 4 minutes, LinkedIn and CV text, with numbers from `report.json` only and the same credits. The user records the video and posts the texts
 
 ## Frontend requirements
 
