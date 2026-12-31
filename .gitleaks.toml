@@ -1,0 +1,9 @@
+# The default rules find a Groq key only next to a name such as GROQ_API_KEY.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "groq-api-key"
+description = "Groq API key"
+regex = '''\bgsk_[A-Za-z0-9]{40,}\b'''
+keywords = ["gsk_"]

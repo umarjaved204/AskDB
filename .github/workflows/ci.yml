@@ -1,8 +1,56 @@
-# Runs tests and pip-audit on push. Placeholder (manual trigger only) until Stage 5.
+# Tests, package audit and secrets scan. No API keys: the tests replace the LLM with a fake.
 name: ci
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: # only for the throwaway database of this run
+      POSTGRES_PASSWORD: ci
+      READONLY_DB_PASSWORD: ci
     steps:
-      - run: echo "Added in Stage 5"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install packages, as in the Dockerfile
+        run: |
+          pip install "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install --upgrade pip==26.3.1 setuptools==84.2.1
+      - name: Start the database
+        run: docker compose up -d --wait postgres
+      - name: Tests
+        run: python -m pytest -q
+      - name: Package audit
+        if: ${{ !cancelled() }} # also when a test failed
+        # Ignored: a crash in Pillow's ImageMath, which has no fix yet and which AskDB never uses.
+        # The CPU build of torch is not on PyPI, so its version is checked separately.
+        run: |
+          pipx run pip-audit==2.10.1 --ignore-vuln CVE-2026-137940 --path "$(python -c 'import site; print(site.getsitepackages()[0])')"
+          grep '^torch==' requirements.txt > "$RUNNER_TEMP/torch.txt"
+          pipx run pip-audit==2.10.1 --no-deps --disable-pip -r "$RUNNER_TEMP/torch.txt"
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the whole history: a key that was deleted later is still leaked
+      - name: Secrets scan
+        # gitleaks v8.30.1
+        run: >
+          docker run --rm -v "$PWD:/repo:ro"
+          ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner --verbose
