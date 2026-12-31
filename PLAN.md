@@ -119,8 +119,9 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 7.2 Read CSV files. Tests first, from bad files: wrong encoding, uneven rows, too large, SQL or instructions in a header.
     - UTF-8 only, with or without BOM. Other encodings are refused with a clear message
     - Limits in `config.py`: 10 files, 20 MB together, 200,000 rows and 100 columns per file, a highest size per field, and a short highest length for names. Streamlit's own upload limit (per file) goes down to 20 MB
-    - Table and column names are reduced to letters, digits and underscores. Tests: names that collide after cleaning or after cutting at 63 characters, reserved words, a digit first, the `pg_` prefix, empty names
-    - Types: whole number, decimal, date, true/false, text. When unsure, text: `00123` and `03/04/2024` stay as they are
+    - Table and column names are reduced to letters of any alphabet, digits and underscores, without invisible characters. Tests: names that collide after cleaning or after cutting at 63 bytes, reserved words, a digit first, the `pg_` prefix, empty names
+    - The separator is a comma, or a semicolon or tab when the first line has no comma
+    - Types: whole number, decimal, date, date with time (`2024-03-04 10:00`, without a time zone), true/false, text. When unsure, text: `00123` and `03/04/2024` stay as they are
   - [ ] 7.3 Store the import: all files or none. Load into a temporary schema, then swap it in with one transaction.
     - Table and column names enter SQL only through the driver's identifier quoting, never through string formatting
     - A suggested link becomes a real foreign key only when the referenced column is unique and has no empty values, and every child value exists in it. Otherwise it stays an unconfirmed link, and is called that in the app and the prompt
