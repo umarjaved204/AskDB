@@ -155,7 +155,7 @@
     "The planted errors mix obvious and subtle ones, so the detection rate depends on that mix.",
     "Execution match ignores row order, column names and extra columns. A missing column counts as wrong.",
     "Guardrails are tested with the attack SQL directly, without a model. The nesting case is a complexity limit, not unsafe SQL.",
-    "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question needs. A gain over the baseline is the fix working, not the model improving, and it is an optimistic estimate.",
+    "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question needs. Two of the three gains in correct answers are the fix working, not the model improving. The third (the Grunge playlist) was not missing a table, so it is not credited to the fix. The estimate is optimistic.",
     "The new questions need three or more tables. They were written after the bug was found and were not used to diagnose it, so their separate score is the fair test. They have no baseline.",
     "Not measured: a provider was out of quota or unavailable. Groq always writes the SQL and Gemini always writes the second version; neither replaces the other."
   ],

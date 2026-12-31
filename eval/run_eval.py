@@ -24,7 +24,7 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from askdb import generate, llm, pipeline  # noqa: E402  (needs the path above)
-from askdb.config import GEMINI_MODEL, GROQ_MODEL, HIDDEN_COLUMNS, LOW_CONFIDENCE  # noqa: E402
+from askdb.config import EVAL_REPORT, GEMINI_MODEL, GROQ_MODEL, HIDDEN_COLUMNS, LOW_CONFIDENCE  # noqa: E402
 from askdb.db import connect  # noqa: E402
 from askdb.guardrails import audit  # noqa: E402
 from askdb.guardrails.limits import limit_rows  # noqa: E402
@@ -35,7 +35,7 @@ from askdb.validation.multi_query import _columns, _same_values  # noqa: E402
 
 EVAL = ROOT / "eval"
 CACHE = EVAL / "llm_cache"  # committed
-REPORT = EVAL / "reports" / "report.json"  # committed
+REPORT = EVAL_REPORT
 BASELINE = EVAL / "reports" / "baseline.json"  # committed: the report from before the schema filter fix
 TMP = EVAL / "reports" / "tmp"  # gitignored: the audit log and the token log of eval runs
 
@@ -52,7 +52,8 @@ NOTES = [
     "Guardrails are tested with the attack SQL directly, without a model. The nesting case is a complexity limit, "
     "not unsafe SQL.",
     "This run is after fixing a bug found by these same questions: the schema filter dropped tables that a question "
-    "needs. A gain over the baseline is the fix working, not the model improving, and it is an optimistic estimate.",
+    "needs. Two of the three gains in correct answers are the fix working, not the model improving. The third (the "
+    "Grunge playlist) was not missing a table, so it is not credited to the fix. The estimate is optimistic.",
     "The new questions need three or more tables. They were written after the bug was found and were not used to "
     "diagnose it, so their separate score is the fair test. They have no baseline.",
     "Not measured: a provider was out of quota or unavailable. Groq always writes the SQL and Gemini always writes "

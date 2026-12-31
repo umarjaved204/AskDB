@@ -220,6 +220,19 @@
 .st-key-card-columns { gap: 6px !important; }
 [class*="st-key-card-table"] .stMarkdownBadge { border-radius: 6px !important; font-weight: 500; }
 
+/* Evaluation */
+[class*="st-key-card-stat"] { gap: 8px !important; }
+[class*="st-key-card-stat"] [data-testid="stVerticalBlock"] { gap: 2px; }
+[class*="st-key-card-stat"] span[role="img"] { font-size: 34px; line-height: 34px; }
+[class*="st-key-card-stat"] strong { font-size: 25px; line-height: 32px; font-weight: 700; color: var(--ink); }
+:is(.st-key-card-types, .st-key-card-comparison, .st-key-card-problems, .st-key-card-notes) > div:first-child strong { font-size: 16px; }
+.st-key-card-types [data-testid="stProgress"] [role="progressbar"] > div, .st-key-card-types [data-testid="stProgress"] [role="progressbar"] > div > div { height: 9px; }
+.st-key-card-types [role="progressbar"] > div { background-color: light-dark(#DCE6F5, #34425A); }
+.st-key-card-types [data-testid="stHorizontalBlock"] > div:last-child { min-width: 62px; }
+.st-key-card-types [data-testid="stHorizontalBlock"] > div:last-child p { text-align: right; }
+.st-key-card-problems { gap: 0 !important; }
+.st-key-card-problems > div:not(:first-child) { border-top: 1px solid var(--line); padding: 8px 0; }
+
 /* While a question runs, hide the previous result instead of fading it. */
 .st-key-body:has(.st-key-tint-loading) [data-stale="true"],
 .st-key-body:has(.st-key-tint-loading) [data-testid="stLayoutWrapper"]:not(:has([data-stale="false"])) { display: none; }
