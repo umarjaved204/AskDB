@@ -1,0 +1,83 @@
+id,code,local_code,name,continent,iso_country,wikipedia_link,keywords
+306329,DK-81,81,North Jutland,EU,DK,https://en.wikipedia.org/wiki/North_Jutland,Nordjylland
+306328,DK-82,82,Central Jutland,EU,DK,https://en.wikipedia.org/wiki/Central_Denmark_Region,"Central Denmark, Mid-Jutland, Midtjylland"
+306327,DK-83,83,South Denmark,EU,DK,https://en.wikipedia.org/wiki/South_Denmark,Syddanmark
+306326,DK-84,84,Capital Region,EU,DK,https://en.wikipedia.org/wiki/Capital_Region,Hovedstaden
+306325,DK-85,85,Zealand,EU,DK,https://en.wikipedia.org/wiki/Zealand,Sjælland
+303570,DK-U-A,U-A,(unassigned),EU,DK,,Airports in (unassigned)
+349860,DK-XX,XX,*Offshore Platforms,EU,DK,,"Airports in *Offshore Platforms, oil, wind"
+303799,FI-01,01,Åland Islands Region,EU,FI,https://en.wikipedia.org/wiki/Åland_Islands,"Ahvenanmaan lääni, Ålands län"
+336503,FI-02,02,South Karelia Region,EU,FI,https://en.wikipedia.org/wiki/South_Karelia,Airports in South Karelia Region
+336504,FI-03,03,South Ostrobothnia Region,EU,FI,https://en.wikipedia.org/wiki/South_Ostrobothnia,Airports in South Ostrobothnia Region
+336505,FI-04,04,Southern Savonia Region,EU,FI,https://en.wikipedia.org/wiki/South_Savo,Airports in Southern Savonia Region
+336506,FI-05,05,Kainuu Region,EU,FI,https://en.wikipedia.org/wiki/Kainuu,Airports in Kainuu Region
+336507,FI-06,06,Kanta-Häme Region,EU,FI,https://en.wikipedia.org/wiki/Kanta-H%C3%A4me,Airports in Kanta-Häme Region
+336508,FI-07,07,Central Ostrobothnia Region,EU,FI,https://en.wikipedia.org/wiki/Central_Ostrobothnia,Airports in Central Ostrobothnia Region
+336509,FI-08,08,Central Finland Region,EU,FI,https://en.wikipedia.org/wiki/Central_Finland,Airports in Central Finland Region
+336510,FI-09,09,Kymenlaakso Region,EU,FI,https://en.wikipedia.org/wiki/Kymenlaakso,Airports in Kymenlaakso Region
+303802,FI-10,10,Lapland Region,EU,FI,https://en.wikipedia.org/wiki/Lapland_(Finland),"Lapin lääni, Lapplands län, Lappland"
+336512,FI-11,11,Pirkanmaa Region,EU,FI,https://en.wikipedia.org/wiki/Pirkanmaa,Airports in Pirkanmaa Region
+336513,FI-12,12,Ostrobothnia Region,EU,FI,https://en.wikipedia.org/wiki/Ostrobothnia_(region),Pohjanmaa
+336514,FI-13,13,North Karelia Region,EU,FI,https://en.wikipedia.org/wiki/North_Karelia,Airports in North Karelia Region
+336515,FI-14,14,North Ostrobothnia Region,EU,FI,https://en.wikipedia.org/wiki/North_Ostrobothnia,Airports in North Ostrobothnia Region
+336516,FI-15,15,Northern Savonia Region,EU,FI,https://en.wikipedia.org/wiki/North_Savo,Airports in Northern Savonia Region
+336517,FI-16,16,Päijät-Häme Region,EU,FI,https://en.wikipedia.org/wiki/P%C3%A4ij%C3%A4t-H%C3%A4me,Airports in Päijät-Häme Region
+336518,FI-17,17,Satakunta Region,EU,FI,https://en.wikipedia.org/wiki/Satakunta,Airports in Satakunta Region
+336519,FI-18,18,Uusimaa Region,EU,FI,https://en.wikipedia.org/wiki/Uusimaa,Airports in Uusimaa Region
+336520,FI-19,19,Southwest Finland Region,EU,FI,https://en.wikipedia.org/wiki/Southwest_Finland,Airports in Southwest Finland Region
+303805,FI-U-A,U-A,(unassigned),EU,FI,,Airports in (unassigned)
+304247,IS-1,1,Capital Region,EU,IS,https://en.wikipedia.org/wiki/Capital_Region_(Iceland),Höfuðborgarsvæði
+304248,IS-2,2,Southern Peninsula,EU,IS,https://en.wikipedia.org/wiki/Southern_Peninsula_(Iceland),"Suðurnes, Reykjanes"
+304249,IS-3,3,Western Region,EU,IS,https://en.wikipedia.org/wiki/West,Vesturland
+304250,IS-4,4,Westfjords,EU,IS,https://en.wikipedia.org/wiki/Westfjords,Vestfirðir
+304251,IS-5,5,Northwestern Region,EU,IS,https://en.wikipedia.org/wiki/Northwestern_Region_(Iceland),Norðurland vestra
+304252,IS-6,6,Northeastern Region,EU,IS,https://en.wikipedia.org/wiki/Northeastern_Region_(Iceland),Norðurland eystra
+304253,IS-7,7,Eastern Region,EU,IS,https://en.wikipedia.org/wiki/Eastern_Region_(Iceland),Austurland
+304254,IS-8,8,Southern Region,EU,IS,https://en.wikipedia.org/wiki/Southern_Region_(Iceland),Suðurland
+304255,IS-U-A,U-A,(unassigned),EU,IS,,Airports in (unassigned)
+304947,NO-03,03,Oslo,EU,NO,https://en.wikipedia.org/wiki/Oslo,Airports in Oslo
+304955,NO-11,11,Rogaland,EU,NO,https://en.wikipedia.org/wiki/Rogaland,Airports in Rogaland
+304958,NO-15,15,Møre og Romsdal,EU,NO,https://en.wikipedia.org/wiki/Møre_og_Romsdal,Airports in Møre og Romsdal
+304961,NO-18,18,Nordland,EU,NO,https://en.wikipedia.org/wiki/Nordland,Airports in Nordland
+510643,NO-19,19,Troms (Old),EU,NO,https://en.wikipedia.org/wiki/Troms,
+510642,NO-20,20,Finnmark(Old),EU,NO,https://en.wikipedia.org/wiki/Finnmark,
+304964,NO-21,21,Svalbard,EU,NO,https://en.wikipedia.org/wiki/Svalbard,Airports in Svalbard
+304965,NO-22,22,Jan Mayen,EU,NO,https://en.wikipedia.org/wiki/Jan_Mayen,Airports in Jan Mayen
+349851,NO-30,30,Viken,EU,NO,https://en.wikipedia.org/wiki/Viken_(county),Airports in Viken
+543798,NO-31,31,Østfold,EU,NO,https://en.wikipedia.org/wiki/%C3%98stfold,
+543799,NO-32,32,Akershus,EU,NO,https://en.wikipedia.org/wiki/Akershus,
+543800,NO-33,33,Buskerud,EU,NO,https://en.wikipedia.org/wiki/Buskerud,
+349852,NO-34,34,Innlandet,EU,NO,https://en.wikipedia.org/wiki/Innlandet,Airports in Innlandet
+349853,NO-38,38,Vestfold og Telemark,EU,NO,https://en.wikipedia.org/wiki/Vestfold_og_Telemark,Airports in Vestfold og Telemark
+525412,NO-39,39,Vestfold,EU,NO,https://en.wikipedia.org/wiki/Vestfold,
+525413,NO-40,40,Telemark,EU,NO,https://en.wikipedia.org/wiki/Telemark,
+349854,NO-42,42,Agder,EU,NO,https://en.wikipedia.org/wiki/Agder,Airports in Agder
+349855,NO-46,46,Vestland,EU,NO,https://en.wikipedia.org/wiki/Vestland,Airports in Vestland
+349856,NO-50,50,Trøndelag,EU,NO,https://en.wikipedia.org/wiki/Tr%C3%B8ndelag,Airports in Trøndelag
+349858,NO-54,54,Troms og Finnmark,EU,NO,https://en.wikipedia.org/wiki/Troms_og_Finnmark,Airports in Troms og Finnmark
+543801,NO-55,55,Troms,EU,NO,https://en.wikipedia.org/wiki/Troms,
+543802,NO-56,56,Finnmark,EU,NO,https://en.wikipedia.org/wiki/Finnmark,
+304966,NO-U-A,U-A,(unassigned),EU,NO,,Airports in (unassigned)
+349859,NO-XX,XX,*Offshore Oil Platforms,EU,NO,,Airports in *Offshore Oil Platforms
+305411,SE-AB,AB,Stockholms län,EU,SE,https://en.wikipedia.org/wiki/Stockholms_län,Stockholm County
+305412,SE-AC,AC,Västerbottens län,EU,SE,https://en.wikipedia.org/wiki/Västerbottens_län,Västerbotten County
+305413,SE-BD,BD,Norrbottena län,EU,SE,https://en.wikipedia.org/wiki/Norrbottena_län,Norrbotten County
+305414,SE-C,C,Uppsala län,EU,SE,https://en.wikipedia.org/wiki/Uppsala_län,Uppsala County
+305415,SE-D,D,Södermanlands län,EU,SE,https://en.wikipedia.org/wiki/Södermanlands_län,Södermanland County
+305416,SE-E,E,Östergötlands län,EU,SE,https://en.wikipedia.org/wiki/Östergötlands_län,Östergötland County
+305417,SE-F,F,Jönköpings län,EU,SE,https://en.wikipedia.org/wiki/Jönköpings_län,Jönköping County
+305418,SE-G,G,Kronoberge län,EU,SE,https://en.wikipedia.org/wiki/Kronoberge_län,Kronoberg County
+305419,SE-H,H,Kalmar län,EU,SE,https://en.wikipedia.org/wiki/Kalmar_län,Kalmar County
+305420,SE-I,I,Gotlands län,EU,SE,https://en.wikipedia.org/wiki/Gotlands_län,Gotland County
+305421,SE-K,K,Blekinge län,EU,SE,https://en.wikipedia.org/wiki/Blekinge_län,Blekinge County
+305422,SE-M,M,Skåne län,EU,SE,https://en.wikipedia.org/wiki/Skåne_län,"Skåne County, Scania"
+305423,SE-N,N,Hallands län,EU,SE,https://en.wikipedia.org/wiki/Hallands_län,Halland County
+305424,SE-Q,Q,Västra Götalands län,EU,SE,https://en.wikipedia.org/wiki/Västra_Götalands_län,Västra Götaland County
+305425,SE-S,S,Värmlanda län,EU,SE,https://en.wikipedia.org/wiki/Värmlanda_län,Värmland County
+305426,SE-T,T,Örebro län,EU,SE,https://en.wikipedia.org/wiki/Örebro_län,Örebro County
+305427,SE-U,U,Västmanlanda län,EU,SE,https://en.wikipedia.org/wiki/Västmanlanda_län,Västmanland County
+305428,SE-U-A,U-A,(unassigned),EU,SE,,Airports in (unassigned)
+305429,SE-W,W,Dalarnas län,EU,SE,https://en.wikipedia.org/wiki/Dalarnas_län,Dalarna County
+305430,SE-X,X,Gävleborge län,EU,SE,https://en.wikipedia.org/wiki/Gävleborge_län,Gävleborg County
+305431,SE-Y,Y,Västernorrlands län,EU,SE,https://en.wikipedia.org/wiki/Västernorrlands_län,Västernorrland County
+305432,SE-Z,Z,Jämtlande län,EU,SE,https://en.wikipedia.org/wiki/Jämtlande_län,Jämtland County

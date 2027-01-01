@@ -1,0 +1,962 @@
+id,ident,type,name,latitude_deg,longitude_deg,elevation_ft,continent,iso_country,iso_region,municipality,scheduled_service,icao_code,iata_code,gps_code,local_code,home_link,wikipedia_link,keywords
+30709,BIAE,small_airport,Arngerðareyri Airport,65.90470123291016,-22.363300323486328,20,EU,IS,IS-4,Arngerðareyri,no,,,BIAE,,,,
+30710,BIAL,small_airport,Álftaver Airport,63.53979,-18.44374,160,EU,IS,IS-8,Álftaver,no,,,BIAL,,,,
+117,BIAR,large_airport,Akureyri International Airport,65.656573,-18.072018,6,EU,IS,IS-6,Akureyri,yes,BIAR,AEY,BIAR,,https://www.innanlandsflugvellir.is/en/akureyri-airport/,https://en.wikipedia.org/wiki/Akureyri_Airport,
+30712,BIBA,small_airport,Bakki Airport,63.556099,-20.137501,45,EU,IS,IS-8,Bakki,no,BIBA,,BIBA,,,https://en.wikipedia.org/wiki/Bakki_Airport,
+118,BIBD,medium_airport,Bildudalur Airport,65.641296,-23.5462,18,EU,IS,IS-4,Bildudalur,no,BIBD,BIU,BIBD,,,https://en.wikipedia.org/wiki/B%C3%ADldudalur_Airport,
+30700,BIBF,small_airport,Borgarfjörður eystri Airport,65.516769,-13.81578,80,EU,IS,IS-7,Borgarfjörður eystri,no,BIBF,BGJ,BIBF,,,,
+30713,BIBI,small_airport,Baeir Airport,66.097838,-22.569713,60,EU,IS,IS-4,Baeir,no,,,BIBI,,,,
+30759,BIBK,closed,Bakkafjörður Airport,66.021896,-14.8244,14,EU,IS,IS-6,Bakkafjörður,no,,,,,,,"BIBK, BJD"
+30771,BIBL,small_airport,Blönduós Airport,65.644997,-20.2875,131,EU,IS,IS-5,Blönduós,no,BIBL,BLO,BIBL,,,https://en.wikipedia.org/wiki/Bl%C3%B6ndu%C3%B3s_Airport,
+30789,BIBR,small_airport,Búðardalur Airport,65.074583,-21.802193,131,EU,IS,IS-3,Búðardalur,no,BIBR,,BIBR,,,,
+30807,BIBV,small_airport,Breiðdalsvík Airport,64.790037,-14.043927,8,EU,IS,IS-7,Breiðdalsvík,no,BIBV,BXV,BIBV,,,https://en.wikipedia.org/wiki/Brei%C3%B0dalsv%C3%ADk_Airport,
+30714,BIDA,closed,Dagverðará Airport,64.744617,-23.726521,130,EU,IS,IS-3,Dagverðará,no,,,,,,,BIDA
+30922,BIDV,small_airport,Djúpivogur Airport,64.642372,-14.277297,9,EU,IS,IS-7,Djúpivogur,no,BIDV,DJU,BIDV,,,https://en.wikipedia.org/wiki/Dj%C3%BApivogur_Airport,
+119,BIEG,medium_airport,Egilsstaðir Airport,65.2833023071289,-14.401399612426758,76,EU,IS,IS-7,Egilsstaðir,yes,BIEG,EGS,BIEG,,,https://en.wikipedia.org/wiki/Egilssta%C3%B0ir_Airport,
+31058,BIFF,closed,Fáskrúðsfjörður Airport,64.931456,-14.047957,15,EU,IS,IS-7,Fáskrúðsfjörður,no,,,,,,https://en.wikipedia.org/wiki/F%C3%A1skr%C3%BA%C3%B0sfj%C3%B6r%C3%B0ur_Airport,"Faskrudsfjordur, BIFF, FAS"
+30716,BIFL,small_airport,Flúðir Airport,64.144595,-20.327069,270,EU,IS,IS-8,Flúðir,no,BIFL,,BIFL,,,,
+31041,BIFM,small_airport,Fagurhólsmýri Airport,63.874699,-16.6411,56,EU,IS,IS-7,Fagurhólsmýri,no,BIFM,FAG,BIFM,,,https://en.wikipedia.org/wiki/Fagurh%C3%B3lsm%C3%BDri_Airport,
+30717,BIFZ,small_airport,Forsæti Airport,63.84816,-20.716267,32,EU,IS,IS-8,Forsæti,no,,,BIFZ,,,,
+31559,BIGF,small_airport,Grundarfjörður Airport,64.991402,-23.224701,17,EU,IS,IS-3,Grundarfjörður,no,BIGF,GUU,BIGF,,,https://en.wikipedia.org/wiki/Grundarfj%C3%B6r%C3%B0ur_Airport,
+30719,BIGH,small_airport,Gunnarsholt Airport,63.85329818725586,-20.262800216674805,200,EU,IS,IS-8,Gunnarsholt,no,,,BIGH,,,,
+31531,BIGJ,small_airport,Gjögur Airport,65.9953,-21.3269,83,EU,IS,IS-4,Gjögur,no,BIGJ,GJR,BIGJ,,,https://en.wikipedia.org/wiki/Gj%C3%B6gur_Airport,
+31549,BIGR,medium_airport,Grímsey Airport,66.5458,-18.0173,66,EU,IS,IS-6,Grímsey/Sandvík,yes,BIGR,GRY,BIGR,,https://www.innanlandsflugvellir.is/en/grimsey-airport,https://en.wikipedia.org/wiki/Gr%C3%ADmsey_Airport,Sandvík
+30720,BIGS,small_airport,Grímsstaðir Airport,65.633394,-16.154178,1279,EU,IS,IS-6,Grímsstaðir,no,BIGS,,BIGS,,,,
+30721,BIHE,small_airport,Herðubreiðarlindir Airport,65.190902,-16.204902,1500,EU,IS,IS-7,Herðubreiðarlindir,no,BIHE,,BIHE,,,https://fr.wikipedia.org/wiki/A%C3%A9roport_du_Her%C3%B0ubrei%C3%B0arlindir,Moved marker across the river to map lpcation. ICAO per Doc 7910.
+30722,BIHI,small_airport,Hveravellir Airport,64.886101,-19.4925,2000,EU,IS,IS-5,Hveravellir,no,BIHI,,BIHI,,,,
+31656,BIHK,small_airport,Hólmavík Airport,65.704697,-21.6964,90,EU,IS,IS-4,Hólmavík,no,BIHK,HVK,BIHK,,,https://en.wikipedia.org/wiki/H%C3%B3lmav%C3%ADk_Airport,
+30723,BIHL,small_airport,Hella Airport,63.8358,-20.377501,66,EU,IS,IS-8,Hella,no,BIHL,,BIHL,,,,
+120,BIHN,medium_airport,Hornafjörður Airport,64.295601,-15.2272,24,EU,IS,IS-8,Höfn,yes,BIHN,HFN,BIHN,,,https://en.wikipedia.org/wiki/Hornafj%C3%B6r%C3%B0ur_Airport,
+30724,BIHR,small_airport,Hvolsvöllur Airport,63.752743,-20.250893,109,EU,IS,IS-8,Hvolsvöllur,no,,,BIHR,,,,
+30725,BIHS,small_airport,Hrafnseyri Airport,65.75716,-23.461404,30,EU,IS,IS-4,Hrafnseyri,no,,,BIHS,,,,
+30726,BIHT,closed,Holt Airport,66.01418,-23.441691,10,EU,IS,IS-4,Flateyri,no,,,,,,,"BIHT, FLI"
+121,BIHU,medium_airport,Húsavík Airport,65.952301,-17.426001,48,EU,IS,IS-6,Húsavík,no,BIHU,HZK,BIHU,,,https://en.wikipedia.org/wiki/H%C3%BAsav%C3%ADk_Airport,
+31657,BIHV,small_airport,Krókstaðarmelar Airport,65.270241,-20.848696,164,EU,IS,IS-5,Hvammstangi,no,,,BIHV,,,,HVM
+30728,BIHY,small_airport,Hrísey Airport,65.989204,-18.394117,15,EU,IS,IS-6,Hrísey,no,,,BIHY,,,,
+30729,BIHZ,small_airport,Húsafell Airport,64.699773,-20.89216,380,EU,IS,IS-3,Húsafell,no,BIHZ,,BIHZ,,,,
+31603,BIID,closed,Ingjaldssanður Airport,66.050003,-23.6961,70,EU,IS,IS-4,Onundarfjörður,no,,,,,,,"BIID, HLO"
+122,BIIS,medium_airport,Ísafjörður Airport,66.058098,-23.1353,8,EU,IS,IS-4,Ísafjörður,yes,BIIS,IFJ,BIIS,,https://www.isavia.is/en/isafjordur-airport,https://en.wikipedia.org/wiki/%C3%8Dsafj%C3%B6r%C3%B0ur_Airport,
+30731,BIKA,small_airport,Kaldármelar Airport,64.7789,-22.256901,160,EU,IS,IS-3,Kaldármelar,no,BIKA,,BIKA,,,,
+30732,BIKE,small_airport,Kerlingafjöll Airport,64.705002,-19.410601,2100,EU,IS,IS-8,Kerlingafjöll,no,BIKE,,BIKE,,,,
+123,BIKF,large_airport,Keflavik International Airport,63.985001,-22.6056,171,EU,IS,IS-2,Reykjavík,yes,BIKF,KEF,BIKF,,https://www.isavia.is/en/keflavik-airport,https://en.wikipedia.org/wiki/Keflav%C3%ADk_International_Airport,"Keflavik Naval Air Station, REK"
+30733,BIKJ,small_airport,Kroksfjard-Arnes Airport,65.46700286865234,-21.950000762939453,49,EU,IS,IS-4,Kroksfjard-arnes,no,,,BIKJ,,,,
+30734,BIKL,small_airport,Kirkjubæjarklaustur Airport,63.792861,-18.003531,66,EU,IS,IS-8,Kirkjubæjarklaustur,no,BIKL,,BIKL,,,,
+32121,BIKP,small_airport,Kópasker Airport,66.310799,-16.4667,20,EU,IS,IS-6,Kópasker,no,BIKP,OPA,BIKP,,,https://en.wikipedia.org/wiki/K%C3%B3pasker_Airport,
+32246,BIKR,small_airport,Sauðárkrókur Airport,65.73169708249999,-19.572799682599996,8,EU,IS,IS-5,Sauðárkrókur,no,BIKR,SAK,BIKR,,,https://en.wikipedia.org/wiki/Sau%C3%B0%C3%A1rkr%C3%B3kur_Airport,
+30735,BIMK,small_airport,Múlakot Airport,63.714103,-19.88121,260,EU,IS,IS-8,Múlakot,no,BIMK,,BIMK,,,,
+30736,BIMM,small_airport,Melgerðismelar Airport,65.48266,-18.170106,89,EU,IS,IS-6,Melgerðismelar,no,BIMM,,BIMM,,,,
+30738,BIMS,small_airport,Tungubakkar Airport,64.181754,-21.706101,5,EU,IS,IS-1,Tungubakkar,no,BIMS,,BIMS,,https://fkm.is/index.php,,Mosfellsbær
+30740,BIND,small_airport,Nýjidalur Airport,64.719566,-18.067031,2625,EU,IS,IS-8,Nýjidalur,no,BIND,,BIND,,,,
+32044,BINF,small_airport,Norðfjörður Airport,65.131897,-13.7464,13,EU,IS,IS-7,Norðfjörður,no,BINF,NOR,BINF,,,https://en.wikipedia.org/wiki/Nor%C3%B0fj%C3%B6r%C3%B0ur_Airport,
+32096,BIOF,closed,Ólafsfjörður Airport,66.083298,-18.6667,32,EU,IS,IS-6,Ólafsfjörður,no,,,,,,https://en.wikipedia.org/wiki/%C3%93lafsfj%C3%B6r%C3%B0ur_Airport,"BIOF, OFJ"
+124,BIPA,closed,Patreksfjörður Airport,65.555801,-23.965,11,EU,IS,IS-4,Patreksfjörður,no,,,,,,https://en.wikipedia.org/wiki/Patreksfj%C3%B6r%C3%B0ur_Airport,"BIPA, PFJ"
+32207,BIRE,small_airport,Reykhólar Airport,65.45262908935547,-22.20611572265625,60,EU,IS,IS-4,Reykhólar,no,BIRE,RHA,BIRE,,,,
+30741,BIRF,small_airport,Rif Airport,64.911377,-23.818205,18,EU,IS,IS-3,Rif,no,BIRF,OLI,BIRF,,,https://en.wikipedia.org/wiki/Rif_Airport,
+32205,BIRG,small_airport,Raufarhöfn Airport,66.406403,-15.9183,39,EU,IS,IS-6,Raufarhöfn,no,BIRG,RFN,BIRG,,,https://en.wikipedia.org/wiki/Raufarh%C3%B6fn_Airport,
+125,BIRK,medium_airport,Reykjavík Domestic Airport,64.128732,-21.93759,48,EU,IS,IS-1,Reykjavík,yes,BIRK,RKV,BIRK,,,https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Airport,REK
+31973,BIRL,medium_airport,Mývatn Airport,65.6558,-16.9181,1030,EU,IS,IS-6,Myvatn,no,BIRL,MVA,BIRL,,,https://en.wikipedia.org/wiki/M%C3%BDvatn_Airport,Reykjahlíð
+30742,BIRS,small_airport,Reykjanes Airport,65.9142,-22.4214,10,EU,IS,IS-4,Reykjanes,no,BIRS,,BIRS,,,,
+30743,BISA,small_airport,Sandá Airport,65.134399,-19.663099,1580,EU,IS,IS-5,Sandá,no,,,BI42,BI42,,,
+30744,BISF,small_airport,Selfoss Airport,63.929199,-21.0378,45,EU,IS,IS-8,Selfoss,no,BISF,,BISF,,,https://en.wikipedia.org/wiki/Selfoss_Airport,
+30745,BISG,small_airport,Steinasandur Airport,64.16547,-15.91334,30,EU,IS,IS-7,Kalfatellsstadhur,no,,,BISG,,,,
+30746,BISH,small_airport,Stora-Holt Airport,65.4000015258789,-21.933000564575195,100,EU,IS,IS-3,Stora-Holt,no,,,BISH,,,,
+126,BISI,medium_airport,Siglufjörður Airport,66.137847,-18.908157,10,EU,IS,IS-6,Siglufjörður,no,BISI,SIJ,BISI,,,https://en.wikipedia.org/wiki/Siglufj%C3%B6r%C3%B0ur_Airport,
+30747,BISK,small_airport,Skógasandur Airport,63.517682,-19.4925,130,EU,IS,IS-8,Skógar,no,BISK,,BISK,,,,
+30748,BISN,small_airport,Svínafell Airport,64.384723,-15.371935,60,EU,IS,IS-7,Svínafell,no,,,BISN,,,,
+30749,BISP,small_airport,Sprengisandur Airport,64.6541976928711,-18.49690055847168,2050,EU,IS,IS-8,Sprengisandur,no,,,BISP,,,,
+30750,BISR,small_airport,Stórikroppur Airport,64.632625,-21.490859,165,EU,IS,IS-3,Stórikroppur,no,BISR,,BISR,,,,
+30751,BISS,small_airport,Sandskeið Airport,64.060799,-21.574699,600,EU,IS,IS-1,Sandskeið,no,BISS,,BISS,,,,
+32415,BIST,small_airport,Stykkishólmur Airport,65.058851,-22.764616,42,EU,IS,IS-3,Stykkishólmur,no,BIST,SYK,BIST,,,https://en.wikipedia.org/wiki/Stykkish%C3%B3lmur_Airport,
+30752,BISV,small_airport,Skálavatn Airport,64.115301,-18.785153,2000,EU,IS,IS-8,Skálavatn,no,BISV,,BISV,,,,
+32436,BITE,small_airport,Þingeyri Airport,65.8703,-23.559999,65,EU,IS,IS-4,Þingeyri,no,BITE,TEY,BITE,,,https://en.wikipedia.org/wiki/%C3%9Eingeyri_Airport,Thingeyri
+30754,BITM,small_airport,Þórsmörk Airport,63.689999,-19.563101,600,EU,IS,IS-8,Þórsmörk,no,BITM,,BITM,,,,"Thórsmörk, Thorsmork"
+127,BITN,small_airport,Þórshöfn Airport,66.218459,-15.334739,65,EU,IS,IS-6,Þórshöfn,yes,BITN,THO,BITN,,,https://en.wikipedia.org/wiki/Thorshofn_Airport,Thorshofn
+30755,BITO,small_airport,Thorisos Airport,64.354373,-18.836514,1840,EU,IS,IS-8,Thorisos,no,,,BITO,,,,
+30757,BIVA,small_airport,Vatnsnes Airport,64.03309631347656,-20.651100158691406,,EU,IS,IS-8,Vatnsnes,no,,,BIVA,,,,
+44001,BIVH,small_airport,Varmahlid Airport,65.55694580078125,-19.428056716918945,27,EU,IS,IS-5,Varmahlid,no,,,BIVH,,,,
+30758,BIVI,small_airport,Vík Airport,63.4217,-18.8883,100,EU,IS,IS-8,Vík,no,BIVI,,BIVI,,,,
+128,BIVM,medium_airport,Vestmannaeyjar Airport,63.42430114746094,-20.278900146484375,326,EU,IS,IS-8,Vestmannaeyjar,no,BIVM,VEY,BIVM,,,https://en.wikipedia.org/wiki/Vestmannaeyjar_Airport,
+32593,BIVO,medium_airport,Vopnafjörður Airport,65.720596,-14.8506,16,EU,IS,IS-7,Vopnafjörður,yes,BIVO,VPN,BIVO,,,https://en.wikipedia.org/wiki/Vopnafj%C3%B6r%C3%B0ur_Airport,
+298484,DK-0001,closed,Femø Airfield,54.984115,11.537662,2,EU,DK,DK-85,Femø,no,,,,,http://www.femoekro.dk/,,"EK62, EKFM"
+316412,DK-0002,closed,Orø Airfield,55.78752,11.843064,,EU,DK,DK-84,Holbæk,no,,,,,,,Orø Flyveplads
+316824,DK-0003,small_airport,Tølløse Flying Club Glider Field,55.581644,11.759105,,EU,DK,DK-85,Tølløse,no,,,EKTO,,http://www.cumulus.dk/,,Sjaellands Svaeveflyvecentrum
+317475,DK-0004,small_airport,Brædstrup Airfield,55.943611,9.653333,,EU,DK,DK-82,Brædstrup,no,,,EKBR,,http://www.ekbr.dk/,,RAF/RCAF Mindekors
+318903,DK-0005,small_airport,Bogense Flyveplads,55.543022,10.032566,,EU,DK,DK-83,Bogense,no,,,,,,,
+319090,DK-0006,small_airport,Rødekro Airfield,55.07824,9.300639,135,EU,DK,DK-83,Rødekro,no,,,,,,,"Rødekro Flyveplads, Sønderjysk Flyveklub"
+319112,DK-0007,small_airport,Ejstruphede Glider Field,56.02115,8.69093,100,EU,DK,DK-82,Videbæk,no,,,,,http://svaeveflyvning.dk/side1,,Vestjyllands Svæveflyveklub
+319127,DK-0008,small_airport,Holstebro Glider Field,56.306282,8.58603,102,EU,DK,DK-82,Holstebro,no,,,,,http://www.flyvecenter.dk/,,
+319129,DK-0009,small_airport,Bolhede Glider Field,55.631971,8.755736,,EU,DK,DK-83,Bolhede,no,,,EKBH,,http://bolhede.dk/,,
+319130,DK-0010,small_airport,True Gliderfield,56.178925,10.076621,220,EU,DK,DK-82,Tilst,no,EKAS,,EKAS,,http://www.aasvk.dk/,https://da.wikipedia.org/wiki/True_Sv%C3%A6veflyveplads,Aarhus Svæveflyveklub
+319165,DK-0011,heliport,Rigshospitalet Helipad,55.696662,12.566769,,EU,DK,DK-84,Copenhagen,no,,,,,,,
+319199,DK-0012,heliport,Aarhus University Hospital Helipad,56.192954,10.167553,,EU,DK,DK-82,Åarhus,no,,,,,,https://en.wikipedia.org/wiki/Skejby_Sygehus,"Skejby, Århus"
+320855,DK-0013,small_airport,Næstved Airfield,55.210902,11.717592,10,EU,DK,DK-85,Næstved,no,,,,,,,Naestved
+320935,DK-0014,small_airport,Nordborg Pøl Airfield,55.07485,9.753379,52,EU,DK,DK-83,Nordborg,no,,,EKNB,,,,Nordborg/Pøl
+320938,DK-0015,small_airport,Aversi Airfield,55.342295,11.832681,,EU,DK,DK-85,Haslev,no,,,,,http://aversi.dk,,
+320939,DK-0016,small_airport,Sølager Airfiield,55.949956,11.925052,,EU,DK,DK-84,Kulhuse,no,,,,,,,
+320947,DK-0017,closed,Ejstrupholm Airfield,55.990993,9.267537,,EU,DK,DK-82,Ejstrupholm,no,,,,,,,
+320948,DK-0018,small_airport,Filskov Airfield,55.81478,9.047152,,EU,DK,DK-83,Grindsted,no,,,,,,,
+320949,DK-0019,small_airport,Estruplund Airfield,56.557898,10.358906,14,EU,DK,DK-82,Estruplund,no,,,,,,,
+320950,DK-0020,small_airport,Frederikssund Syd Flyveplads,55.814761,12.081471,,EU,DK,DK-84,,no,,,,,,,
+320953,DK-0021,small_airport,Gesten Glider Field,55.550967,9.189979,,EU,DK,DK-83,Gesten,no,,,EKGE,,,,
+320954,DK-0022,small_airport,Frederikssund Nord Glider Field,55.852511,12.074404,,EU,DK,DK-84,,no,,,,,http://www.f-f-f.dk,,
+320964,DK-0023,small_airport,Grønbæk Airfield,56.270588,9.623194,,EU,DK,DK-82,Grønbæk,no,,,,,,,Grønbæk Flyveplads
+320965,DK-0024,small_airport,Orupgård Airfield,54.76877,11.948487,,EU,DK,DK-85,Nykøbing Falster,no,,,,,,,Orupgaard Flyveplads
+320966,DK-0025,small_airport,Rolfsted Airfield,55.325083,10.581682,,EU,DK,DK-83,Langeskov,no,,,EKRO,,,,
+320968,DK-0026,small_airport,Sønder Felding Airfield,55.946667,8.743333,,EU,DK,DK-82,Sønder Felding,no,,,,,,,
+320998,DK-0027,closed,Bodilsker Airstrip,55.063671,15.053152,,EU,DK,DK-84,Nexø,no,,,,,,,
+321002,DK-0028,small_airport,Varde Airfield,55.607778,8.440278,,EU,DK,DK-83,Varde,no,,,EKVA,,,,
+321088,DK-0029,small_airport,Sulkendrup Airstrip,55.283692,10.714227,,EU,DK,DK-83,Nyborg,no,,,,,,,
+321105,DK-0030,small_airport,Holsted Private Airfield,55.561962,8.936523,,EU,DK,DK-83,Holsted,no,,,,,,,
+322677,DK-0031,small_airport,North Jutland Ultralight Flying Club,57.247811,9.940858,,EU,DK,DK-81,Brønderslev,no,,,,,http://www.nulf.dk,,Nordjyllands Ultra Light Flyveklub
+322702,DK-0032,small_airport,Vejrø Airfield,55.025703,11.347842,1,EU,DK,DK-85,Lolland,no,,,EKVO,,http://www.vejroe.dk/flyveplads.aspx,,Vejrø Flyveplads
+326132,DK-0033,small_airport,Bjedstrup Airstrip,56.071002,9.867514,295,EU,DK,DK-82,Skanderborg,no,,,,,,,
+326894,DK-0034,small_airport,Slagelse Private Airstrip,55.359919,11.309601,33,EU,DK,DK-85,Slagelse,no,,,,,,,
+331410,DK-0035,small_airport,Ølgod / Vallund Airfield,55.833411,8.552873,130,EU,DK,DK-83,Ølgod,no,,,,,,,Ølgod / Vallund Flyveplads
+330092,DK-0036,small_airport,Revninge Airfield,55.418985,10.670596,,EU,DK,DK-83,Kerteminde,no,,,,,,,
+331156,DK-0037,small_airport,Gilleleje Airstrip,56.106298,12.323405,,EU,DK,DK-84,Gilleleje,no,,,,,,,
+331803,DK-0038,small_airport,Bjørnø Airfield,55.067742,10.241796,14,EU,DK,DK-83,Faaborg,no,,,,,,,
+340594,DK-0039,small_airport,Hesselø Airstrip,56.198194,11.701118,,EU,DK,DK-84,Hundested,no,,,,,,,
+340595,DK-0040,small_airport,Tunø Airstrip,55.956832,10.409408,,EU,DK,DK-82,Odder,no,,,,,,,
+341523,DK-0041,heliport,Vestre Fjordpark Heliport,57.05865,9.88779,,EU,DK,DK-81,Aalborg,no,,,,,,,
+341524,DK-0042,heliport,Aarhus University Hospital Helipad B,56.19078,10.17492,,EU,DK,DK-82,Aarhus,no,,,,,,,
+345141,DK-0043,small_airport,Kaleko Airstrip,55.09864,10.2688,46,EU,DK,DK-83,Faaborg,no,,,,,,,
+347231,DK-0044,small_airport,Emmelev Flyveplads,56.47528,10.78563,,EU,DK,DK-82,,no,,,,,,,
+347254,DK-0045,small_airport,Fårbæk Private Airstrip,56.367199,9.067647,,EU,DK,DK-82,Herning,no,,,,,,,
+347612,DK-0046,small_airport,Solbjerg Airfield,56.057195,10.081105,,EU,DK,DK-82,Solbjerg,no,,,,,,,Solbjerg Flyveplads
+347942,DK-0047,small_airport,Drejø Airstrip,54.9741,10.39631,,EU,DK,DK-83,Svendborg,no,,,,,,,
+348502,DK-0048,small_airport,Vester Åby Private Airstrip,55.092503,10.368004,,EU,DK,DK-83,Faaborg,no,,,,,,,
+348971,DK-0049,small_airport,Bramming Airstrip,55.53471,8.79486,,EU,DK,DK-83,Bramming,no,,,,,,,
+353146,DK-0050,small_airport,Hundelev Private Airstrip,57.422473,9.862525,,EU,DK,DK-81,,no,,,,,,,
+506663,DK-0051,small_airport,Grimlund/Hoven Airstrip,55.822478,8.717765,96,EU,DK,DK-82,Hoven,no,,,,,,,
+520626,DK-0052,heliport,Korsør Helipad,55.35425,11.1243,9,EU,DK,DK-85,Korsør,no,,,,,,,
+539879,DK-0053,small_airport,Elsesminde Airfield,55.93825,10.24296,,EU,DK,DK-82,Odder,no,,,,,,,
+549717,DK-0054,small_airport,Avedøre Airfield,55.619529,12.442886,13,EU,DK,DK-84,Copenhagen,no,,,,,,https://en.wikipedia.org/wiki/Aved%C3%B8re_Airfield,
+554480,DK-0055,closed,Fanø Airstrip,55.3682,8.4593,23,EU,DK,DK-83,Fanø,no,,,,,,,
+572072,DK-0056,small_airport,Skalmstrup Airfield,56.54294,10.19801,62,EU,DK,DK-82,Randers,no,,,,,,,
+572093,DK-0057,closed,Rye Airfield,56.05378,9.66614,101,EU,DK,DK-82,Skanderborg,no,,,,,https://ryeflyveplads.dk/,,
+29233,DK-0058,closed,Allerød Airport,55.870300293,12.3155002594,135,EU,DK,DK-84,Allerød,no,,,,,,,"Allerod, Alleroed, EKAL"
+29238,DK-0059,closed,Hadsund Airfield,56.755924,10.228829,8,EU,DK,DK-81,Hadsund,no,,,,,,,"EKHS, EKHS"
+29243,DK-0060,closed,Ro Airport,55.2103004456,14.8786001205,325,EU,DK,DK-84,Ro,no,,,,,,,"EKRR, EKRR"
+29250,DK-0061,closed,Vandel Air Base,55.697936,9.193081,250,EU,DK,DK-83,Vandel,no,,,,,,https://da.wikipedia.org/wiki/Flyvestation_Vandel,EKVA
+29252,DK-0062,closed,Værløse Air Base,55.769501,12.3239,42,EU,DK,DK-84,Kirke Værløse,no,,,,,,https://en.wikipedia.org/wiki/V%C3%A6rl%C3%B8se_Air_Base,"EKVL, Vaerlose, EKVL"
+30179,DK-0063,closed,Nakskov Airfield,54.8172,11.1308,3,EU,DK,DK-85,Nakskov,no,,,,,,,"EKNS, EKNS"
+31000,DK-0064,closed,Avnø Air Base,55.083,11.783,13,EU,DK,DK-85,Avnø,no,,,,,,,"Avno, Avnoe, EKAV"
+602183,DK-0065,small_airport,Rømø Beach Airstrip,55.144154,8.482475,,EU,DK,DK-83,Rømø,no,,,,,,,
+609466,DK-0066,closed,Skovlunde Flyveplads,55.7176,12.382579,105,EU,DK,DK-84,,no,,,,,,https://da.wikipedia.org/wiki/Skovlunde_Flyveplads,"EKSL, Danish Airport, European airports, closed 1980"
+609837,DK-0067,small_airport,Lille Gjerndrupholm Airstrip,55.531163,9.009519,,EU,DK,DK-83,,no,,,,,,,
+610634,DK-0068,heliport,Vejrø Helipad,55.036793,11.373333,10,EU,DK,DK-85,Vejrø,no,,,,,,,
+27245,EFAA,small_airport,Aavahelukka Airfield,67.6036,23.971701,738,EU,FI,FI-10,,no,,,EFAA,,,https://en.wikipedia.org/wiki/Aavahelukka_Airfield,
+27246,EFAH,small_airport,Ahmosuo Airfield,64.895302,25.752199,95,EU,FI,FI-14,Oulu,no,,,EFAH,,,https://en.wikipedia.org/wiki/Ahmosuo_Airfield,
+27247,EFAL,small_airport,Alavus Airfield,62.554699,23.573299,407,EU,FI,FI-03,Alavus,no,,,EFAL,,,https://en.wikipedia.org/wiki/Alavus_Airfield,
+44025,EFEJ,heliport,Jorvin Hospital Heliport,60.220833,24.68639,75,EU,FI,FI-18,Helsinki,no,,,EFEJ,,,,
+44032,EFEK,heliport,Kilpisjärvi Heliport,69.0022201538086,20.89638900756836,1584,EU,FI,FI-10,,no,,,EFEK,,,,
+2303,EFET,medium_airport,Enontekio Airport,68.362602233887,23.424299240112,1005,EU,FI,FI-10,Enontekio,yes,EFET,ENF,EFET,,http://www.finavia.fi/en/enontekio/,https://en.wikipedia.org/wiki/Enonteki%C3%B6_Airport,
+2304,EFEU,small_airport,Eura Airfield,61.1161,22.201401,259,EU,FI,FI-17,Eura,no,,,EFEU,,,https://en.wikipedia.org/wiki/Eura_Airfield,
+27248,EFFO,small_airport,Forssa Airfield,60.803683,23.650802,325,EU,FI,FI-06,Forssa,no,,,EFFO,,,https://en.wikipedia.org/wiki/Forssa_Airfield,QVE
+27249,EFGE,small_airport,Genböle Airfield UL,60.086899,22.5219,46,EU,FI,FI-19,Genböle,no,,,EFGE,,,,
+2305,EFHA,medium_airport,Halli Airport,61.856039,24.786686,479,EU,FI,FI-08,Jämsä,no,EFHA,KEV,EFHA,,,https://en.wikipedia.org/wiki/Halli_Airport,Halli Air Base
+43021,EFHE,heliport,Hernesaari Heliport,60.147778,24.924444,7,EU,FI,FI-18,Helsinki,no,,HEN,EFHE,,,https://en.wikipedia.org/wiki/Hernesaari_Heliport,"Hernesaaren helikopterikenttä, Ärtholmens heliport"
+44026,EFHH,heliport,Kanta-Hämeen Central Hospital Heliport,60.991134,24.415428,440,EU,FI,FI-06,Hämeenlinna,no,EFHH,,EFHH,,,,
+2307,EFHK,large_airport,Helsinki Vantaa Airport,60.318363,24.963341,179,EU,FI,FI-18,Helsinki (Vantaa),yes,EFHK,HEL,EFHK,,https://www.finavia.fi/en/airports/helsinki-airport,https://en.wikipedia.org/wiki/Helsinki_Airport,
+27252,EFHL,small_airport,Hailuoto Airfield,64.969553,24.704218,7,EU,FI,FI-14,Hailuoto,no,EFHL,,EFHL,,,https://en.wikipedia.org/wiki/Hailuoto_Airfield,
+2308,EFHM,small_airport,Hämeenkyrö Airfield,61.689701,23.0737,449,EU,FI,FI-11,Hämeenkyrö,no,EFHM,,EFHM,,,https://en.wikipedia.org/wiki/H%C3%A4meenkyr%C3%B6_Airfield,
+2309,EFHN,small_airport,Hanko Airfield,59.848152,23.08507,20,EU,FI,FI-18,Hanko,no,EFHN,,EFHN,,,https://en.wikipedia.org/wiki/Hanko_Airfield,
+44038,EFHO,heliport,Oulun University Hospital Helistop,65.00946,25.518302,43,EU,FI,FI-14,Oulu,no,EFHO,,EFHO,,,,
+27251,EFHP,small_airport,Haapavesi Airfield,64.113098,25.5042,315,EU,FI,FI-14,Haapavesi,no,,,EFHP,,,https://en.wikipedia.org/wiki/Haapavesi_Airfield,
+44035,EFHS,heliport,Seinäjoen Central Hospital Heliport,62.769919,22.822402,194,EU,FI,FI-03,Seinäjoen,no,,,EFHS,,,,
+2310,EFHV,small_airport,Hyvinkää Airfield,60.6544,24.8811,430,EU,FI,FI-18,Hyvinkää,no,EFHV,HYV,EFHV,,,https://en.wikipedia.org/wiki/Hyvink%C3%A4%C3%A4_Airfield,
+44027,EFHY,heliport,Meilahti Hospital Helipad,60.188909,24.907276,69,EU,FI,FI-18,Helsinki,no,,,EFHY,,,,"Helsingin Yliopistollinen Sairaala, Helsinki University Central Hospital Heliport"
+27253,EFII,small_airport,Iisalmi Airfield,63.631901,27.1222,384,EU,FI,FI-15,Iisalmi,no,,,EFII,,,https://en.wikipedia.org/wiki/Iisalmi_Airfield,
+2311,EFIK,small_airport,Kiikala Airfield,60.462502,23.6525,381,EU,FI,FI-19,Kikala,no,,,EFIK,,,https://fi.wikipedia.org/wiki/Kiikalan_lentokentt%C3%A4,
+2312,EFIM,small_airport,Immola Airfield,61.249199,28.9037,338,EU,FI,FI-02,Imatra,no,,,EFIM,,,https://en.wikipedia.org/wiki/Immola_Airfield,
+2313,EFIT,medium_airport,Kitee Airport,62.1661,30.073601,364,EU,FI,FI-13,Kitee,no,EFIT,KTQ,EFIT,,,https://en.wikipedia.org/wiki/Kitee_Airfield,
+2314,EFIV,large_airport,Ivalo Airport,68.6073,27.4053,481,EU,FI,FI-10,Ivalo,yes,EFIV,IVL,EFIV,,http://www.finavia.fi/en/ivalo/,https://en.wikipedia.org/wiki/Ivalo_Airport,
+44031,EFJE,heliport,North Karelia Central Hospital Heliport,62.590832,29.777779,397,EU,FI,FI-13,Joensuu,no,,,EFJE,,,https://fi.wikipedia.org/wiki/Pohjois-Karjalan_keskussairaala,Pohjois-Karjalan_keskussairaala
+346797,EFJI,small_airport,Ilvesjoki UL,62.324167,22.694167,,EU,FI,FI-03,,no,,,EFIJ,,,https://fi.wikipedia.org/wiki/Ilvesjoen_lentokentt%C3%A4,
+27254,EFJM,small_airport,Jämijärvi Airfield,61.778599,22.716101,505,EU,FI,FI-17,Jämijärvi,no,,,EFJM,,,https://en.wikipedia.org/wiki/J%C3%A4mij%C3%A4rvi_Airfield,
+2315,EFJO,medium_airport,Joensuu Airport,62.658815,29.619398,398,EU,FI,FI-13,Joensuu,yes,EFJO,JOE,EFJO,,http://www.finavia.fi/en/joensuu/,https://en.wikipedia.org/wiki/Joensuu_Airport,
+29099,EFJP,small_airport,Jäkäläpää Airfield,68.711403,25.7528,,EU,FI,FI-10,,no,,,EFJP,,,https://fi.wikipedia.org/wiki/J%C3%A4k%C3%A4l%C3%A4p%C3%A4%C3%A4n_lentokentt%C3%A4,
+44034,EFJV,heliport,Central Finland Central Hospital Heliport,62.230361,25.71154,459,EU,FI,FI-08,Jyväskylä,no,,,EFJV,,,,Keski-Suomen keskussairaala
+2316,EFJY,medium_airport,Jyväskylä Airport,62.399502,25.678301,459,EU,FI,FI-08,Jyväskylän Maalaiskunta,yes,EFJY,JYV,EFJY,,https://www.finavia.fi/en/jyvaskyla/,https://en.wikipedia.org/wiki/Jyv%C3%A4skyl%C3%A4_Airport,
+2317,EFKA,medium_airport,Kauhava Airfield,63.127102,23.051399,151,EU,FI,FI-03,Kauhava,no,EFKA,KAU,EFKA,,,https://en.wikipedia.org/wiki/Kauhava_Airfield,Kauhava Air Base
+2318,EFKE,medium_airport,Kemi-Tornio Airport,65.778701782227,24.582099914551,61,EU,FI,FI-10,Kemi / Tornio,yes,EFKE,KEM,EFKE,,http://www.finavia.fi/en/kemi-tornio/,https://en.wikipedia.org/wiki/Kemi-Tornio_Airport,
+27259,EFKG,small_airport,Kumlinge Airfield,60.246899,20.804701,7,EU,FI,FI-01,,no,,,EFKG,,,https://en.wikipedia.org/wiki/Kumlinge_Airfield,
+27258,EFKH,small_airport,Kuhmo Airfield,64.112503,29.438601,571,EU,FI,FI-05,Kuhmo,no,,,EFKH,,,https://en.wikipedia.org/wiki/Kuhmo_Airfield,
+2319,EFKI,medium_airport,Kajaani Airport,64.2855,27.6924,483,EU,FI,FI-05,Kajaani,yes,EFKI,KAJ,EFKI,,https://www.finavia.fi/en/kajaani/,https://en.wikipedia.org/wiki/Kajaani_Airport,
+2320,EFKJ,medium_airport,Kauhajoki Airfield,62.463212,22.390817,407,EU,FI,FI-03,Kauhajoki,no,EFKJ,KHJ,EFKJ,,,https://en.wikipedia.org/wiki/Kauhajoki_Airfield,
+2321,EFKK,medium_airport,Kokkola-Pietarsaari Airport,63.721199,23.143101,84,EU,FI,FI-07,Kokkola / Kruunupyy,yes,EFKK,KOK,EFKK,,https://www.finavia.fi/en/kokkola-pietarsaari/,https://en.wikipedia.org/wiki/Kokkola-Pietarsaari_Airport,Kronoby Airport
+2322,EFKM,small_airport,Kemijärvi Airfield,66.712898,27.156799,692,EU,FI,FI-10,,no,,,EFKM,,,https://en.wikipedia.org/wiki/Kemij%C3%A4rvi_Airfield,
+27255,EFKN,closed,Kannus Airfield,63.920601,24.0867,338,EU,FI,FI-07,Kannus,no,,,,,,https://en.wikipedia.org/wiki/Kannus_Airfield,EFKN
+2323,EFKO,small_airport,Kalajoki Airfield,64.2286,23.826401,43,EU,FI,FI-14,Kalajoki,no,,,EFKO,,,https://en.wikipedia.org/wiki/Kalajoki_Airfield,
+27261,EFKR,small_airport,Kärsämäki Airfield,63.989201,25.743601,348,EU,FI,FI-14,Kärsämäki,no,,,EFKR,,,https://en.wikipedia.org/wiki/K%C3%A4rs%C3%A4m%C3%A4ki_Airfield,
+2324,EFKS,medium_airport,Kuusamo Airport,65.987602,29.239401,866,EU,FI,FI-14,Kuusamo,yes,EFKS,KAO,EFKS,,http://www.finavia.fi/en/kuusamo/,https://en.wikipedia.org/wiki/Kuusamo_Airport,
+2325,EFKT,large_airport,Kittilä International Airport,67.700996,24.8468,644,EU,FI,FI-10,Kittilä,yes,EFKT,KTT,EFKT,,http://www.finavia.fi/en/kittila/,https://en.wikipedia.org/wiki/Kittil%C3%A4_Airport,
+2326,EFKU,large_airport,Kuopio Airport,63.007099,27.7978,323,EU,FI,FI-15,Kuopio / Siilinjärvi,yes,EFKU,KUO,EFKU,,https://www.finavia.fi/en/kuopio/,https://en.wikipedia.org/wiki/Kuopio_Airport,
+27257,EFKV,small_airport,Kivijärvi Airfield,63.125301,25.124201,502,EU,FI,FI-07,,no,,,EFKV,,,https://en.wikipedia.org/wiki/Kivij%C3%A4rvi_Airfield,
+27260,EFKY,small_airport,Kymi Airfield,60.5714,26.896099,223,EU,FI,FI-09,Peippola,no,,,EFKY,,,https://en.wikipedia.org/wiki/Kymi_Airfield,
+2327,EFLA,small_airport,Lahti Vesivehmaa Airfield,61.144199,25.693501,502,EU,FI,FI-16,Lahti,no,,,EFLA,,,https://fi.wikipedia.org/wiki/Lahti-Vesivehmaan_lentokentt%C3%A4,
+27262,EFLL,small_airport,Lapinlahti Airfield,63.399399,27.478901,328,EU,FI,FI-15,Lapinlahti,no,,,EFLL,,,https://en.wikipedia.org/wiki/Lapinlahti_Airfield,
+2328,EFLN,small_airport,Lieksa Nurmes Airfield,63.511902,29.6292,374,EU,FI,FI-13,Nurmes,no,,,EFLN,,,https://en.wikipedia.org/wiki/Lieksa-Nurmes_Airfield,
+2329,EFLP,large_airport,Lappeenranta Airport,61.044601,28.144743,349,EU,FI,FI-02,Lappeenranta,yes,EFLP,LPP,EFLP,,https://lppairport.fi/en,https://en.wikipedia.org/wiki/Lappeenranta_Airport,
+44033,EFLR,heliport,Lapland Central Hospital Heliport,66.491914,25.778312,341,EU,FI,FI-10,Rovaniemi,no,,,EFLR,,,,Lapin keskussairaala
+2330,EFMA,medium_airport,Mariehamn Airport,60.1222,19.898199,17,EU,FI,FI-01,Mariehamn,yes,EFMA,MHQ,EFMA,,http://www.finavia.fi/en/mariehamn/,https://en.wikipedia.org/wiki/Mariehamn_Airport,
+2331,EFME,small_airport,Menkijärvi Airfield,62.946701,23.5189,331,EU,FI,FI-03,Alajärvi,no,,,EFME,,,https://fi.wikipedia.org/wiki/Menkij%C3%A4rven_lentokentt%C3%A4,
+2332,EFMI,medium_airport,Mikkeli Airport,61.6866,27.201799,329,EU,FI,FI-04,Mikkeli,no,EFMI,MIK,EFMI,,http://www.mikkelinlentoasema.fi/en/,https://en.wikipedia.org/wiki/Mikkeli_Airport,
+310896,EFML,small_airport,Ii Airfield,65.301144,25.416226,40,EU,FI,FI-14,Ii,no,,,EFML,,http://www.ilmailukerho.fi/Uusi_sivusto_2012/Etusivu.html,,
+27263,EFMN,small_airport,Mäntsälä Airfield UL,60.572498,25.5089,135,EU,FI,FI-18,Mäntsälä,no,,,EFMN,,,https://en.wikipedia.org/wiki/M%C3%A4nts%C3%A4l%C3%A4_Airfield,
+27270,EFNS,small_airport,Savikko Airfield,60.52,24.831699,233,EU,FI,FI-18,Nurmijärvi,no,,,EFNS,,,https://fi.wikipedia.org/wiki/Savikon_lentokentt%C3%A4,
+2333,EFNU,small_airport,Nummela Airfield,60.3339,24.2964,367,EU,FI,FI-18,Vihti / Nummela,no,,,EFNU,,https://efnu.fi,https://fi.wikipedia.org/wiki/Nummelan_lentokentt%C3%A4,
+27264,EFOP,small_airport,Oripää Airfield,60.8764,22.744699,331,EU,FI,FI-19,Oripää,no,,,EFOP,,,https://en.wikipedia.org/wiki/Orip%C3%A4%C3%A4_Airfield,
+2334,EFOU,large_airport,Oulu Airport,64.930099,25.354601,47,EU,FI,FI-14,Oulu / Oulunsalo,yes,EFOU,OUL,EFOU,,https://www.finavia.fi/en/oulu/,https://en.wikipedia.org/wiki/Oulu_Airport,
+27266,EFPA,small_airport,Pokka Airfield,68.150223,25.829372,853,EU,FI,FI-10,,no,,,EFPA,,,https://fi.wikipedia.org/wiki/Pokan_lentokentt%C3%A4,
+44029,EFPE,heliport,Peijaksen Hospital Heliport,60.331112,25.060833,171,EU,FI,FI-18,Helsinki,no,,,EFPE,,,,
+2335,EFPI,small_airport,Piikajarvi Airfield,61.245602,22.193399,148,EU,FI,FI-17,Kokemäki,no,,,EFPI,,,https://fi.wikipedia.org/wiki/Piikaj%C3%A4rven_lentokentt%C3%A4,
+44030,EFPJ,heliport,Kuopio University Hospital Heliport,62.897499,27.648333,400,EU,FI,FI-15,Kuopio,no,,,EFPJ,,,,
+27265,EFPK,small_airport,Pieksämäki Airfield,62.264702,27.0028,390,EU,FI,FI-04,Pieksämäki,no,,,EFPK,,,https://en.wikipedia.org/wiki/Pieks%C3%A4m%C3%A4ki_Airfield,
+44028,EFPL,heliport,Päijät-Hämeen Central Hospital Heliport,60.99177,25.569456,561,EU,FI,FI-16,Lahti,no,,,EFPL,,,,
+27267,EFPN,small_airport,Punkaharju Airfield,61.728901,29.3936,253,EU,FI,FI-04,Savonlinna,no,,,EFPN,,,https://en.wikipedia.org/wiki/Punkaharju_Airfield,
+2336,EFPO,medium_airport,Pori Airport,61.4617,21.799999,44,EU,FI,FI-17,Pori,yes,EFPO,POR,EFPO,,http://www.finavia.fi/en/pori/,https://en.wikipedia.org/wiki/Pori_Airport,
+334942,EFPR,medium_airport,Helsinki East-Redstone Aerodrome,60.479167,26.593889,72,EU,FI,FI-09,Helsinki (Pyhtää),no,,,EFPR,,https://www.redstone.aero/helsinkieast-aerodrome,https://fi.wikipedia.org/wiki/Pyht%C3%A4%C3%A4n_lentokentt%C3%A4,
+44036,EFPT,heliport,Tampere University Hospital Heliport,61.50639,23.8125,436,EU,FI,FI-11,Tampere,no,,,EFPT,,,,
+2337,EFPU,small_airport,Pudasjärvi Airfield,65.402199,26.946899,397,EU,FI,FI-14,Pudasjärvi,no,,,EFPU,,http://www.pudasjarvi.fi/vapaa-ajan-palvelut/pudasjarven-ilmailukeskus,https://en.wikipedia.org/wiki/Pudasj%C3%A4rvi_Airfield,
+2338,EFPY,small_airport,Pyhäsalmi Airfield,63.731899,25.9263,528,EU,FI,FI-14,Pyhäjärvi,no,,,EFPY,,,https://en.wikipedia.org/wiki/Pyh%C3%A4salmi_Airfield,
+27269,EFRA,small_airport,Rautavaara Airfield,63.424198,28.124201,476,EU,FI,FI-15,Rautavaara,no,,,EFRA,,,https://en.wikipedia.org/wiki/Rautavaara_Airfield,
+2339,EFRH,small_airport,Raahe Pattijoki Airfield,64.688103,24.695801,118,EU,FI,FI-14,Raahe,no,,,EFRH,,,https://en.wikipedia.org/wiki/Raahe-Pattijoki_Airfield,
+2340,EFRN,small_airport,Rantasalmi Airfield,62.065498,28.356501,292,EU,FI,FI-04,Rantasalmi,no,,,EFRN,,,https://en.wikipedia.org/wiki/Rantasalmi_Airfield,
+2341,EFRO,large_airport,Rovaniemi Airport,66.563327,25.829751,642,EU,FI,FI-10,Rovaniemi,yes,EFRO,RVN,EFRO,,http://www.finavia.fi/en/rovaniemi/,https://en.wikipedia.org/wiki/Rovaniemi_Airport,
+27268,EFRU,small_airport,Ranua Airfield,65.973099,26.365299,541,EU,FI,FI-10,,no,,,EFRU,,,https://en.wikipedia.org/wiki/Ranua_Airfield,
+27256,EFRV,small_airport,Kiuruvesi Airfield,63.705601,26.6164,515,EU,FI,FI-15,Kiuruvesi,no,,,EFRV,,,https://en.wikipedia.org/wiki/Kiuruvesi_Airfield,
+2342,EFRY,small_airport,Räyskälä Airfield,60.744701,24.1078,407,EU,FI,FI-06,Loppi,no,,,EFRY,,,https://en.wikipedia.org/wiki/R%C3%A4ysk%C3%A4l%C3%A4_Airfield,
+2343,EFSA,medium_airport,Savonlinna Airport,61.9431,28.945101,311,EU,FI,FI-04,Savonlinna,yes,EFSA,SVL,EFSA,,http://www.finavia.fi/en/savonlinna/,https://en.wikipedia.org/wiki/Savonlinna_Airport,
+2344,EFSE,small_airport,Selanpaa Airfield,61.062401,26.798901,417,EU,FI,FI-09,Kouvola,no,,,EFSE,,,https://fi.wikipedia.org/wiki/Sel%C3%A4np%C3%A4%C3%A4n_lentokentt%C3%A4,
+2345,EFSI,medium_airport,Seinäjoki Airport,62.692101,22.8323,302,EU,FI,FI-03,Seinäjoki / Ilmajoki,no,EFSI,SJY,EFSI,,,https://en.wikipedia.org/wiki/Sein%C3%A4joki_Airport,
+2346,EFSO,medium_airport,Sodankyla Airport,67.3949966431,26.6191005707,602,EU,FI,FI-10,Sodankyla,no,EFSO,SOT,EFSO,,,https://en.wikipedia.org/wiki/Sodankyl%C3%A4_Airfield,
+27272,EFSU,small_airport,Suomussalmi Airfield,64.821899,28.7103,541,EU,FI,FI-05,Suomussalmi,no,,,EFSU,,,https://en.wikipedia.org/wiki/Suomussalmi_Airfield,
+27273,EFTO,small_airport,Torbacka Airfield,60.079201,24.172199,16,EU,FI,FI-18,Ingå,no,,,EFTO,,,https://fi.wikipedia.org/wiki/Torbackan_lentokentt%C3%A4,
+2347,EFTP,large_airport,Tampere-Pirkkala Airport,61.414101,23.604401,390,EU,FI,FI-11,Tampere / Pirkkala,yes,EFTP,TMP,EFTP,,https://www.finavia.fi/en/tampere-pirkkala/,https://en.wikipedia.org/wiki/Tampere-Pirkkala_Airport,
+2349,EFTU,large_airport,Turku Airport,60.514099,22.2628,161,EU,FI,FI-19,Turku,yes,EFTU,TKU,EFTU,,https://www.finavia.fi/en/turku/,https://en.wikipedia.org/wiki/Turku_Airport,
+44037,EFTV,heliport,Turku University Central Hospital Heliport,60.451111,22.290277,75,EU,FI,FI-19,Turku,no,,,EFTV,,,,
+2350,EFUT,medium_airport,Utti Air Base,60.8964,26.9384,339,EU,FI,FI-09,Utti / Valkeala,no,EFUT,UTI,EFUT,,,https://en.wikipedia.org/wiki/Utti_Airport,
+2351,EFVA,large_airport,Vaasa Airport,63.05023,21.762543,19,EU,FI,FI-12,Vaasa,yes,EFVA,VAA,EFVA,,http://www.finavia.fi/en/vaasa/,https://en.wikipedia.org/wiki/Vaasa_Airport,
+30532,EFVI,small_airport,Viitasaari Airfield,63.122501,25.816099,361,EU,FI,FI-08,Viitasaari,no,,,EFVI,,,https://en.wikipedia.org/wiki/Viitasaari_Airfield,
+27274,EFVL,small_airport,Vaala Airfield,64.5019,26.76,443,EU,FI,FI-14,Vaala,no,,,EFVL,,,https://en.wikipedia.org/wiki/Vaala_Airfield,
+27275,EFVP,small_airport,Vampula Airfield,61.0397,22.5917,295,EU,FI,FI-17,Huittinen,no,,,EFVP,,,https://en.wikipedia.org/wiki/Vampula_Airfield,
+2352,EFVR,medium_airport,Varkaus Airport,62.171101,27.868601,286,EU,FI,FI-04,Varkaus / Joroinen,no,EFVR,VRK,EFVR,,http://www.finavia.fi/en/varkaus/,https://en.wikipedia.org/wiki/Varkaus_Airport,
+27271,EFVT,small_airport,Sulkaharju Airfield,63.3978,24.0306,400,EU,FI,FI-07,Veteli,no,,,EFVT,,,https://fi.wikipedia.org/wiki/Sulkaharjun_lentokentt%C3%A4,
+29101,EFVU,small_airport,Vuotso Airfield,68.087196,27.123899,,EU,FI,FI-10,Vuotso,no,,,EFVU,,,https://fi.wikipedia.org/wiki/Vuotson_lentokentt%C3%A4,
+27276,EFWB,small_airport,Wredeby Airfield,60.663601,26.7458,82,EU,FI,FI-09,Anjalankoski,no,,,EFWB,,,https://en.wikipedia.org/wiki/Wredeby_Airfield,
+2353,EFYL,medium_airport,Ylivieska Airfield,64.054722,24.725278,252,EU,FI,FI-14,Ylivieska,no,EFYL,YLI,EFYL,,"http://www.ylivieska.fi/alltypes.asp?d_type=5&menu_id=17643&menupath=16922,17643",https://en.wikipedia.org/wiki/Ylivieska_Airfield,
+326142,EKAC,seaplane_base,Aarhus Seaplane Terminal,56.152602,10.25106,,EU,DK,DK-82,Aarhus,yes,,,EKAC,,,,
+29647,EKAE,small_airport,Ærø Airfield,54.852798,10.4564,3,EU,DK,DK-83,Marstal,yes,EKAE,,EKAE,,,https://en.wikipedia.org/wiki/%C3%86r%C3%B8_Airport,"Aero, Aeroe"
+526439,EKAF,heliport,A6A Helideck,55.7905,3.9925,,EU,DK,DK-XX,,no,EKAF,,EKAF,,,,
+2540,EKAH,large_airport,Aarhus Airport,56.303331,10.618286,82,EU,DK,DK-82,Aarhus,yes,EKAH,AAR,EKAH,,http://www.aar.dk/,https://en.wikipedia.org/wiki/Aarhus_Airport,Tirstrup
+602261,EKAN,heliport,Syd Arne Nord Helideck,56.095833,4.219167,,EU,DK,DK-XX,North Sea,no,EKAN,,EKAN,,,,
+602262,EKAO,heliport,Ærø Heliport,54.89068,10.398566,50,EU,DK,DK-83,Ærøskøbing,no,EKAO,,EKAO,,,,
+44022,EKAR,heliport,South (Syd) Arne Helideck,56.08028,4.230389,,EU,DK,DK-XX,North Sea,no,EKAR,,EKAR,,,,
+29234,EKAT,small_airport,Anholt Airfield,56.698347,11.555718,23,EU,DK,DK-82,Anholt,yes,EKAT,,EKAT,,https://web.archive.org/web/20130521142132/http://www.anholt.dk/anholt_flyveplads.htm,https://en.wikipedia.org/wiki/Anholt_(Denmark)#Connections,
+318287,EKBH,small_airport,Arnborg Gliding Center,56.011109,9.016041,144,EU,DK,DK-82,Herning,no,EKAB,,EKAB,,,https://da.wikipedia.org/wiki/Sv%C3%A6veflyvecenter_Arnborg,"Bolhede, Arnborg, Svæveflyvecenter Arnborg"
+2541,EKBI,large_airport,Billund Airport,55.740335,9.157019,247,EU,DK,DK-83,Billund,yes,EKBI,BLL,EKBI,,http://www.billund-airport.dk/?sc_lang=en,https://en.wikipedia.org/wiki/Billund_Airport,
+345938,EKCB,heliport,Arslev Heliport,56.134444,10.081111,132,EU,DK,DK-82,,no,,,EKCB,,,,
+351549,EKCC,seaplane_base,København Vandflyveplads,55.69119,12.60009,,EU,DK,DK-84,,yes,,,EKCC,,,,
+44008,EKCE,heliport,Cecilie Helideck,56.40211486816406,4.759611129760742,,EU,DK,DK-XX,,no,,,EKCE,,,,
+2542,EKCH,large_airport,Copenhagen Kastrup Airport,55.617900848389,12.656000137329,17,EU,DK,DK-84,Copenhagen,yes,EKCH,CPH,EKCH,,http://www.cph.dk/en/,https://en.wikipedia.org/wiki/Copenhagen_Airport,"København, Malmö"
+317784,EKCR,small_airport,Christianshede Airfield,56.104407,9.392495,3274,EU,DK,DK-82,Bording,no,,,EKCR,,,,"Ekcr, Christianshede, Silkeborg flyveplads, Silkeborg flyveklub"
+44009,EKDB,heliport,Dan B Helideck,55.46903991699219,5.133056163787842,,EU,DK,DK-XX,,no,,,EKDB,,,,
+44010,EKDE,heliport,Dan E Helideck,55.48064041137695,5.116167068481445,,EU,DK,DK-XX,,no,,,EKDE,,,,
+44011,EKDF,heliport,Dan F Helideck,55.47809982299805,5.105527877807617,,EU,DK,DK-XX,,no,,,EKDF,,,,
+2543,EKEB,medium_airport,Esbjerg Airport,55.525902,8.5534,97,EU,DK,DK-83,Esbjerg,yes,EKEB,EBJ,EKEB,,http://www.esbjerg-lufthavn.dk/en/,https://en.wikipedia.org/wiki/Esbjerg_Airport,"offshore, North Sea"
+29235,EKEL,small_airport,Endelave Airfield,55.756753,10.248697,15,EU,DK,DK-82,Endelave,no,,,EKEL,,http://www.toftair.dk/,,
+316647,EKFR,small_airport,Freerslev,55.898611,12.245,,EU,DK,DK-84,,no,,,EKFR,,,,
+317884,EKFS,small_airport,Vøjstrup Glider Field,55.247766,10.201228,,EU,DK,DK-82,Broby,no,,,EKFS,,,,"Broby, Vøjstrup"
+29884,EKFU,small_airport,Fur Airstrip,56.824886,8.987213,30,EU,DK,DK-82,Fur,no,,,EKFU,,,,"Salling peninsula, Skive"
+44012,EKGC,heliport,Gorm C Helideck,55.57984924316406,4.758889198303223,,EU,DK,DK-XX,,no,,,EKGC,,,,
+2544,EKGH,small_airport,Grønholt Hillerød Airfield,55.941399,12.3822,97,EU,DK,DK-84,Grønholt,no,,,EKGH,,,https://da.wikipedia.org/wiki/Gr%C3%B8nholt_Flyveplads,"Gronholt, Groenholt, Hillerod, Hilleroed"
+320131,EKGL,small_airport,Gørløse Glider Field,55.8855556,12.2280556,,EU,DK,DK-84,Gørløse,no,,,EKGL,,http://www.glider.dk/node/357,,
+318289,EKGO,small_airport,Gørlev Airfield,55.551963,11.196999,,EU,DK,DK-85,Gørlev,no,,,EKGO,,,,"Gorlev, Gørlev Flyveplads"
+29916,EKGR,small_airport,Grenaa Airfield,56.442501,10.9306,20,EU,DK,DK-82,Grenaa,no,,,EKGR,,,,Grenå
+44013,EKHA,heliport,Halfdan A Helideck,55.53085708618164,5.004167079925537,,EU,DK,DK-XX,,no,,,EKHA,,,,
+44014,EKHB,heliport,Halfdan B Helideck,55.538612365722656,5.033332824707031,,EU,DK,DK-XX,,no,,,EKHB,,,,
+44015,EKHD,heliport,Harald Helideck,56.344120025634766,4.27191686630249,,EU,DK,DK-XX,,no,,,EKHD,,,,
+318327,EKHE,small_airport,Annisse flyveplads,55.984722,12.214444,,EU,DK,DK-84,Annisse,no,,,EKHE,,,,
+29236,EKHG,small_airport,Herning Airfield,56.1847,9.04445,167,EU,DK,DK-82,Herning,no,,,EKHG,,http://www.ekhg.dk/?lang=en,https://en.wikipedia.org/wiki/Herning_Airport,
+29237,EKHK,small_airport,Holbæk (Ny Hagested) Airfield,55.733919,11.604706,2,EU,DK,DK-85,Gislinge,no,EKHK,,EKHK,,https://www.ekhk.dk/,https://da.wikipedia.org/wiki/Holb%C3%A6k_Flyveplads,"Holbaek, Holbæk Flyveplads"
+318902,EKHL,heliport,Holsted Helipad,55.496667,8.910833,141,EU,DK,DK-83,Holsted,no,EKHL,,EKHL,,,,Ben Air
+318291,EKHM,small_airport,Hammer Glider Field,55.908195,9.446358,290,EU,DK,DK-82,Tørring,no,EKHM,,EKHM,,http://www.vsk.dk/,,Vejle Svæveflyveklub
+44017,EKHN,heliport,Horns Rev B Helideck,55.600166,7.623806,,EU,DK,DK-XX,,no,EKHN,,EKHN,,,,
+31002,EKHO,small_airport,Lindtorp Airfield,56.396868,8.444061,49,EU,DK,DK-82,Struer,no,,,EKHO,,,,
+44016,EKHR,heliport,Horns Rev A Helideck,55.508949,7.874917,,EU,DK,DK-XX,,no,EKHR,,EKHR,,,,Wind farm
+2545,EKHV,small_airport,Haderslev Airfield,55.301829,9.524503,81,EU,DK,DK-83,Haderslev,no,,,EKHV,,,,
+2546,EKKA,medium_airport,Midtjyllands Airport / Air Base Karup,56.297139,9.104311,170,EU,DK,DK-82,Karup,yes,EKKA,KRP,EKKA,,,https://en.wikipedia.org/wiki/Midtjyllands_Airport,Karup Airport
+29239,EKKL,small_airport,Kalundborg Airfield,55.700011,11.250095,1,EU,DK,DK-85,Kalundborg,no,,,EKKL,,,https://en.wikipedia.org/wiki/Kalundborg_Airfield,
+30040,EKKO,small_airport,Korsør Airfield,55.337094,11.241791,39,EU,DK,DK-85,Vemmelev,no,,,EKKO,,,,
+318288,EKKS,small_airport,Kongsted Gliderfield,55.251511,12.062726,,EU,DK,DK-85,Rønnede,no,,,EKKS,,,,"Kongsted Svæveflyveplads, Øst-Sjællands Flyveklub"
+2547,EKLS,small_airport,Læsø Airport,57.277199,11.0001,25,EU,DK,DK-81,Læsø,yes,EKLS,BYR,EKLS,,,https://en.wikipedia.org/wiki/L%C3%A6s%C3%B8_Airport,"Laeso, Laesoe"
+29240,EKLV,small_airport,Lemvig Airfield,56.502998,8.31133,97,EU,DK,DK-82,Lemvig,no,,,EKLV,,http://www.eklv.dk/,https://en.wikipedia.org/wiki/Lemvig_Airfield,
+2548,EKMB,medium_airport,Lolland Falster Maribo Airport,54.699447,11.438163,16,EU,DK,DK-85,Rødby,no,EKMB,MRW,EKMB,,http://www.lollandfalsterairport.dk/,https://en.wikipedia.org/wiki/Lolland_Falster_Airport,
+505342,EKML,closed,Måløv Ultralight Airfield,55.75179,12.279022,56,EU,DK,DK-84,Måløv,no,,,,,,,"UL Flyveklubben Albatros, EKML"
+30041,EKMN,small_airport,Kostervig Mon Airfield,54.96545,12.196483,3,EU,DK,DK-85,Stege,no,,,EKMN,,http://www.ekmn.dk/,,
+44018,EKNI,heliport,Nini Helideck,56.640804290771484,5.32111120223999,,EU,DK,DK-XX,,no,,,EKNI,,,,
+29241,EKNM,small_airport,"Morsø Airfield, Tødsø",56.824402,8.78667,53,EU,DK,DK-81,Erslev,no,,,EKNM,,,,"Mors, Morso Airport Todso, Morsoe Airport Toedsoe"
+2549,EKOD,large_airport,Odense Hans Christian Andersen Airport,55.475307,10.327206,56,EU,DK,DK-83,Odense,yes,EKOD,ODE,EKOD,,,https://en.wikipedia.org/wiki/Hans_Christian_Andersen_Airport,Beldringe
+2550,EKPB,small_airport,Kruså-Padborg Airfield,54.8703,9.27901,88,EU,DK,DK-83,Padborg,no,,,EKPB,,,,
+30324,EKRA,small_airport,Rårup Airfield,55.777572,9.94154,131,EU,DK,DK-82,Rårup,no,,,EKRA,,,,Rarup
+529369,EKRB,heliport,Bornholm Hospital Heliport,55.090753,14.70809,62,EU,DK,DK-84,Rønne,no,EKRB,,EKRB,,,,
+29242,EKRD,small_airport,Randers Airfield,56.506599,10.0364,139,EU,DK,DK-82,Randers,no,,,EKRD,,,https://en.wikipedia.org/wiki/Randers_Airport,
+44019,EKRF,heliport,Rolf Helideck,55.60615539550781,4.4913330078125,,EU,DK,DK-XX,,no,,,EKRF,,,,
+2551,EKRK,medium_airport,Copenhagen Roskilde Airport,55.585602,12.1314,146,EU,DK,DK-85,Roskilde,yes,EKRK,RKE,EKRK,,,https://en.wikipedia.org/wiki/Roskilde_Airport,"København, Copenhagen"
+2552,EKRN,medium_airport,Bornholm Airport,55.063301,14.7596,52,EU,DK,DK-84,Rønne,yes,EKRN,RNN,EKRN,,http://www.bornholms-lufthavn.dk/en/,https://en.wikipedia.org/wiki/Bornholm_Airport,Roenne
+29244,EKRS,small_airport,Ringsted Airfield,55.4258,11.8067,113,EU,DK,DK-85,Ringsted,no,EKRS,,EKRS,,,https://da.wikipedia.org/wiki/Ringsted_Flyveplads,Ringsted Flyveplads
+29245,EKSA,small_airport,Sæby (Ottestrup) Airfield,57.346699,10.407,110,EU,DK,DK-81,Sæby,no,,,EKSA,,,,Saeby
+2553,EKSB,medium_airport,Sønderborg Airport,54.96440124511719,9.791729927062988,24,EU,DK,DK-83,Sønderborg,yes,EKSB,SGD,EKSB,,,https://en.wikipedia.org/wiki/S%C3%B8nderborg_Airport,"Sonderborg, Soenderborg"
+44021,EKSC,heliport,Skjold Helideck,55.531593322753906,4.906667232513428,,EU,DK,DK-XX,,no,,,EKSC,,,,
+29246,EKSD,small_airport,Spjald Airfield,56.102699,8.51423,249,EU,DK,DK-82,Spjald,no,,,EKSD,,,,
+316929,EKSG,heliport,Schelenburg God Heliport,55.543889,10.635833,,EU,DK,DK-83,,no,,,EKSG,,,,
+44020,EKSI,heliport,Siri Helideck,56.48271560668945,4.911110877990723,,EU,DK,DK-XX,,no,,,EKSI,,,,
+549725,EKSK,heliport,Skive HEMS Heliport,56.557277,8.975841,29,EU,DK,DK-82,Skive,no,,,EKSK,,,,
+315603,EKSL,small_airport,Slaglille Airfield,55.452619,11.643544,115,EU,DK,DK-85,Fjenneslev,no,,,EKSL,,,,"Midtsjællands Svæveflyveklub, Slaglille Flyveplads, Slaglille Svæveflyvecenter"
+2554,EKSN,medium_airport,Sindal Airport,57.503502,10.2294,92,EU,DK,DK-81,Sindal,no,EKSN,CNL,EKSN,,http://www.eksn.dk/,https://en.wikipedia.org/wiki/Sindal_Airport,
+2555,EKSP,medium_airport,Skrydstrup Air Base,55.221048,9.26702,141,EU,DK,DK-83,Vojens,no,EKSP,SKS,EKSP,,,https://en.wikipedia.org/wiki/Fighter_Wing_Skrydstrup,
+29247,EKSS,small_airport,Samsø Airfield,55.889073,10.613766,1,EU,DK,DK-82,Samsø,no,,,EKSS,,,https://en.wikipedia.org/wiki/Sams%C3%B8_Airport,"Samso, Samsoe"
+29248,EKST,small_airport,Sydfyn (Tasinge) Airfield,55.016602,10.5633,7,EU,DK,DK-83,Svendborg,yes,EKST,,EKST,,,https://da.wikipedia.org/wiki/Sydfyns_Flyveplads,
+2556,EKSV,medium_airport,Skive Airport,56.550201,9.17298,74,EU,DK,DK-82,Skive,no,EKSV,SQW,EKSV,,,https://en.wikipedia.org/wiki/Skive_Airport,
+29249,EKTD,small_airport,Tønder Airfield,54.929699,8.84057,1,EU,DK,DK-83,Tønder,no,,,EKTD,,,https://da.wikipedia.org/wiki/T%C3%B8nder_Flyveplads,"Tonder, Toender"
+44023,EKTE,heliport,Tyra E Helideck,55.72152328491211,4.802055835723877,,EU,DK,DK-XX,,no,,,EKTE,,,,
+549729,EKTH,heliport,Thisted HEMS Heliport,56.964866,8.705807,100,EU,DK,DK-82,Thisted,no,,,EKTH,,,,
+2557,EKTS,medium_airport,Thisted Airport,57.068802,8.70522,23,EU,DK,DK-81,Thisted,no,EKTS,TED,EKTS,,,https://en.wikipedia.org/wiki/Thisted_Airport,
+44024,EKTW,heliport,Tyra W Helideck,55.716529846191406,4.750306129455566,,EU,DK,DK-XX,,no,,,EKTW,,,,
+29251,EKVB,small_airport,Viborg Airfield,56.409992,9.409277,75,EU,DK,DK-82,Viborg,no,,,EKVB,,,https://da.wikipedia.org/wiki/Viborg_Flyveplads,
+2558,EKVD,medium_airport,Kolding Vamdrup Airfield,55.436298,9.33092,143,EU,DK,DK-83,Kolding / Vamdrup,no,,,EKVD,,,https://da.wikipedia.org/wiki/Kolding_Lufthavn,
+2560,EKVH,small_airport,Vesthimmerland Airfield,56.846613,9.460602,119,EU,DK,DK-81,Aars,no,,,EKVH,,,https://en.wikipedia.org/wiki/Vesthimmerland_Airfield,"Vesthimmerlands Flyveplads, Hornum, Års"
+2561,EKVJ,medium_airport,Stauning Vestjylland  Airport,55.990101,8.35391,17,EU,DK,DK-82,Skjern,no,EKVJ,STA,EKVJ,,,https://en.wikipedia.org/wiki/Stauning_Vestjylland_Airport,Ringkøbing
+2562,EKYT,large_airport,Aalborg Airport,57.094763,9.84993,10,EU,DK,DK-81,Aalborg,yes,EKYT,AAL,EKYT,,http://www.aal.dk,https://en.wikipedia.org/wiki/Aalborg_Airport,
+29646,ENAE,small_airport,Æra Airfield,61.257937,11.669833,1621,EU,NO,NO-34,Åmot,no,ENAE,,ENAE,,,https://no.wikipedia.org/wiki/%C3%98stre_%C3%86ra_flyplass,
+319096,ENAH,heliport,Ål Medical Center Heliport,60.62995,8.566951,1442,EU,NO,NO-33,Ål,no,ENAH,,ENAH,,,"https://en.wikipedia.org/wiki/%C3%85l_Heliport,_Medical_Center",
+2564,ENAL,large_airport,Ålesund Airport,62.560443,6.110845,69,EU,NO,NO-15,Ålesund,yes,ENAL,AES,ENAL,,https://www.avinor.no/airport/alesund/,https://en.wikipedia.org/wiki/%C3%85lesund_Airport%2C_Vigra,"Vigra, Ålesund Vigra Airport"
+2565,ENAN,medium_airport,"Andøya Airport, Andenes",69.295193,16.139379,43,EU,NO,NO-18,Andenes,yes,ENAN,ANX,ENAN,,https://www.avinor.no/en/airport/andoya/,https://en.wikipedia.org/wiki/And%C3%B8ya_Airport%2C_Andenes,
+319092,ENAR,heliport,Arendal Hospital Heliport,58.467493,8.754001,126,EU,NO,NO-42,Arendal,no,ENAR,,ENAR,,,"https://en.wikipedia.org/wiki/Arendal_Heliport,_Hospital",
+31004,ENAS,small_airport,"Ny-Ålesund Airport, Hamnerabben",78.927498,11.8743,50,EU,NO,NO-21,Ny-Ålesund,no,,,ENAS,,,"https://en.wikipedia.org/wiki/Ny-%C3%85lesund_Airport,_Hamnerabben",Brøggerhalvøya Airport
+2566,ENAT,medium_airport,Alta Airport,69.976097,23.3717,9,EU,NO,NO-56,Alta,yes,ENAT,ALF,ENAT,,https://avinor.no/en/airport/alta-airport/,https://en.wikipedia.org/wiki/Alta_Airport,
+319091,ENAX,heliport,"Ålesund Heliport, Hospital",62.462942,6.312435,,EU,NO,NO-15,Ålesund,no,,,ENAX,,,"https://en.wikipedia.org/wiki/%C3%85lesund_Heliport,_Hospital",
+319093,ENBA,heliport,"Barentsburg Heliport, Heerodden",78.101098,14.205777,92,EU,NO,NO-21,Barentsburg,no,ENBA,,ENBA,,,"https://en.wikipedia.org/wiki/Barentsburg_Heliport,_Heerodden",
+29253,ENBE,heliport,Balder A FPU,59.190601,2.35806,,EU,NO,NO-XX,North Sea,no,ENBE,,ENBE,,,,
+298358,ENBG,heliport,Grønneviksøren (Haukeland Sykehus) Heliport,60.37988,5.346029,10,EU,NO,NO-46,Bergen,no,,,ENBG,,,"https://en.wikipedia.org/wiki/Bergen_Heliport,_Gr%C3%B8nneviks%C3%B8ren",
+318215,ENBJ,heliport,Bjørnøya Heliport,74.5038889,19,,EU,NO,NO-21,Herwighamna,no,,,ENBJ,,,,Bjørnøya
+29254,ENBL,small_airport,"Førde Airport, Bringeland",61.391102,5.75694,1046,EU,NO,NO-46,Førde,yes,ENBL,FDE,ENBL,,https://avinor.no/en/airport/forde-airport/,https://en.wikipedia.org/wiki/F%C3%B8rde_Airport%2C_Bringeland,bringeland
+2567,ENBM,small_airport,Bømoen Airfield,60.638098,6.499786,300,EU,NO,NO-46,Tjukkebygdi,no,,,ENBM,,,"https://en.wikipedia.org/wiki/Voss_Airport,_B%C3%B8moen",
+2568,ENBN,medium_airport,"Brønnøysund Airport, Brønnøy",65.461098,12.2175,25,EU,NO,NO-18,Brønnøy,yes,ENBN,BNN,ENBN,,https://avinor.no/en/airport/bronnoysund-airport/,https://en.wikipedia.org/wiki/Br%C3%B8nn%C3%B8ysund_Airport%2C_Br%C3%B8nn%C3%B8y,Bronnoy
+2569,ENBO,large_airport,Bodø Airport,67.269203,14.3653,42,EU,NO,NO-18,Bodø,yes,ENBO,BOO,ENBO,,http://www.avinor.no/en/airport/bodo/,https://en.wikipedia.org/wiki/Bod%C3%B8_Airport,"Bodø Air Force Base, Bodø Main Air Station"
+2570,ENBR,large_airport,"Bergen Airport, Flesland",60.2934,5.21814,170,EU,NO,NO-46,Bergen,yes,ENBR,BGO,ENBR,,http://www.avinor.no/en/airport/bergen,https://en.wikipedia.org/wiki/Bergen_Airport%2C_Flesland,
+2571,ENBS,medium_airport,Båtsfjord Airport,70.60025,29.692612,490,EU,NO,NO-56,Båtsfjord,yes,ENBS,BJF,ENBS,,https://avinor.no/en/airport/batsfjord-airport/,https://en.wikipedia.org/wiki/B%C3%A5tsfjord_Airport,
+29255,ENBV,medium_airport,Berlevåg Airport,70.871517,29.034097,42,EU,NO,NO-56,Berlevåg,yes,ENBV,BVG,ENBV,,https://avinor.no/en/airport/berlevag-airport/,https://en.wikipedia.org/wiki/Berlev%C3%A5g_Airport,
+2572,ENCN,large_airport,Kristiansand Airport,58.204201,8.08537,57,EU,NO,NO-42,Kristiansand(Kjevik),yes,ENCN,KRS,ENCN,,http://www.avinor.no/en/airport/kristiansand,https://en.wikipedia.org/wiki/Kristiansand_Airport%2C_Kjevik,Kjevik Airport
+319089,ENDB,heliport,"Dombås Heliport, Brunshaugen",62.068943,9.121084,,EU,NO,NO-34,Dombås,no,,,ENDB,,,"https://en.wikipedia.org/wiki/Domb%C3%A5s_Heliport,_Brunshaugen",
+319095,ENDH,heliport,Drammen Hospital Heliport,59.747827,10.197394,39,EU,NO,NO-33,Drammen,no,,,ENDH,,,,
+2573,ENDI,small_airport,Geilo Airport Dagali,60.416679,8.51277,2618,EU,NO,NO-33,Dagali,no,,,ENDI,,http://www.geilolufthavn.no/,https://en.wikipedia.org/wiki/Geilo_Airport%2C_Dagali,DLD
+29827,ENDO,small_airport,Dokka Thomlevold Airfield,60.833302,9.91667,512,EU,NO,NO-34,Dokka,no,,,ENDO,,,"https://no.wikipedia.org/wiki/Dokka_flyplass,_Tomlevold",
+29256,ENDP,heliport,Draupner Platform,58.188099,2.47111,,EU,NO,NO-XX,,no,,,ENDP,,,,
+526543,ENDR,heliport,Draugen Platform Helipad,64.35556,7.79167,377,EU,NO,NO-XX,Norwegian Sea,no,,,ENDR,,,https://en.wikipedia.org/wiki/Draugen_oil_field,
+2574,ENDU,medium_airport,Bardufoss Airport,69.055801,18.5404,252,EU,NO,NO-55,Målselv,yes,ENDU,BDU,ENDU,,https://www.avinor.no/en/airport/bardufoss/,https://en.wikipedia.org/wiki/Bardufoss_Airport,
+29257,ENEG,small_airport,"Hønefoss Airfield, Eggemoen",60.214672,10.318737,656,EU,NO,NO-33,Hønefoss,no,,,ENEG,,,"https://en.wikipedia.org/wiki/H%C3%B8nefoss_Airport,_Eggemoen",
+319097,ENEL,heliport,"Elverum Heliport, Innlandet Hospital",60.876961,11.569628,,EU,NO,NO-34,Elverum,no,,,ENEL,,,,
+324008,ENEN,small_airport,Engeløy Airfield,67.967222,14.9925,10,EU,NO,NO-18,Engeløy,no,,,ENEN,,http://www.engeloyflyplass.no,"https://en.wikipedia.org/wiki/Engel%C3%B8y_Airport,_Gr%C3%A5dussan",
+2575,ENEV,large_airport,Harstad/Narvik Airport,68.491302,16.678101,84,EU,NO,NO-18,Evenes,yes,ENEV,EVE,ENEV,,https://avinor.no/en/airport/harstadnarvik-airport/,https://en.wikipedia.org/wiki/Harstad/Narvik_Airport%2C_Evenes,"Harstad/Narvik lufthavn, Evenes, Evenes Airport"
+29258,ENFA,small_airport,Flatval Airfield,63.7006,8.76057,152,EU,NO,NO-50,Frøya,no,,,ENFA,,,"https://no.wikipedia.org/wiki/Fr%C3%B8ya_flyplass,_Flatval",
+526544,ENFB,heliport,Statfjord B,61.20639,1.82889,,EU,NO,NO-XX,,no,ENFB,,ENFB,,,,
+329176,ENFD,heliport,Førde Central Hospital Heliport,61.456302,5.890432,19,EU,NO,NO-46,Førde,no,,,ENFD,,,"https://en.wikipedia.org/wiki/F%C3%B8rde_Heliport,_Central_Hospital",
+2576,ENFG,small_airport,"Fagernes Airport, Leirin",61.015598,9.28806,2697,EU,NO,NO-34,Fagernes,no,,,,,https://avinor.no/en/airport/fagernes-airport/,https://en.wikipedia.org/wiki/Fagernes_Airport%2C_Leirin,"VDB, ENFG"
+319098,ENFJ,heliport,"Fedje Heliport, Høgden",60.765738,4.733014,,EU,NO,NO-46,Fedje,no,,,ENFJ,,,"https://en.wikipedia.org/wiki/Fedje_Heliport,_H%C3%B8gden",
+2577,ENFL,medium_airport,Florø Airport,61.583599090576,5.0247201919556,37,EU,NO,NO-46,Florø,yes,ENFL,FRO,ENFL,,https://avinor.no/en/airport/floro-airport/,https://en.wikipedia.org/wiki/Flor%C3%B8_Airport,Floro
+28474,ENFY,small_airport,Fyresdal Airfield,59.202784,8.087625,986,EU,NO,NO-40,Fyresdal,no,,,ENFY,,http://www.airparc.com/,https://en.wikipedia.org/wiki/Vest-Telemark_airport%2C_Fyresdal,Airparc Fyresdal
+526545,ENGA,heliport,Gullfaks A,61.17556,2.1875,,EU,NO,NO-XX,Norwegian Sea,no,,,ENGA,,,,
+526546,ENGC,heliport,Gullfaks C Helipad,61.214063,2.270984,,EU,NO,NO-XX,,no,,,ENGC,,,,
+29927,ENGK,small_airport,"Arendal Airfield, Gullknapp",58.516701,8.7,390,EU,NO,NO-42,,no,,,ENGK,,https://www.gullknapp.no/,"https://en.wikipedia.org/wiki/Arendal_Airport,_Gullknapp",
+2578,ENGM,large_airport,Oslo Airport,60.193901,11.1004,681,EU,NO,NO-32,Oslo (Gardermoen),yes,ENGM,OSL,ENGM,,https://avinor.no/en/airport/oslo-airport,"https://en.wikipedia.org/wiki/Oslo_Airport,_Gardermoen",
+29872,ENGN,small_airport,Folldal Grimsmoe Airfield,62.1175,10.1108,2260,EU,NO,NO-34,Folldal,no,,,ENGN,,,,
+44873,ENGS,small_airport,Snåsa Airfield Grønøra,64.183586,12.171478,89,EU,NO,NO-50,Snåsa,no,,,ENGS,,,"https://no.wikipedia.org/wiki/Gr%C3%B8n%C3%B8ra_flyplass,_Sn%C3%A5sa",
+29260,ENHA,small_airport,"Hamar Lufthavn, Stavsberg",60.8181,11.068,729,EU,NO,NO-34,Hamar,no,ENHA,HMR,ENHA,,https://hamarlufthavn.no/,https://en.wikipedia.org/wiki/Hamar_Airport%2C_Stafsberg,
+2579,ENHD,medium_airport,"Haugesund Airport, Karmøy",59.345299,5.20836,86,EU,NO,NO-11,Karmøy,yes,ENHD,HAU,ENHD,,https://flyhau.no/,https://en.wikipedia.org/wiki/Haugesund_Airport%2C_Karm%C3%B8y,Karmoy
+526547,ENHE,heliport,Heidrun A Helipad,65.32556,7.31583,,EU,NO,NO-XX,Norwegian Sea,no,,,ENHE,,,,
+28115,ENHF,medium_airport,Hammerfest Airport,70.679703,23.6686,266,EU,NO,NO-56,Hammerfest,yes,ENHF,HFT,ENHF,,https://avinor.no/en/airport/hammerfest-airport/,https://en.wikipedia.org/wiki/Hammerfest_Airport,
+2580,ENHK,small_airport,Hasvik Airport,70.486702,22.1397,21,EU,NO,NO-56,Hasvik,yes,ENHK,HAA,ENHK,,https://avinor.no/en/airport/hasvik-airport/,https://en.wikipedia.org/wiki/Hasvik_Airport,
+355032,ENHL,small_airport,Jæren Mikroflyklubb Field,58.684171,5.584273,28,EU,NO,NO-11,Nærbø,no,,,ENHL,,http://www.jarenmfk.nlf.no/,,
+526548,ENHM,heliport,Heimdal Helipad,59.56667,2.23333,,EU,NO,NO-XX,,no,,,ENHM,,,,
+29850,ENHN,small_airport,Elverum Starmoen Airfield,60.876399,11.675513,710,EU,NO,NO-34,Elverum,no,,,ENSM,,https://www.efk.no/site/,"https://no.wikipedia.org/wiki/Starmoen_flyplass,_Elverum",
+319105,ENHO,heliport,Hopen Heliport,76.508067,25.014337,,EU,NO,NO-21,,no,,,ENHO,,,,
+29955,ENHS,small_airport,Hokksund Airfield,59.759927,9.919506,30,EU,NO,NO-33,Øvre Eiker,no,,,ENHS,,https://enhs.no/home/flyplassen/,https://no.wikipedia.org/wiki/Hokksund_flyplass,
+29939,ENHT,small_airport,Hattfjelldal Airfield,65.594704,13.9892,689,EU,NO,NO-18,Hattfjelldal,no,,,ENHT,,,https://en.wikipedia.org/wiki/Hattfjelldal_Airport,
+29261,ENHV,medium_airport,"Honningsvåg Airport, Valan",71.009697,25.983601,44,EU,NO,NO-56,Honningsvåg,yes,ENHV,HVG,ENHV,,https://avinor.no/en/airport/honningsvag-airport/,https://en.wikipedia.org/wiki/Valan_Airport,North Cape Airport
+319103,ENHX,heliport,"Haugesund Heliport, Haugesund Hospital",59.408763,5.279548,,EU,NO,NO-11,Haugesund,no,,,ENHX,,,,
+301115,ENJA,small_airport,Jan Mayensfield,70.944117,-8.652074,39,EU,NO,NO-22,,no,,,ENJA,,http://www.jan-mayen.no/,https://en.wikipedia.org/wiki/Jan_Mayensfield,Jan Mayen
+29988,ENJB,small_airport,Jarlsberg Airfield,59.299232,10.369844,92,EU,NO,NO-39,Tønsberg,no,,,ENJB,,https://www.jarlsbergluftsportssenter.no/,"https://en.wikipedia.org/wiki/T%C3%B8nsberg_Airport,_Jarlsberg",
+526549,ENJS,heliport,Johan Sverdrup Helipad,58.83528,2.54556,,EU,NO,NO-XX,North Sea,no,,,ENJS,,,,
+29262,ENKA,small_airport,Kautokeino Airfield,69.040298,23.034,1165,EU,NO,NO-56,Kautokeino,no,,,ENKA,,,https://en.wikipedia.org/wiki/Kautokeino_Airfield,
+2581,ENKB,medium_airport,"Kristiansund Airport, Kvernberget",63.111801,7.82452,204,EU,NO,NO-15,Kvernberget,yes,ENKB,KSU,ENKB,,https://avinor.no/en/airport/kristiansund-airport/,https://en.wikipedia.org/wiki/Kristiansund_Airport%2C_Kvernberget,"Kristiansund lufthavn, Kvernberget"
+2582,ENKJ,small_airport,"Lillestrøm Airfield, Kjeller",59.969089,11.040482,354,EU,NO,NO-32,Kjeller,no,,,ENKJ,,http://www.kjellerflyplass.no/,https://en.wikipedia.org/wiki/Kjeller_Airfield,Lillestrøm
+30032,ENKL,small_airport,Gol Airport,60.791066,9.048672,2770,EU,NO,NO-33,Klanten flyplass,no,ENKL,GLL,ENKL,,http://hallingdalflyklubb.no/wordpress/,"https://en.wikipedia.org/wiki/Gol_Airport,_Klanten",
+2583,ENKR,medium_airport,"Kirkenes Airport, Høybuktmoen",69.7258,29.8913,283,EU,NO,NO-56,Kirkenes,yes,ENKR,KKN,ENKR,,https://avinor.no/en/airport/kirkenes-airport/,https://en.wikipedia.org/wiki/Kirkenes_Airport%2C_H%C3%B8ybuktmoen,
+29263,ENLA,heliport,Ula Platform,57.111667,2.846667,,EU,NO,NO-XX,,no,,,ENLA,,,,
+526550,ENLE,heliport,Ekofisk Oil Pltf Helipad,56.5333,3.21667,,EU,NO,NO-XX,North Sea.,no,,,ENLE,,,,
+319109,ENLH,heliport,"Lillehammer Heliport, Innlandet Hospital",61.11325,10.472165,,EU,NO,NO-34,Lillehammer,no,,,ENLH,,,,
+2584,ENLI,small_airport,Lista Airport,58.099499,6.62605,29,EU,NO,NO-42,Farsund,no,,,ENLI,,http://www.listalufthavn.no/,"https://en.wikipedia.org/wiki/Farsund_Airport,_Lista","Farsund lufthavn, Lista"
+29264,ENLK,medium_airport,Leknes Airport,68.152496337891,13.609399795532,78,EU,NO,NO-18,Leknes,yes,ENLK,LKN,ENLK,,https://avinor.no/en/airport/leknes-airport/,https://en.wikipedia.org/wiki/Leknes_Airport,Leknes lufthavn
+30092,ENLU,small_airport,Lunde Nome Airfield,59.298004,9.132011,190,EU,NO,NO-40,Lunde Nome,no,,,ENLU,,,,
+319110,ENLX,heliport,"Lørenskog Heliport, Ahus",59.932138,10.986877,555,EU,NO,NO-32,Lørenskog,no,,,ENLX,,,"https://en.wikipedia.org/wiki/L%C3%B8renskog_Heliport,_Ahus",
+29265,ENMH,medium_airport,Mehamn Airport,71.029701,27.8267,39,EU,NO,NO-56,Mehamn,yes,ENMH,MEH,ENMH,,https://avinor.no/en/airport/mehamn-airport/,https://en.wikipedia.org/wiki/Mehamn_Airport,
+2585,ENML,medium_airport,"Molde Airport, Årø",62.744701,7.2625,10,EU,NO,NO-15,Årø,yes,ENML,MOL,ENML,,https://avinor.no/en/airport/molde-airport/,https://en.wikipedia.org/wiki/Molde_Airport%2C_%C3%85r%C3%B8,Aro
+2586,ENMS,medium_airport,"Mosjøen Airport, Kjærstad",65.783997,13.2149,237,EU,NO,NO-18,Mosjøen,yes,ENMS,MJF,ENMS,,https://avinor.no/en/airport/mosjoen-airport/,https://en.wikipedia.org/wiki/Mosj%C3%B8en_Airport%2C_Kj%C3%A6rstad,
+2587,ENNA,medium_airport,"Lakselv Airport, Banak",70.068802,24.973499,25,EU,NO,NO-56,Lakselv,yes,ENNA,LKL,ENNA,,https://avinor.no/en/airport/lakselv-airport/,https://en.wikipedia.org/wiki/Lakselv_Airport%2C_Banak,North Cape Airport
+526551,ENNE,heliport,Norne A Helipad,66.03333,8.08333,,EU,NO,NO-XX,Norwegian Sea,no,,,ENNE,,,,
+319142,ENNH,heliport,"Namsos Heliport, Hospital",64.469981,11.504007,,EU,NO,NO-50,Namsos,no,,,ENNH,,,,
+29267,ENNM,small_airport,Namsos Airport,64.472198,11.5786,7,EU,NO,NO-50,Namsos,yes,ENNM,OSY,ENNM,,https://avinor.no/en/airport/namsos-airport/,https://en.wikipedia.org/wiki/Namsos_Airport%2C_H%C3%B8knes%C3%B8ra,"Namsos lufthavn, Høknesøra"
+2588,ENNO,medium_airport,Notodden Airport,59.565071,9.213152,63,EU,NO,NO-40,Notodden,no,ENNO,NTB,ENNO,,http://www.notodden-flyplass.no/,https://en.wikipedia.org/wiki/Notodden_Airport%2C_Tuven,
+29268,ENOA,heliport,Oseberg A Platform,60.491402,2.82556,,EU,NO,NO-XX,,no,,,ENOA,,,,
+29269,ENOC,heliport,Oseberg C Platform,60.6078,2.77444,,EU,NO,NO-XX,,no,,,ENOC,,,,
+2589,ENOL,medium_airport,Ørland Airport,63.69889831542969,9.604000091552734,28,EU,NO,NO-50,Ørland,yes,ENOL,OLA,ENOL,,,https://en.wikipedia.org/wiki/Brekstad_Airport%2C_%C3%98rland,Orland
+2590,ENOP,small_airport,Fagerhaug Airfield,62.651323,9.851646,1830,EU,NO,NO-50,,no,,,ENOP,,,"https://en.wikipedia.org/wiki/Oppdal_Airport,_Fagerhaug",
+28114,ENOV,medium_airport,"Ørsta-Volda Airport, Hovden",62.180000305176,6.0741000175476,243,EU,NO,NO-15,Ørsta,yes,ENOV,HOV,ENOV,,https://avinor.no/en/airport/orsta-volda-airport/,https://en.wikipedia.org/wiki/%C3%98rsta-Volda_Airport%2C_Hovden,
+319146,ENPY,heliport,Pyramiden Heliport,78.652322,16.337208,6,EU,NO,NO-21,Pyramiden,no,,,ENPY,,,https://en.wikipedia.org/wiki/Pyramiden_Heliport,
+29270,ENQA,heliport,Troll A Platform,60.645,3.72472,,EU,NO,NO-XX,,no,,,ENQA,,,,
+29271,ENQB,heliport,Troll B FPU,60.773899,3.50139,,EU,NO,NO-XX,,no,,,ENQB,,,,
+29272,ENQC,heliport,Troll C FPU,60.885799,3.60972,,EU,NO,NO-XX,,no,,,ENQC,,,,
+29273,ENQD,heliport,Brage A Platform,60.541901,3.04583,,EU,NO,NO-XX,,no,,,ENQD,,,,
+29274,ENQE,heliport,Oseberg East Helideck,60.700001,2.933611,180,EU,NO,NO-XX,,no,ENQE,,ENQE,,,,
+526552,ENQG,heliport,Gullfaks B Helipad,61.202108,2.198832,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQG,,,,
+526553,ENQJ,heliport,Gjoa Helipad,61.33167,3.895,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQJ,,,,
+526554,ENQK,heliport,Kvitebjorn Helipad,61.08333,2.5,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQK,,,,
+526555,ENQL,heliport,Martin Linge B Helipad,60.49833,2.07333,,EU,NO,NO-XX,North Sea,no,,,ENQL,,,,
+526556,ENQM,heliport,Martin Linge A Helipad,60.5075,2.01472,,EU,NO,NO-XX,North Sea,no,,,ENQM,,,,
+29275,ENQO,heliport,Oseberg South Helideck,60.389702,2.795556,170,EU,NO,NO-XX,,no,ENQO,,ENQO,,,https://en.wikipedia.org/wiki/Oseberg_South,
+526559,ENQR,heliport,Snorre B Helipad,61.51667,2.21667,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQR,,,,
+526560,ENQS,heliport,Statfjord C Helipad,61.2961,1.90083,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQS,,,,
+526571,ENQV,heliport,Visund A Helipad,61.36972,2.45722,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQV,,,,
+526558,ENQW,heliport,Valemon Helipad,61.04,2.36694,,EU,NO,NO-XX,Norwegian Sea,no,,,ENQW,,,,
+29277,ENRA,medium_airport,"Mo i Rana Airport, Røssvoll",66.363899230957,14.301400184631,229,EU,NO,NO-18,Mo i Rana,yes,ENRA,MQN,ENRA,,https://avinor.no/en/airport/mo-i-rana-airport/,https://en.wikipedia.org/wiki/Mo_i_Rana_Airport%2C_R%C3%B8ssvoll,
+30346,ENRG,small_airport,Rognan Airfield,67.098297,15.4111,20,EU,NO,NO-18,Saltdal,no,,,ENRG,,,https://en.wikipedia.org/wiki/Rognan_Airfield,
+319143,ENRH,heliport,"Oslo Heliport, Rikshospitalet",59.948467,10.716144,,EU,NO,NO-03,Oslo,no,,,ENRH,,,,
+29880,ENRI,small_airport,Ringebu Airfield Frya,61.545440673,10.061588287,571,EU,NO,NO-34,Frya,no,,,ENRI,,,,
+30317,ENRK,small_airport,Rakkestad Astorp Airfield,59.397499,11.3469,400,EU,NO,NO-31,Rakkestad,no,,,ENRK,,http://enrk.net/,"https://en.wikipedia.org/wiki/Rakkestad_Airport,_%C3%85storp",
+29278,ENRM,medium_airport,"Rørvik Airport, Ryum",64.838302612305,11.14610004425,14,EU,NO,NO-50,Rørvik,yes,ENRM,RVK,ENRM,,https://avinor.no/en/airport/rorvik-airport/,https://en.wikipedia.org/wiki/R%C3%B8rvik_Airport%2C_Ryum,
+2591,ENRO,medium_airport,Røros Airport,62.578399658203,11.342300415039,2054,EU,NO,NO-50,Røros,yes,ENRO,RRS,ENRO,,https://avinor.no/en/airport/roros-airport/,https://en.wikipedia.org/wiki/R%C3%B8ros_Airport,Roros
+29279,ENRS,small_airport,Røst Airport,67.526482,12.101575,7,EU,NO,NO-18,Røst,yes,ENRS,RET,ENRS,,https://avinor.no/en/airport/rost-airport/,https://en.wikipedia.org/wiki/R%C3%B8st_Airport,Rost Airport
+319152,ENRT,heliport,"Trondheim Heliport, Rosten",63.368133,10.374015,,EU,NO,NO-50,Trondheim,no,,,ENRT,,,"https://en.wikipedia.org/wiki/Trondheim_Heliport,_Rosten",
+30330,ENRV,small_airport,Reinsvoll Airfield,60.672199,10.5675,1381,EU,NO,NO-34,Reinsvoll,no,,,ENRV,,,https://no.wikipedia.org/wiki/Reinsvoll_flyplass,
+319104,ENRX,heliport,Ringerike Hospital Heliport,60.14908,10.25521,414,EU,NO,NO-33,Hønefoss,no,,,ENRX,,,,
+2592,ENRY,medium_airport,"Moss Airport, Rygge",59.378817,10.785439,174,EU,NO,NO-31,Oslo,no,ENRY,,ENRY,,http://www.en.ryg.no/,https://en.wikipedia.org/wiki/Moss_Airport%2C_Rygge,"Moss lufthavn Rygge, Rygge Air Station, RYG"
+2593,ENSB,medium_airport,"Svalbard Airport, Longyear",78.246101,15.4656,88,EU,NO,NO-21,Longyearbyen,yes,ENSB,LYR,ENSB,,https://avinor.no/en/airport/svalbard-airport/,https://en.wikipedia.org/wiki/Svalbard_Airport%2C_Longyear,
+29280,ENSD,small_airport,"Sandane Airport, Anda",61.830002,6.10583,196,EU,NO,NO-46,Sandane,yes,ENSD,SDN,ENSD,,https://avinor.no/en/airport/sandane-airport/,https://en.wikipedia.org/wiki/Sandane_Airport%2C_Anda,
+526572,ENSE,heliport,Snorre A Helipad,61.4489,2.1425,,EU,NO,NO-XX,Norwegian Sea,no,,,ENSE,,,,
+526573,ENSF,heliport,Statfjord A Helipad,61.25518,1.85211,,EU,NO,NO-XX,,no,,,ENSF,,,,
+28116,ENSG,small_airport,"Sogndal Airport, Haukåsen",61.156101,7.13778,1633,EU,NO,NO-46,Sogndal,yes,ENSG,SOG,ENSG,,https://avinor.no/en/airport/sogndal-airport/,"https://en.wikipedia.org/wiki/Sogndal_Airport,_Hauk%C3%A5sen",Haukåsen
+29281,ENSH,medium_airport,"Svolvær Airport, Helle",68.243301,14.6692,27,EU,NO,NO-18,Svolvær,yes,ENSH,SVJ,ENSH,,https://avinor.no/en/airport/svolvar-airport/,https://en.wikipedia.org/wiki/Svolv%C3%A6r_Airport%2C_Helle,"Svolvær lufthavn, Helle"
+44897,ENSI,small_airport,Ski Airfield,59.706972,10.881665,350,EU,NO,NO-32,Ski,no,,,ENSI,,,"https://no.wikipedia.org/wiki/Ski_flyplass,_S%C3%B8ndre_Ski_G%C3%A5rd",
+29282,ENSK,medium_airport,"Stokmarknes Airport, Skagen",68.578827,15.033417,11,EU,NO,NO-18,Hadsel,yes,ENSK,SKN,ENSK,,https://avinor.no/en/airport/stokmarknes-airport/,https://en.wikipedia.org/wiki/Stokmarknes_Airport%2C_Skagen,"Stokmarknes lufthavn, Skagen"
+29283,ENSL,heliport,Sleipner A Platform,58.366699,1.90694,,EU,NO,NO-XX,,no,,,ENSL,,,,
+2594,ENSN,medium_airport,Skien Airport,59.185001,9.56694,463,EU,NO,NO-40,Geiteryggen,no,ENSN,,ENSN,,,https://en.wikipedia.org/wiki/Skien_Airport%2C_Geiteryggen,SKE
+2595,ENSO,medium_airport,"Stord Airport, Sørstokken",59.791901,5.34085,160,EU,NO,NO-46,Leirvik,yes,ENSO,SRP,ENSO,,,https://en.wikipedia.org/wiki/Stord_Airport%2C_S%C3%B8rstokken,"Sorstokken, Sørstokken"
+2596,ENSR,medium_airport,Sørkjosen Airport,69.786797,20.9594,16,EU,NO,NO-55,Sørkjosen,yes,ENSR,SOJ,ENSR,,https://avinor.no/en/airport/sorkjosen-airport/,https://en.wikipedia.org/wiki/S%C3%B8rkjosen_Airport,
+2597,ENSS,medium_airport,"Vardø Airport, Svartnes",70.3554,31.044901,42,EU,NO,NO-56,Vardø,yes,ENSS,VAW,ENSS,,https://avinor.no/en/airport/vardo-airport/,https://en.wikipedia.org/wiki/Vard%C3%B8_Airport%2C_Svartnes,
+2598,ENST,medium_airport,"Sandnessjøen Airport, Stokka",65.956802,12.4689,56,EU,NO,NO-18,Alstahaug,yes,ENST,SSJ,ENST,,https://avinor.no/en/airport/sandnessjoen-airport/,https://en.wikipedia.org/wiki/Sandnessj%C3%B8en_Airport%2C_Stokka,
+30448,ENSU,small_airport,Vinnu Airfield,62.656919,8.679457,249,EU,NO,NO-15,Sunndalsøra,no,,,ENSU,,,,
+319147,ENSX,heliport,"Stavanger Heliport, University Hospital",58.9521,5.730924,,EU,NO,NO-11,Stavanger,no,,,ENSX,,,"https://en.wikipedia.org/wiki/Stavanger_Heliport,_University_Hospital",
+2599,ENTC,large_airport,Tromsø Airport,69.683296,18.9189,31,EU,NO,NO-55,Tromsø,yes,ENTC,TOS,ENTC,,http://www.avinor.no/en/airport/tromso,https://en.wikipedia.org/wiki/Troms%C3%B8_Airport,"Langnes, Tromsøya, Tromso"
+329178,ENTE,heliport,Skien Hospital Heliport,59.190744,9.593279,91,EU,NO,NO-40,Skien,no,,,ENTE,,,,
+2600,ENTO,large_airport,"Sandefjord Airport, Torp",59.186699,10.2586,286,EU,NO,NO-39,Sandefjord(Torp),yes,ENTO,TRF,ENTO,,https://torp.no/,https://en.wikipedia.org/wiki/Sandefjord_Airport%2C_Torp,Torp
+319088,ENTR,heliport,St Olav's Hospital Helipad,63.419894,10.385954,93,EU,NO,NO-50,Trondheim,no,,,ENTR,,,https://en.wikipedia.org/wiki/St._Olav%27s_University_Hospital,
+30493,ENTS,small_airport,Trysil Sæteråsen Airfield,61.229279,12.266407,1900,EU,NO,NO-34,,no,,,ENTS,,,,
+30502,ENTY,small_airport,Tynset Airfield,62.256901,10.6694,1581,EU,NO,NO-34,Tynset,no,,,ENTY,,,,
+526574,ENUA,heliport,Kristin FPU Helieck,64.993956,6.551342,147,EU,NO,NO-XX,Block 6406/2 - Kristin field,no,,,ENUK,ENUK,,,Oil&Gas
+526575,ENUB,heliport,Aasgard B FPU Helideck,65.110102,6.78943,141,EU,NO,NO-XX,Block 6506/12 - Asgard field,no,,,ENUB,ENUB,,,Oil&Gas
+526570,ENUC,heliport,Åsgard C FSO Helideck (Jorunn Knutsen),65.131101,6.864032,48,EU,NO,NO-XX,Block 6506/12 - Asgard field,no,,,ENUC,ENUC,,,"Aasgard, Oil&Gas"
+598380,ENUD,heliport,Njord A Helideck,64.27067,7.20011,100,EU,NO,NO-XX,Norwegian Sea,no,,,ENUD,,https://www.equinor.com/energy/njord,https://en.wikipedia.org/wiki/Njord_oil_field,
+598381,ENUE,heliport,Njord B Helideck,64.271111,7.201389,90,EU,NO,NO-XX,Norwegian Sea,no,,,ENUE,,https://www.equinor.com/energy/njord,https://en.wikipedia.org/wiki/Njord_oil_field,
+526441,ENUG,heliport,Goliat,71.3,22.25,,EU,NO,NO-XX,,no,,,ENUG,,,,
+319144,ENUH,heliport,"Oslo Heliport, Ullevaal",59.936215,10.736541,,EU,NO,NO-03,Oslo,no,,,ENUH,,,,
+526577,ENUK,heliport,Aasgard A FPSO Helideck,65.064144,6.725689,111,EU,NO,NO-XX,Block 6506/12 - Asgard field,no,,,ENUA,ENUA,,,Oil&Gas
+30225,ENUL,small_airport,Os Vaksinen Ulven Airfield,60.1922,5.4225,200,EU,NO,NO-46,Ulven,no,,,ENUL,,http://www.osaeroklubb.no/?page_id=51,"https://no.wikipedia.org/wiki/Os_flyplass,_Vaksinen",
+508402,ENUN,heliport,Aasta Hansteen FPU,67.0408,7.055,213,EU,NO,NO-XX,,no,,,ENUN,,,https://no.wikipedia.org/wiki/Aasta_Hansteen-plattformen,
+526578,ENUR,heliport,Heidrun B Helipad,65.34333,7.36722,,EU,NO,NO-XX,Norwegian Sea,no,,,ENUR,,,,
+526576,ENUS,heliport,Skarv Helipad,65.69972,7.65083,,EU,NO,NO-XX,Norwegian Sea,no,,,ENUS,,,,
+2601,ENVA,large_airport,"Trondheim Airport, Værnes",63.457802,10.924,56,EU,NO,NO-50,Trondheim,yes,ENVA,TRD,ENVA,,https://avinor.no/en/airport/trondheim-airport/,https://en.wikipedia.org/wiki/Trondheim_Airport%2C_V%C3%A6rnes,
+29284,ENVD,medium_airport,Vadsø Airport,70.0653,29.8447,127,EU,NO,NO-56,Vadsø,yes,ENVD,VDS,ENVD,,https://avinor.no/en/airport/vadso-airport/,https://en.wikipedia.org/wiki/Vads%C3%B8_Airport,
+30520,ENVE,small_airport,Valle Airfield Åraksøyne,59.031723,7.554903,771,EU,NO,NO-42,Valle,no,,,ENVE,,,"http://no.wikipedia.org/wiki/Valle_flyplass,_Åraksøyne",
+35127,ENVR,heliport,Værøy Heliport,67.654555,12.727257,12,EU,NO,NO-18,Værøy,yes,,VRY,ENVR,,https://avinor.no/en/airport/varoy-heliport/,https://en.wikipedia.org/wiki/V%C3%A6r%C3%B8y_Heliport,Værøy STOLport
+508404,ENWA,heliport,Alvheim FPSO Helideck,59.566667,1.991667,140,EU,NO,NO-XX,North Sea,no,,,ENWA,,,https://en.wikipedia.org/wiki/Alvheim_FPSO,
+526583,ENWE,heliport,Edvard Grieg Helipad,58.8425,2.24722,,EU,NO,NO-XX,,no,,,ENWE,,,,
+526584,ENWG,heliport,Gudrun Helipad,58.845,1.74333,,EU,NO,NO-XX,,no,,,ENWG,,,,
+526585,ENWI,heliport,Ivar Aasen Helipad,58.92222,2.19778,,EU,NO,NO-XX,,no,,,ENWI,,,,
+526586,ENWK,heliport,Gina Krog Helipad,58.57139,1.69528,,EU,NO,NO-XX,North Sea,no,,,ENWK,,,,
+526587,ENWR,heliport,Randgrid Helipad,58.58333,1.73278,,EU,NO,NO-XX,North Sea,no,,,ENWR,,,,
+526589,ENWS,heliport,Eldfisk S Helipad,56.37361,3.26278,,EU,NO,NO-XX,North Sea,no,,,ENWS,,,,
+526591,ENWV,heliport,Valhall PH Helipad,56.28333,3.4,,EU,NO,NO-XX,North Sea,no,,,ENWV,,,,
+542033,ENWY,heliport,Yme Inspirer Heliport Offshore,57.4888,4.3212,197,EU,NO,NO-XX,Yme Inspirer,no,,,ENWY,INS,,,
+29287,ENXA,heliport,Ekofisk A Platform,56.520301818847656,3.2213900089263916,,EU,NO,NO-XX,,no,,,ENXA,,,,
+29288,ENXB,heliport,Eldfisk B Platform,56.41859817504883,3.216939926147461,,EU,NO,NO-XX,,no,,,ENXB,,,,
+29290,ENXD,heliport,Ekofisk D Platform,56.5625,3.08417010307312,,EU,NO,NO-XX,,no,,,ENXD,,,,
+29294,ENXH,heliport,Hod Platform,56.1758,3.45861,,EU,NO,NO-XX,,no,,,ENXH,,,,
+598383,ENXI,heliport,Valhall Flank North Helideck,56.323889,3.351111,141,EU,NO,NO-XX,North Sea,no,,,ENXI,,,,
+29295,ENXJ,heliport,Valhall Flank South Platform,56.226898193359375,3.4358301162719727,,EU,NO,NO-XX,,no,,,ENXJ,,,,
+29296,ENXK,heliport,Ekofisk K Platform,56.56529998779297,3.2047200202941895,,EU,NO,NO-XX,,no,,,ENXK,,,,
+29297,ENXL,heliport,Eldfisk A Platform,56.3760986328125,3.2644400596618652,,EU,NO,NO-XX,,no,,,ENXL,,,,
+29298,ENXM,heliport,Embla Platform,56.33250045776367,3.2469398975372314,,EU,NO,NO-XX,,no,,,ENXM,,,,
+29300,ENXO,heliport,Ringhorne Platform,59.266701,2.45,,EU,NO,NO-XX,,no,,,ENXO,,,,
+29303,ENXR,heliport,Tambar Platform,56.983299255371094,2.958329916000366,,EU,NO,NO-XX,,no,,,ENXR,,,,
+29305,ENXT,heliport,Tor Platform,56.64139938354492,3.3255600929260254,,EU,NO,NO-XX,,no,,,ENXT,,,,
+526579,ENXW,heliport,Grane Helipad,59.165,2.48667,,EU,NO,NO-XX,,no,,,ENXW,,,,
+29309,ENXZ,heliport,Sleipner B Platform,58.416698,1.71667,,EU,NO,NO-XX,,no,,,ENXZ,,,,
+2602,ENZV,large_airport,"Stavanger Airport, Sola",58.876701,5.63778,29,EU,NO,NO-11,Stavanger,yes,ENZV,SVG,ENZV,,http://www.avinor.no/en/airport/stavanger/,"https://en.wikipedia.org/wiki/Stavanger_Airport,_Sola","Sola Air Station, Stavanger lufthavn, Sola"
+599574,ESAN,heliport,Norra Alvsborgs County Hospital Heliport,58.319006,12.26819,312,EU,SE,SE-Q,Trollhättan,no,ESEN,,ESAN,NAL,,,
+2643,ESCF,medium_airport,Malmen Air Base,58.397666,15.522422,308,EU,SE,SE-E,Linköping,no,ESCF,,ESCF,,,https://en.wikipedia.org/wiki/Malmen_Airbase,
+2645,ESCM,small_airport,Ärna Air Base,59.897301,17.5886,68,EU,SE,SE-C,Uppsala,no,ESCM,,ESCM,,,https://en.wikipedia.org/wiki/%C3%84rna,
+2646,ESDF,medium_airport,Ronneby Airport,56.266701,15.265,191,EU,SE,SE-K,Ronneby,yes,ESDF,RNB,ESDF,,https://www.swedavia.com/ronneby/,https://en.wikipedia.org/wiki/Ronneby_Airport,
+599670,ESEB,heliport,Borås Hospital Heliport,57.724183,12.964318,597,EU,SE,SE-Q,Borås,no,ESEB,,ESEB,,,,
+599672,ESED,heliport,Sundsvalls County Hospital Heliport,62.407936,17.302258,312,EU,SE,SE-Y,Sundsvall,no,ESED,,ESED,,,,
+599673,ESEG,heliport,Vassara River Heliport,67.136563,20.633655,1160,EU,SE,SE-BD,Gällivare,no,ESEG,,ESEG,,,,
+599674,ESEK,heliport,Lake Luossajärvi Heliport,67.859903,20.207155,1550,EU,SE,SE-BD,Kiruna,no,ESEK,,ESEK,,,,
+599675,ESEL,heliport,US Linköping Hospital Helipad,58.401555,15.619415,257,EU,SE,SE-E,Linköping,no,ESEL,,ESEL,,,https://en.wikipedia.org/wiki/Link%C3%B6ping_University_Hospital,
+300955,ESEM,heliport,Lund Hospital Helipad,55.711762,13.198793,352,EU,SE,SE-M,Lund,no,ESEM,,ESEM,,,,
+599575,ESES,heliport,Sunderby Hospital Heliport,65.669523,21.935366,35,EU,SE,SE-BD,Luleå,no,ESES,,ESES,,,,
+599653,ESET,heliport,Torsby Hospital Heliport,60.136687,12.997441,335,EU,SE,SE-S,Torsby,no,ESET,,ESET,,,,
+599654,ESEU,heliport,Uddevalla Hospital Heliport,58.357325,11.928763,66,EU,SE,SE-Q,Uddevalla,no,ESEU,,ESEU,,,,
+599655,ESEV,heliport,Visby Hospital Heliport,57.649906,18.300889,26,EU,SE,SE-I,Visby,no,ESEV,,ESEV,,,,
+599656,ESEW,heliport,Västmanland's Hospital Heliport,59.615741,16.582017,103,EU,SE,SE-U,,no,ESEW,,ESEW,,,,
+599657,ESEY,heliport,Lycksele Hospital Heliport,64.585356,18.681019,742,EU,SE,SE-AC,Lycksele,no,ESEY,,ESEY,,,,
+29311,ESFA,small_airport,Hässleholm Bokeberg Airfield,56.134407,13.875647,105,EU,SE,SE-M,Hässleholm,no,ESFA,,ESFA,,http://www.hlmfk.se,https://sv.wikipedia.org/wiki/H%C3%A4ssleholms_flygplats,
+2647,ESFR,medium_airport,Råda Air Base,58.4981,13.0532,230,EU,SE,SE-Q,Råda,no,ESFR,,ESFR,,,https://sv.wikipedia.org/wiki/R%C3%A5da_flygbas,
+29317,ESFS,small_airport,Sandvik Airfield,57.064935,16.861854,30,EU,SE,SE-H,Sandvik,no,ESFS,,ESFS,,,,Öland
+29320,ESGA,small_airport,Backamo Airfield,58.1772,11.9735,415,EU,SE,SE-Q,Uddevalla,no,ESGA,,ESGA,,,https://sv.wikipedia.org/wiki/Backamo_flygf%C3%A4lt,
+29321,ESGC,small_airport,Ålleberg Airfield,58.134499,13.602097,,EU,SE,SE-Q,Ålleberg,no,ESGC,,ESGC,,,,
+29322,ESGD,small_airport,Bämmelshed Airfield,58.192146,13.998156,,EU,SE,SE-Q,Tidaholm,no,ESGD,,ESGD,,,,
+29323,ESGE,small_airport,Borås Airfield,57.695935,12.845002,588,EU,SE,SE-Q,Borås,no,ESGE,,ESGE,,http://www.borasflygplats.se,https://sv.wikipedia.org/wiki/Bor%C3%A5s_flygplats,Viared
+29324,ESGF,small_airport,Morup Airfield,56.968598,12.388047,36,EU,SE,SE-N,Falkenberg,no,ESGF,,ESGF,,,,
+2648,ESGG,large_airport,Göteborg Landvetter Airport,57.6628,12.2798,506,EU,SE,SE-Q,Göteborg,yes,ESGG,GOT,ESGG,,https://www.swedavia.com/landvetter/,https://en.wikipedia.org/wiki/G%C3%B6teborg_Landvetter_Airport,"Göteborg-Landvetter, Gothenburg"
+29325,ESGH,small_airport,Herrljunga Airfield,58.032376,13.108642,,EU,SE,SE-Q,Herrljunga,no,ESGH,,ESGH,,,,
+29326,ESGI,small_airport,Rödene Airfield,57.948888,12.575827,223,EU,SE,SE-Q,Alingsås,no,ESGI,,ESGI,,,,
+2649,ESGJ,medium_airport,Jönköping Airport,57.757598876953125,14.068699836730957,741,EU,SE,SE-F,Jönköping,yes,ESGJ,JKG,ESGJ,,http://www.lfv.se/templates/LFV_AirportStartPage____1672.aspx,https://en.wikipedia.org/wiki/J%C3%B6nk%C3%B6ping_Airport,
+2650,ESGK,small_airport,Falköping Airfield,58.1698,13.5878,785,EU,SE,SE-Q,Falköping,no,ESGK,,ESGK,,,https://en.wikipedia.org/wiki/Falk%C3%B6ping_Airport,
+2651,ESGL,small_airport,Lidköping-Hovby Airport,58.4655,13.1744,200,EU,SE,SE-Q,Lidköping,no,ESGL,LDK,ESGL,,http://www.lidkopingairport.com/,https://en.wikipedia.org/wiki/Lidk%C3%B6ping-Hovby_Airport,
+29327,ESGM,small_airport,Öresten Airfield,57.445301,12.649,,EU,SE,SE-Q,Öresten,no,ESGM,,ESGM,,,https://sv.wikipedia.org/wiki/%C3%96resten_flygf%C3%A4lt,Oreste Airport
+29904,ESGN,small_airport,Brännebrona Airfield,58.573374,13.611237,259,EU,SE,SE-Q,Götene,no,ESGN,,ESGN,,,,
+30522,ESGO,small_airport,Vårgårda Airfield,58.039306,12.785781,318,EU,SE,SE-Q,Vårgårda,no,ESGO,,ESGO,,,https://sv.wikipedia.org/wiki/V%C3%A5rg%C3%A5rda_flygplats,
+2652,ESGP,medium_airport,Säve Airport,57.7747,11.8704,59,EU,SE,SE-Q,Göteborg,no,ESGP,GSE,ESGP,,https://www.saveflygplats.com/,https://en.wikipedia.org/wiki/S%C3%A4ve_Airport,"Göteborg City Airport, Gothenburg City Airport"
+2653,ESGR,medium_airport,Skövde Airport,58.456402,13.9727,324,EU,SE,SE-Q,Skövde,no,ESGR,KVB,ESGR,,,https://en.wikipedia.org/wiki/Sk%C3%B6vde_Airport,
+29328,ESGS,small_airport,Näsinge Airfield,59.01676,11.341344,115,EU,SE,SE-Q,Strömstad,no,ESGS,,ESGS,,,,
+2654,ESGT,medium_airport,Trollhättan-Vänersborg Airport,58.31809997558594,12.345000267028809,137,EU,SE,SE-Q,Trollhättan,yes,ESGT,THN,ESGT,,,https://en.wikipedia.org/wiki/Trollh%C3%A4ttan-V%C3%A4nersborg_Airport,
+29329,ESGU,small_airport,Rörkärr Airfield,58.366493,11.773879,167,EU,SE,SE-Q,Uddevalla,no,ESGU,,ESGU,,,https://sv.wikipedia.org/wiki/R%C3%B6rk%C3%A4rr_flygf%C3%A4lt,
+29330,ESGV,small_airport,Varberg Getterön Airfield,57.125052,12.229157,5,EU,SE,SE-N,Varberg,no,ESGV,,ESGV,,,https://sv.wikipedia.org/wiki/Varbergs_flygplats,
+29331,ESGY,small_airport,Säffle Airfield,59.084479,12.94936,151,EU,SE,SE-S,Säffle,no,ESGY,,ESGY,,,https://sv.wikipedia.org/wiki/S%C3%A4ffle_flygplats,
+355418,ESHB,heliport,Sahlgrenska University East Hospital Helipad,57.72097,12.04779,134,EU,SE,SE-Q,Göteborg,no,ESHB,,ESHB,,,,"Gothenburg, SU Östra"
+599571,ESHC,heliport,Södersjukhuset Hospital Heliport,59.308529,18.054789,136,EU,SE,SE-AB,Stockholm,no,ESHC,,ESHC,,https://www.sodersjukhuset.se/,,
+600408,ESHD,heliport,Danderyds Hospital Heliport,59.391072,18.033473,5,EU,SE,SE-AB,Stockholm,no,ESHD,,ESHD,,,,
+600409,ESHG,heliport,Gamla Stan HLS,59.322763,18.066631,3,EU,SE,SE-AB,Stockholm,no,ESHG,,ESHG,,,,
+600412,ESHJ,heliport,Ryhov Hospital Heliport,57.764804,14.194543,346,EU,SE,SE-F,Jönköping,no,ESHJ,,ESHJ,,,,
+600413,ESHL,heliport,Huddinge Hospital Helipad,59.219829,17.934354,264,EU,SE,SE-AB,Flemingsberg,no,ESHL,,ESHL,,,,
+600414,ESHM,heliport,Kungälvs Hospital Heliport,57.877115,11.968177,36,EU,SE,SE-Q,Kungälv,no,ESHM,,ESHM,,,,
+2655,ESIA,small_airport,Karlsborg Air Base,58.513802,14.5071,308,EU,SE,SE-Q,Karlsborg,no,,,ESIA,,,https://sv.wikipedia.org/wiki/Karlsborgs_flygplats,
+2656,ESIB,medium_airport,Såtenäs Air Base,58.426399,12.7144,181,EU,SE,SE-Q,Såtenäs,no,,,ESIB,,,https://sv.wikipedia.org/wiki/Lidk%C3%B6ping-S%C3%A5ten%C3%A4s_flygplats,
+29332,ESKA,small_airport,Lunda Airfield,60.132801,18.1049,75,EU,SE,SE-C,Gimo,no,,,ESKA,,,https://en.wikipedia.org/wiki/Gimo_Air_Base,Gimo AB
+29333,ESKC,small_airport,Uppsala-Sundbro Airfield,59.922699,17.5368,,EU,SE,SE-C,,no,,,ESKC,,,,
+29334,ESKD,small_airport,Dala Järna Airfield,60.556099,14.3771,770,EU,SE,SE-W,Dala Järna,no,,,ESKD,,,,
+29335,ESKG,small_airport,Gryttjom Airfield,60.286999,17.4217,,EU,SE,SE-C,Gryttjom,no,,,ESKG,,,,
+29336,ESKH,small_airport,Ekshärad Airfield,60.1548,13.5286,,EU,SE,SE-S,Ekshärad,no,,,ESKH,,,,
+2658,ESKK,medium_airport,Karlskoga Airport,59.345901,14.4959,407,EU,SE,SE-T,Karlskoga,no,ESKK,KSK,ESKK,,https://karlskoga-airport.se/,https://en.wikipedia.org/wiki/Karlskoga_Airport,
+2659,ESKM,medium_airport,Mora Airport,60.957901,14.5114,634,EU,SE,SE-W,Mora,yes,ESKM,MXX,ESKM,,,https://en.wikipedia.org/wiki/Mora-Siljan_Airport,
+2660,ESKN,large_airport,Stockholm Skavsta Airport,58.789656,16.911479,140,EU,SE,SE-D,Nyköping,yes,ESKN,NYO,ESKN,,,https://en.wikipedia.org/wiki/Stockholm-Skavsta_Airport,
+29337,ESKO,small_airport,Munkfors Airfield,59.798801,13.4907,,EU,SE,SE-S,Munkfors,no,,,ESKO,,,,
+316498,ESKS,large_airport,Scandinavian Mountains Airport,61.16508,12.83352,1608,EU,SE,SE-W,Malung-Sälen,yes,ESKS,SCR,ESKS,,https://scandinavianmountains.se/en/home/,https://en.wikipedia.org/wiki/Scandinavian_Mountains_Airport,"Sälens Flygplats, Trysil, Sälen Trysil Airport, Sälen/Scandinavian Mountains Airport"
+29339,ESKT,small_airport,Tierp Airfield,60.350351,17.418652,129,EU,SE,SE-C,Tierp,no,,,ESKT,,https://nufk.com/,https://sv.wikipedia.org/wiki/Tierps_flygbas,ESKT
+29340,ESKU,small_airport,Sunne Airfield,59.860199,13.1129,,EU,SE,SE-S,,no,,,ESKU,,,https://sv.wikipedia.org/wiki/Sunne-Holmby_flygplats,
+2661,ESKV,small_airport,Arvika Airfield,59.6759,12.6394,237,EU,SE,SE-S,Arvika,no,,,ESKV,,https://www.arvikaflygklubb.se,https://sv.wikipedia.org/wiki/Arvika_flygplats,
+29342,ESMB,small_airport,Borglanda Airfield,56.862999,16.656099,115,EU,SE,SE-H,Borglanda,no,,,ESMB,,http://www.borglanda.se,,Öland
+29343,ESMC,small_airport,Ränneslätt Airfield,57.670601,14.943,720,EU,SE,SE-F,Eksjö,no,,,ESMC,,http://norrasmalandsfk.se,https://sv.wikipedia.org/wiki/Eksj%C3%B6-R%C3%A4nnesl%C3%A4tt_flygf%C3%A4lt,
+29344,ESME,small_airport,Eslöv Airfield,55.848923,13.329935,296,EU,SE,SE-M,Eslöv,no,ESME,,ESME,,https://eslovsflygplats.se/information-for-piloter/,http://sv.wikipedia.org/wiki/Esl%C3%B6vs_flygplats,
+29345,ESMF,small_airport,Fagerhult Airfield,56.387901,13.4706,378,EU,SE,SE-M,Fagerhult,no,,,ESMF,,,,
+2663,ESMG,small_airport,Feringe Airfield,56.950298,13.9217,538,EU,SE,SE-G,Ljungby,no,,,ESMG,,http://www.feringefk.se/,https://sv.wikipedia.org/wiki/Ljungby-Feringe_flygplats,
+29346,ESMH,small_airport,Höganäs Airfield,56.184799,12.5761,21,EU,SE,SE-M,Höganäs,no,,,ESMH,,,,
+29347,ESMI,small_airport,Sjöbo Sövde Airfield,55.598202,13.6747,118,EU,SE,SE-M,Sjöbo,no,,,ESMI,,http://www.sjoboflyg.se/om-oss/esmi-flygplats/,,
+29348,ESMJ,small_airport,Kågeröd Simmelsberga Airfield,55.994701,13.0509,276,EU,SE,SE-M,Kågeröd,no,,,ESMJ,,,,
+2664,ESMK,medium_airport,Kristianstad Airport,55.9217,14.0855,76,EU,SE,SE-M,Kristianstad,no,ESMK,KID,ESMK,,https://kidairport.com,https://en.wikipedia.org/wiki/Kristianstad_Airport,
+2665,ESML,small_airport,Landskrona Enoch Thulins Airfield,55.946124,12.870001,194,EU,SE,SE-M,Härslöv,no,ESML,,ESML,,http://landskronaflygklubb.se,https://de.wikipedia.org/wiki/Flugplatz_Landskrona,JLD
+2666,ESMO,small_airport,Oskarshamn Airport,57.350498,16.497999,96,EU,SE,SE-H,Oskarshamn,no,ESMO,OSK,ESMO,,,https://en.wikipedia.org/wiki/Oskarshamn_Airport,
+2667,ESMP,small_airport,Anderstorp Airfield,57.264198,13.5994,507,EU,SE,SE-F,Anderstorp,no,,,ESMP,,https://www.srwanderstorp.se/en/anderstorp-airfield/,,
+2668,ESMQ,medium_airport,Kalmar Airport,56.685501,16.2876,17,EU,SE,SE-H,Kalmar,yes,ESMQ,KLR,ESMQ,,,https://en.wikipedia.org/wiki/Kalmar_Airport,
+2669,ESMS,large_airport,Malmö Sturup Airport,55.535564,13.376327,236,EU,SE,SE-M,Malmö,yes,ESMS,MMX,ESMS,,http://www.swedavia.com/malmo/,https://en.wikipedia.org/wiki/Malm%C3%B6_Airport,
+2670,ESMT,medium_airport,Halmstad Airport,56.69110107421875,12.820199966430664,101,EU,SE,SE-N,Halmstad,yes,ESMT,HAD,ESMT,,,https://en.wikipedia.org/wiki/Halmstad_Airport,
+29350,ESMU,small_airport,Möckeln Airfield,56.572514,14.16885,480,EU,SE,SE-G,Älmhult,no,ESMU,,ESMU,,,https://en.wikipedia.org/wiki/M%C3%B6ckeln_Airport,
+2671,ESMV,small_airport,Hagshult Air Base,57.292194,14.136792,556,EU,SE,SE-F,,no,ESMV,,ESMV,,http://www.flygklubb.se/medlem/index.cfm?klubb=001&user=999&password=demo,https://sv.wikipedia.org/wiki/Hagshult_flygbas,
+2672,ESMX,medium_airport,Växjö Kronoberg Airport,56.929100036621094,14.727999687194824,610,EU,SE,SE-G,Växjö,yes,ESMX,VXO,ESMX,,,https://en.wikipedia.org/wiki/V%C3%A4xj%C3%B6_Airport,
+29352,ESMY,small_airport,Smålandsstenar Smålanda Airfield,57.168598,13.4402,540,EU,SE,SE-F,Smålandsstenar,no,ESMY,,ESMY,,,,
+29353,ESMZ,small_airport,Ölanda Airfield,57.328236,17.050524,27,EU,SE,SE-H,Ölanda,no,ESMZ,,ESMZ,,http://www.ölanda.se/,,Öland
+2673,ESNA,small_airport,Hallviken Airfield,63.7383,15.4583,1119,EU,SE,SE-Z,Hallviken,no,ESNA,,ESNA,,,https://sv.wikipedia.org/wiki/Hallvikens_flygf%C3%A4lt,
+29354,ESNB,small_airport,Sollefteå/Långsele Airfield,63.1712,16.985201,423,EU,SE,SE-Y,Långsele,no,ESNB,,ESNB,,https://www.facebook.com/sollefteaflygklubb/,,
+2674,ESNC,small_airport,Hedlanda Airfield,62.410631,13.745699,1460,EU,SE,SE-Z,Hede,no,,,ESNC,,https://www.ivc-media.com/hedlanda/index.htm,http://sv.wikipedia.org/wiki/Hedlanda_flygplats,
+2675,ESND,small_airport,Sveg Airport,62.047798,14.4229,1178,EU,SE,SE-Z,Sveg,yes,ESND,EVG,ESND,,https://www.herjedalen.se/airport/,https://en.wikipedia.org/wiki/Sveg_Airport,
+29355,ESNE,small_airport,Överkalix Airfield,66.529093,22.356319,,EU,SE,SE-BD,Överkalix,no,,,ESNE,,,https://sv.wikipedia.org/wiki/%C3%96verkalix-Naishedens_flygf%C3%A4lt,Ylikainuu
+2676,ESNG,medium_airport,Gällivare Airport,67.13240051269531,20.814599990844727,1027,EU,SE,SE-BD,Gällivare,yes,ESNG,GEV,ESNG,,,https://en.wikipedia.org/wiki/G%C3%A4llivare_Airport,
+2678,ESNJ,small_airport,Jokkmokk Airfield,66.496201,20.1472,904,EU,SE,SE-BD,,no,,,ESNJ,,,https://sv.wikipedia.org/wiki/Jokkmokks_flygbas,
+2679,ESNK,medium_airport,Kramfors-Sollefteå Höga Kusten Airport,63.048599,17.7689,34,EU,SE,SE-Y,Nyland,yes,ESNK,KRF,ESNK,,,https://en.wikipedia.org/wiki/Kramfors_Airport,
+2680,ESNL,medium_airport,Lycksele Airport,64.548302,18.7162,705,EU,SE,SE-AC,Lycksele,yes,ESNL,LYC,ESNL,,https://www.lyckseleairport.se,https://en.wikipedia.org/wiki/Lycksele_Airport,
+2681,ESNM,small_airport,Optand Airfield,63.128601,14.8028,1236,EU,SE,SE-Z,,no,ESNM,,ESNM,,https://flygklubben.se/fpc-optands-flygfalt/,https://sv.wikipedia.org/wiki/%C3%96stersund-Optand_flygf%C3%A4lt,
+2682,ESNN,medium_airport,Sundsvall-Härnösand Airport,62.528099060058594,17.443899154663086,16,EU,SE,SE-Y,Sundsvall/ Härnösand,yes,ESNN,SDL,ESNN,,,https://en.wikipedia.org/wiki/Sundsvall-H%C3%A4rn%C3%B6sand_Airport,
+2683,ESNO,medium_airport,Örnsköldsvik Airport,63.40829849243164,18.989999771118164,354,EU,SE,SE-Y,Örnsköldsvik,yes,ESNO,OER,ESNO,,,https://en.wikipedia.org/wiki/%C3%96rnsk%C3%B6ldsvik_Airport,
+2684,ESNP,small_airport,Piteå Airfield,65.3983,21.260799,43,EU,SE,SE-BD,Piteå,no,ESNP,,ESNP,,https://pfk.pitea-flygklubb.se/,,
+2685,ESNQ,large_airport,Kiruna Airport,67.821999,20.3368,1508,EU,SE,SE-BD,Kiruna,yes,ESNQ,KRN,ESNQ,,https://www.swedavia.com/kiruna/,https://en.wikipedia.org/wiki/Kiruna_Airport,
+2686,ESNR,small_airport,Orsa Airfield,61.189999,14.7126,683,EU,SE,SE-W,,no,ESNR,,ESNR,,,https://sv.wikipedia.org/wiki/Orsa-Tallheds_flygf%C3%A4lt,
+2687,ESNS,medium_airport,Skellefteå Airport,64.62480163574219,21.076900482177734,157,EU,SE,SE-AC,Skellefteå,yes,ESNS,SFT,ESNS,,,https://en.wikipedia.org/wiki/Skellefte%C3%A5_Airport,
+2689,ESNU,large_airport,Umeå Airport,63.791801,20.282801,24,EU,SE,SE-AC,Umeå,yes,ESNU,UME,ESNU,,https://www.swedavia.com/umea/,https://en.wikipedia.org/wiki/Ume%C3%A5_Airport,
+2690,ESNV,medium_airport,Vilhelmina South Lapland Airport,64.579102,16.833599,1140,EU,SE,SE-AC,Vilhelmina,yes,ESNV,VHM,ESNV,,,https://en.wikipedia.org/wiki/Vilhelmina_Airport,
+2691,ESNX,medium_airport,Arvidsjaur Airport,65.59030151367188,19.28190040588379,1245,EU,SE,SE-BD,Arvidsjaur,yes,ESNX,AJR,ESNX,,,https://en.wikipedia.org/wiki/Arvidsjaur_Airport,
+2692,ESNY,medium_airport,Söderhamn Airport,61.261501,17.0991,88,EU,SE,SE-X,Söderhamn,no,ESNY,SOO,ESNY,,http://www.flygstaden.se/flygf-ltet,https://en.wikipedia.org/wiki/S%C3%B6derhamn_Airport,
+29358,ESNZ,medium_airport,Åre Östersund Airport,63.193546,14.504168,1233,EU,SE,SE-Z,Östersund,yes,ESNZ,OSD,ESNZ,,https://www.swedavia.com/ostersund/,https://en.wikipedia.org/wiki/%C3%85re_%C3%96stersund_Airport,"F4 Frösön Air Base, ESPC, Östersund–Frösön Airport"
+2693,ESOE,medium_airport,Örebro Airport,59.22370147705078,15.038000106811523,188,EU,SE,SE-T,Örebro,yes,ESOE,ORB,ESOE,,,https://en.wikipedia.org/wiki/%C3%96rebro_Airport,
+2694,ESOH,small_airport,Hagfors Airport,60.0201,13.5789,474,EU,SE,SE-S,Råda,yes,ESOH,HFS,ESOH,,,https://en.wikipedia.org/wiki/Hagfors_Airport,
+2695,ESOK,medium_airport,Karlstad Airport,59.444698,13.3374,352,EU,SE,SE-S,Karlstad,yes,ESOK,KSD,ESOK,,https://www.ksdarprt.se/,https://en.wikipedia.org/wiki/Karlstad_Airport,
+29359,ESOL,small_airport,Lemstanas Airfield,60.586597,16.586566,210,EU,SE,SE-X,Storvik,no,,,ESOL,,http://flygklubbenstorvik.se/wp/,https://sv.wikipedia.org/wiki/Storvik-Lemstan%C3%A4s_flygf%C3%A4lt,
+2696,ESOW,large_airport,Stockholm Västerås Airport,59.589401,16.6336,21,EU,SE,SE-U,Stockholm / Västerås,yes,ESOW,VST,ESOW,,,https://en.wikipedia.org/wiki/Stockholm-V%C3%A4ster%C3%A5s_Airport,
+2697,ESPA,large_airport,Luleå Airport,65.5438,22.122,65,EU,SE,SE-BD,Luleå,yes,ESPA,LLA,ESPA,,https://www.swedavia.com/lulea/,https://en.wikipedia.org/wiki/Lule%C3%A5_Airport,Kallax Air Base
+2699,ESPE,small_airport,Vidsel Air Base,65.875298,20.1499,597,EU,SE,SE-BD,Vidsel,no,,,ESPE,,,https://en.wikipedia.org/wiki/Vidsel_Air_Base,
+2700,ESQO,small_airport,Arboga Airfield,59.3866,15.9241,33,EU,SE,SE-U,,no,ESQO,,ESQO,,https://klubbhus.flygsport.se/arboga-flygklubb/flygplatsen-esqo,https://en.wikipedia.org/wiki/Arboga_Airfield,
+29362,ESQP,heliport,Berga Heliport,59.070202,18.117001,,EU,SE,SE-AB,Berga Naval Base,no,,,ESQP,,,https://sv.wikipedia.org/wiki/Berga_helikopterflygplats,
+2701,ESSA,large_airport,Stockholm-Arlanda Airport,59.64849,17.928829,137,EU,SE,SE-AB,Stockholm,yes,ESSA,ARN,ESSA,,http://www.swedavia.se/arlanda/,https://en.wikipedia.org/wiki/Stockholm-Arlanda_Airport,
+2702,ESSB,medium_airport,Stockholm-Bromma Airport,59.354401,17.9417,47,EU,SE,SE-AB,Stockholm,yes,ESSB,BMA,ESSB,,,https://en.wikipedia.org/wiki/Stockholm-Bromma_Airport,
+29363,ESSC,small_airport,Ekeby Airfield,59.3839,16.4419,,EU,SE,SE-D,Eskilstuna,no,,,ESSC,,,https://sv.wikipedia.org/wiki/Ekeby_flygf%C3%A4lt,
+2703,ESSD,medium_airport,Dala Airport,60.422001,15.5152,503,EU,SE,SE-W,Borlange,yes,ESSD,BLE,ESSD,,https://www.dalaflyget.se/,https://en.wikipedia.org/wiki/Borl%C3%A4nge_Airport,
+29364,ESSE,small_airport,Skå-Edeby Airfield,59.3451,17.740499,20,EU,SE,SE-AB,Stockholm,no,,,ESSE,,,https://sv.wikipedia.org/wiki/Sk%C3%A5-Edeby_flygf%C3%A4lt,
+2704,ESSF,small_airport,Hultsfred Airport,57.525799,15.8233,366,EU,SE,SE-H,Hultsfred,no,ESSF,HLF,ESSF,,https://www.hultsfredairport.se,https://en.wikipedia.org/wiki/Hultsfred_Airport,Hultsfred-Vimmerby
+29365,ESSG,small_airport,Ludvika Airfield,60.088299,15.0964,894,EU,SE,SE-W,Ludvika,no,ESSG,,ESSG,,https://ludvikaflyg.se/Flygplatsen/,,
+29366,ESSH,small_airport,Laxå Airfield,58.978699,14.6662,,EU,SE,SE-T,Laxå,no,,,ESSH,,,https://sv.wikipedia.org/wiki/Lax%C3%A5_flygf%C3%A4lt,
+29367,ESSI,small_airport,Visingsö Airfield,58.0984,14.4026,,EU,SE,SE-F,Visingsö,no,,,ESSI,,,,
+2705,ESSK,closed,Gävle Sandviken Airport,60.5933,16.951401,224,EU,SE,SE-X,Gävle / Sandviken,no,,,,,,https://en.wikipedia.org/wiki/G%C3%A4vle-Sandviken_Airport,"GVX, ESSK"
+2706,ESSL,large_airport,Linköping City Airport,58.404909,15.684499,172,EU,SE,SE-E,Linköping,yes,ESSL,LPI,ESSL,,http://www.linkopingsflygplats.se/,https://en.wikipedia.org/wiki/Link%C3%B6ping_SAAB_Airport,
+29368,ESSM,small_airport,Brattforshede Airfield,59.608398,13.9123,,EU,SE,SE-S,Lindfors,no,,,ESSM,,,,
+30191,ESSN,small_airport,Norrtälje Airfield,59.732592,18.695215,39,EU,SE,SE-AB,Norrtälje,no,,,ESSN,,https://rfk.nu,https://en.wikipedia.org/wiki/Mellingeholm_Airport,Mellingeholm
+2707,ESSP,medium_airport,Norrköping Airport,58.586299896240234,16.250600814819336,32,EU,SE,SE-E,Norrköping,yes,ESSP,NRK,ESSP,,,https://en.wikipedia.org/wiki/Norrk%C3%B6ping_Airport,Kungsangen
+2708,ESST,medium_airport,Torsby Airport,60.1576,12.9913,393,EU,SE,SE-S,Torsby,yes,ESST,TYF,ESST,,http://www.torsbyflygplats.se,https://en.wikipedia.org/wiki/Torsby_Airport,
+2709,ESSU,medium_airport,Eskilstuna Airport,59.351101,16.708401,139,EU,SE,SE-D,Eskilstuna,no,ESSU,EKT,ESSU,,https://www.eskilstunaflygplats.se/,https://en.wikipedia.org/wiki/Eskilstuna_Airport,
+2710,ESSV,large_airport,Visby Airport,57.6628,18.346201,164,EU,SE,SE-I,Visby,yes,ESSV,VBY,ESSV,,https://www.swedavia.com/visby/,https://en.wikipedia.org/wiki/Visby_Airport,
+29369,ESSW,small_airport,Västervik Airport,57.779999,16.5236,118,EU,SE,SE-H,Västervik,no,ESSW,VVK,ESSW,,http://www.essw.se,https://sv.wikipedia.org/wiki/V%C3%A4sterviks_flygplats,"Vastervik, essw, Västervik"
+29370,ESSX,small_airport,Johannisberg Airfield,59.575802,16.503201,33,EU,SE,SE-U,Västerås,no,,,ESSX,,,https://sv.wikipedia.org/wiki/V%C3%A4ster%C3%A5s/Johannisbergs_flygf%C3%A4lt,
+29371,ESSZ,small_airport,Vängsö Airfield,59.101101,17.2111,46,EU,SE,SE-D,Vängsö,no,,,ESSZ,,https://www.osfk.se/,,
+2711,ESTA,medium_airport,Ängelholm-Helsingborg Airport,56.29610061645508,12.847100257873535,68,EU,SE,SE-M,Ängelholm,yes,ESTA,AGH,ESTA,,http://www.lfv.se/templates/LFV_AirportStartPage____4777.aspx,https://en.wikipedia.org/wiki/%C3%84ngelholm-Helsingborg_Airport,"ESDB, Ängelholm Air Base"
+29869,ESTF,small_airport,Fjällbacka Anra Airfield,58.630009,11.314459,10,EU,SE,SE-Q,Fjällbacka,no,,,ESTF,,,,
+2712,ESTL,medium_airport,Ljungbyhed Airfield,56.082802,13.2125,140,EU,SE,SE-M,Ljungbyhed,no,,,ESTL,,,https://sv.wikipedia.org/wiki/Ljungbyheds_flygplats,
+30525,ESTT,small_airport,Vellinge Airfield,55.391202,13.022103,12,EU,SE,SE-M,Trelleborg,no,,,ESTT,,http://www.estt.se/front/,https://en.wikipedia.org/wiki/Vellinge_Airport,Vellinge/Söderslätt Airfield
+29374,ESUB,small_airport,Arbrå Airfield,61.513425,16.37247,381,EU,SE,SE-X,Arbrå,no,ESUB,,ESUB,,https://www.facebook.com/p/Arbrå-Flygklubb-100064337065413/,,
+2713,ESUD,medium_airport,Storuman Airport,64.960899,17.6966,915,EU,SE,SE-AC,Storuman,no,ESUD,SQO,ESUD,,,https://en.wikipedia.org/wiki/Storuman_Airport,
+29375,ESUE,small_airport,Idre Airport,61.869701,12.6894,1480,EU,SE,SE-W,Idre,no,ESUE,IDB,ESUE,,https://www.idrefjallensairport.se/,https://en.wikipedia.org/wiki/Idre_Airport,
+29377,ESUG,small_airport,Gargnäs Airfield,65.304033,17.975175,974,EU,SE,SE-AC,Gargnäs,no,ESUG,,ESUG,,,,
+29378,ESUH,small_airport,Myran Airfield,62.632734,17.982576,271,EU,SE,SE-Y,Härnösand,no,ESUH,,ESUH,,https://www.harnosandsflygklubb.com,,
+30129,ESUI,small_airport,Mellansel Airfield,63.391806,18.319471,310,EU,SE,SE-Y,Mellansel,no,ESUI,,ESUI,,https://www.mellanselsfk.se,,
+29379,ESUJ,small_airport,Tälje Airfield,62.5653,15.8347,446,EU,SE,SE-Y,Ånge,no,ESUJ,,ESUJ,,http://www.angeflygklubb.se,,
+2714,ESUK,small_airport,Kalixfors Airfield,67.764801,20.2572,1549,EU,SE,SE-BD,Kiruna,no,ESUK,,ESUK,,,https://sv.wikipedia.org/wiki/Kalixfors_flygbas,
+29380,ESUL,small_airport,Ljusdal Airfield,61.817399,16.003655,500,EU,SE,SE-X,Ljusdal,no,ESUL,,ESUL,,,,
+29381,ESUM,small_airport,Mohed Airfield,61.291199,16.8463,200,EU,SE,SE-X,Mohed,no,ESUM,,ESUM,,,https://sv.wikipedia.org/wiki/S%C3%B6derhamn-Mohed_flygf%C3%A4lt,
+29909,ESUO,small_airport,Graftavallen Airfield,63.037398,14.001261,1640,EU,SE,SE-Z,Graftavallen,no,ESUO,,ESUO,,,,
+2715,ESUP,small_airport,Pajala Airport,67.244569,23.074894,542,EU,SE,SE-BD,Pajala,yes,ESUP,PJA,ESUP,,https://www.pajala.se/pajala-airport/,https://en.wikipedia.org/wiki/Pajala_Airport,
+29382,ESUR,small_airport,Ramsele Airfield,63.490299,16.4834,587,EU,SE,SE-Y,Sollefteå,no,ESUR,,ESUR,,,,
+29383,ESUS,small_airport,Åsele Airfield,64.155938,17.285045,,EU,SE,SE-AC,Åsele,no,ESUS,,ESUS,,,,
+2716,ESUT,small_airport,Hemavan Airport,65.806099,15.0828,1503,EU,SE,SE-AC,Hemavan,yes,ESUT,HMV,ESUT,,,https://en.wikipedia.org/wiki/Hemavan_Airport,
+29384,ESUV,small_airport,Älvsbyn Airfield,65.64544,21.06164,248,EU,SE,SE-BD,Älvsbyn,no,ESUV,,ESUV,,https://alvsbyflygklubb.se,https://sv.wikipedia.org/wiki/%C3%84lvsbyn-H%C3%B6gheden_flygf%C3%A4lt,Alvsby
+29385,ESUY,small_airport,Edsby Airfield,61.386732,15.833166,512,EU,SE,SE-X,Edsbyn,no,ESUY,,ESUY,,https://www.facebook.com/EdsbynsFlygklubb,,Edsby Flygplats
+29386,ESVA,small_airport,Avesta Airfield,60.181497,16.11994,315,EU,SE,SE-W,Avesta,no,ESVA,,ESVA,,,,
+29739,ESVB,small_airport,Bunge Airfield,57.850466,19.034224,69,EU,SE,SE-I,Bunge,no,ESVB,,ESVB,,,https://en.wikipedia.org/wiki/Bunge_Airbase,Bunge Flygfält
+29387,ESVG,small_airport,Gagnef Airfield,60.551701,15.0816,574,EU,SE,SE-W,Djurås,no,ESVG,,ESVG,,,,
+29388,ESVH,small_airport,Hällefors Airfield,59.867401,14.4239,643,EU,SE,SE-T,Hällefors,no,ESVH,,ESVH,,,https://sv.wikipedia.org/wiki/H%C3%A4llefors_flygf%C3%A4lt,
+29389,ESVK,small_airport,Katrineholm Airfield,59.017988,16.221775,148,EU,SE,SE-D,Katrineholm,no,ESVK,,ESVK,,,,
+29390,ESVM,small_airport,Skinnlanda Airfield,60.658798,13.7266,,EU,SE,SE-W,Malung,no,ESVM,,ESVM,,,,
+29391,ESVQ,small_airport,Köping/Gålby Airfield,59.528083,15.970064,23,EU,SE,SE-U,Köping,no,ESVQ,,ESVQ,,,https://sv.wikipedia.org/wiki/K%C3%B6ping/G%C3%A5lby_flygf%C3%A4lt,
+29392,ESVS,small_airport,Siljansnäs Air Park,60.785099,14.8272,611,EU,SE,SE-W,Siljansnäs,no,ESVS,,ESVS,,http://www.siljansnasfk.com,http://sv.wikipedia.org/wiki/Siljan_airpark,
+316406,FI-0001,small_airport,Pistohiekan Glider Field,61.567659,28.01329,,EU,FI,FI-04,Hirvensalo,no,,,,,,,
+316474,FI-0002,small_airport,Ummeljoki KW Ultralight Airfield,60.75732,26.734313,135,EU,FI,FI-09,Myllykoski,no,,,,,http://www.ummeljoki.com/index.php?p=1_9_Ummeljoki-KW,,
+317427,FI-0003,small_airport,Nummijärvi Airfield,62.308695,22.518812,558,EU,FI,FI-03,Nummijärvi,no,,,,,,,
+317995,FI-0004,small_airport,Ähtäri Airfield,62.513442,24.068282,,EU,FI,FI-03,Ähtäri,no,,,,,,,
+324292,FI-0005,small_airport,Mänttä - Sassi Airfield,62.028,24.664,,EU,FI,FI-11,Mänttä,no,,,,,http://sassiin.fi/,,
+345032,FI-0006,small_airport,Taivalkoski,65.34774,28.34182,,EU,FI,FI-14,,no,,,,,,,
+346791,FI-0007,small_airport,Parkano Airfield,62.01534,23.05801,,EU,FI,FI-11,,no,,,,,,,
+347090,FI-0008,small_airport,Soini Airfield,62.861405,24.165115,,EU,FI,FI-03,,no,,,,,,,
+347255,FI-0009,closed,Hangasjärvi Airstrip,66.75258,28.71291,,EU,FI,FI-10,,no,,,,,,,
+353459,FI-0010,closed,Sitikkala Airstrip,60.934393,26.235523,,EU,FI,FI-09,,no,,,,,,,
+429721,FI-0011,closed,Katajanokka Airport,60.164123,24.975121,0,EU,FI,FI-18,Helsinki,no,,,,,,https://en.wikipedia.org/wiki/Katajanokka_Airport,
+506248,FI-0012,small_airport,Leivonmäki Airstrip,61.89421,26.18803,,EU,FI,FI-08,,no,,,,,https://www.pitkavuorenliitajat.fi/,,
+517073,FI-0013,small_airport,Hermunen Private Airstrip,61.04778,27.2256,,EU,FI,FI-02,,no,,,,,,,
+518880,FI-0014,small_airport,Turenki Private Airstrip,60.946,24.66863,,EU,FI,FI-06,,no,,,,,,,
+519388,FI-0015,small_airport,Rekikoski Airfield,61.20674,22.88885,,EU,FI,FI-17,,no,,,,,,,
+569635,FI-0016,heliport,Ulko-Tammio Helipad,60.349325,27.453726,,EU,FI,FI-09,Hamina,no,,,,,,,
+569888,FI-0017,heliport,Santio Border Crossing Station Helipad,60.455114,27.723057,,EU,FI,FI-09,Virolahti,no,,,,,,,
+2306,FI-0018,closed,Helsinki Malmi Airport,60.254601,25.042801,57,EU,FI,FI-18,Helsinki,no,,,,,,https://en.wikipedia.org/wiki/Helsinki-Malmi_Airport,"EFHF, EFHF, HEM"
+2348,FI-0019,closed,Teisko Airfield,61.7733,24.027,515,EU,FI,FI-11,Tampere,no,,,,,,,"EFTS, EFTS"
+27250,FI-0020,closed,Haapajärvi Airport,63.7122,25.395,351,EU,FI,FI-14,Haapajärvi,no,,,,,,,"EFHJ, EFHJ"
+29100,FI-0021,closed,Martiniiskonpalo Airfield,68.660301,25.7029,,EU,FI,FI-10,,no,,,,,,,EFMP
+29933,FI-0022,closed,Haapamäki Airfield,62.255204,24.349478,531,EU,FI,FI-08,Haapamäki,no,,,,,,,"EFHI, EFHI"
+30308,FI-0023,closed,Pyhäselkä Airfield,62.464699,30.035299,322,EU,FI,FI-13,Joensuu,no,,,,,,,"EFPH, EFPH"
+30430,FI-0024,closed,Sonkajärvi-Jyrkkä Airfield,63.819401,27.7694,600,EU,FI,FI-15,Sonkajärvi,no,,,,,,https://fi.wikipedia.org/wiki/fi:Jyrk%C3%A4n%20lentokentt%C3%A4?uselang=en,"EFSJ, EFSJ"
+611645,FI-0025,heliport,Åland Central Hospital Heliport,60.114719,19.932905,52,EU,FI,FI-01,Mariehamn,no,EFMH,,,,,,Ahvenanmaan keskussairaala
+600411,HSHI,heliport,Kristianstad Central Hospital Heliport,56.029304,14.171853,7,EU,SE,SE-M,Kristianstad,no,ESHI,,HSHI,,,,
+314970,IS-0001,closed,Suðureyri Airport,66.1318,-23.544,92,EU,IS,IS-4,Suðureyri,no,,,,,,,"SUY, BISU"
+343522,IS-0002,heliport,Hrauneyjarfoss Heliport,64.20043,-19.25403,1241,EU,IS,IS-8,Hella,no,,,,,,,
+356245,IS-0003,small_airport,Skaftafell Airport,63.99948,-16.94116,249,EU,IS,IS-8,Öræfi,no,BISL,,BISL,,,,
+356246,IS-0004,small_airport,Kárastaða Airport,64.57267,-21.89826,81,EU,IS,IS-3,Borgarnes,no,,,,BI03,,,
+513707,IS-0005,small_airport,Heiði - Fisfélag,64.111441,-21.706037,450,EU,IS,IS-1,Reykjavík,no,,,,BI43,https://fisflug.is,,
+520708,IS-0006,closed,RAF Kaldadarnes,63.928657,-21.168423,,EU,IS,IS-8,,no,,,,,,https://en.m.wikipedia.org/wiki/RAF_Kaldadarnes,
+523904,IS-0007,closed,Patterson Field,63.958584,-22.539807,,EU,IS,IS-2,,no,,,,,https://reykjanesgeopark.is/destination/patterson-airstrip/,,
+30715,IS-0008,closed,Einholtsmelar Airport,64.24533,-20.299587,289,EU,IS,IS-8,Einholtsmelar,no,,,,,,,BIEH
+30718,IS-0009,closed,Geysir Airport,64.306592,-20.277114,350,EU,IS,IS-8,Geysir,no,,,,,,,"BIGE, BIGE"
+30727,IS-0010,closed,Hrauneyjarfoss Airport,64.204759,-19.264756,1200,EU,IS,IS-8,Hrauneyjarfoss,no,,,,,,,"BIHX, BIHX"
+30737,IS-0011,closed,Melanes Airport,65.525829,-22.409813,148,EU,IS,IS-4,Melanes,no,,,,,,,BIMN
+42246,IS-0012,closed,Sauðanes Airport,66.251859,-15.273914,15,EU,IS,IS-6,Þórshöfn,no,,,,,,https://en.wikipedia.org/wiki/%C3%9E%C3%B3rsh%C3%B6fn_Airport,"THO, Thorshofn, BITH"
+308409,IS-0013,closed,Tálknafjörður Airport,65.676037,-24.006114,115,EU,IS,IS-4,Tálknafjörður,no,,,,,,,"BITF, BITF"
+600786,IS-0014,small_airport,Möðrudalur,65.384167,-15.904444,1475,EU,IS,IS-7,,no,,,,BI55,,,
+601841,IS-0015,small_airport,Geitamelur Airfield,63.828479,-20.17622,,EU,IS,IS-8,,no,,,,,,,
+602622,IS-0016,small_airport,Sauðárflugvöllur,64.842222,-16.036389,2200,EU,IS,IS-U-A,Sauðár,no,BISA,,,,,,
+604251,IS-0017,closed,Seyðisfjörður Airport,65.291666,-13.850477,,EU,IS,IS-7,Seyðisfjörður,no,,,,,,,"BISJ, SEJ"
+41541,NO-0001,small_airport,Haga Airfield,60.020748,11.382085,489,EU,NO,NO-32,Nes,no,,,,,,http://no.wikipedia.org/wiki/Haga_flyplass,
+41542,NO-0002,small_airport,Maarud,60.181304931640625,11.564483642578125,430,EU,NO,NO-34,,no,,,,,,http://no.wikipedia.org/wiki/Maarud_flyplass,
+41543,NO-0003,seaplane_base,Kilen Seaplane Base,59.89238,10.59803,,EU,NO,NO-32,Fornebu,no,,,,,http://www.kilensjoflyklubb.no/,,
+43129,NO-0004,closed,Gressholmen Seaplane Base,59.883888244628906,10.716667175292969,,EU,NO,NO-03,Oslo,no,,,,,,https://en.wikipedia.org/wiki/Gressholmen_Airport,
+43130,NO-0005,closed,Lindøye Seaplane Base,59.890960693359375,10.718278884887695,,EU,NO,NO-03,Oslo,no,,,,,,https://en.wikipedia.org/wiki/Lind%C3%B8ya,
+43131,NO-0006,closed,Stavanger Airport Forus,58.89440155,5.69944000244,,EU,NO,NO-11,Stavanger,no,,,,,,"https://en.wikipedia.org/wiki/Stavanger_Airport,_Forus","Stavanger lufthavn, Forus"
+44320,NO-0007,small_airport,Vermundsjøen Ice Runway,60.696209,12.38142,700,EU,NO,NO-34,,no,,,,,,,"winter only, frozen lake"
+44871,NO-0008,small_airport,Salangen Airfield Elvenes,68.871052,17.983614,27,EU,NO,NO-55,Salangen,no,,,ENLV,,,"https://en.wikipedia.org/wiki/Salangen_Airport,_Elvenes",
+44872,NO-0009,small_airport,Grong/Bjørgan Airfield,64.395309,12.34108,550,EU,NO,NO-50,Grong,no,,,,,,,
+44874,NO-0010,small_airport,Graundalen,64.0169448852539,12.682222366333008,1562,EU,NO,NO-50,Snåsa,no,,,,,,,
+44875,NO-0011,small_airport,Henning (Nedre Langli),63.93138885498047,11.59000015258789,316,EU,NO,NO-50,Steinkjer,no,,,,,,,
+44876,NO-0012,closed,Frosta Airfield,63.574158,10.719438,50,EU,NO,NO-50,Frosta,no,,,,,,,
+44877,NO-0013,small_airport,Agdenes Airfield Breivika,63.628887,9.72749996,260,EU,NO,NO-50,Agdenes,no,,,,,,,
+44878,NO-0014,small_airport,Meråker Airfield Øian,63.370834,11.8125,1010,EU,NO,NO-50,Meråker,no,ENMO,,ENMO,,,,
+44879,NO-0015,small_airport,Ler Airfield,63.197383880615234,10.290842056274414,150,EU,NO,NO-50,Melhus,no,,,,,,,
+44880,NO-0016,small_airport,Fiske Airfield,63.012447357177734,9.046683311462402,132,EU,NO,NO-15,Surnadal,no,,,,,,,
+44881,NO-0017,small_airport,Gravvold Airfield,63.054722,8.714167,150,EU,NO,NO-15,Surnadal,no,,,,,,,
+44882,NO-0018,small_airport,Gossen Airfield,62.834999084472656,6.829999923706055,46,EU,NO,NO-15,Aukra,no,,,,,,,
+44887,NO-0019,small_airport,Bjorli Airfield,62.234754,8.245797,1915,EU,NO,NO-34,Lesja,no,,,ENLB,,,"https://no.wikipedia.org/wiki/Lesja_flyplass,_Bjorli",
+44888,NO-0020,small_airport,Wadahl,61.49944305419922,9.798333168029785,3150,EU,NO,NO-34,Sør-Fron,no,,,,,,,
+44889,NO-0021,small_airport,Atna,61.725799560546875,10.84220027923584,1170,EU,NO,NO-34,Stor-Elvdal,no,,,,,,,
+44890,NO-0022,small_airport,Sølenstua Airfield,61.836666107177734,11.726666450500488,1900,EU,NO,NO-34,Rendalen,no,,,,,,,
+44891,NO-0023,small_airport,Rena Airfield Landsørkje,61.186216,11.374443,828,EU,NO,NO-34,Åmot,no,,,ENRE,,,,
+44892,NO-0024,small_airport,Mesnali Airfield,61.083875,10.684208,1831,EU,NO,NO-34,Ringsaker,no,,,,,,,
+44893,NO-0025,small_airport,Husodden Airfield,60.74833297729492,10.239999771118164,440,EU,NO,NO-34,Søndre Land,no,,,,,,,
+44894,NO-0026,small_airport,Evje Airfield,58.60472106933594,7.8125,602,EU,NO,NO-42,Evje og Hornnes,no,,,,,,,
+44895,NO-0027,small_airport,Torsnes Airfield,59.195728,11.063568,15,EU,NO,NO-31,Borge,no,,,,,,,Fredrikstad
+44896,NO-0028,closed,Vestby Airfield,59.620556,10.701111,300,EU,NO,NO-32,Vestby,no,,,,,,,
+46461,NO-0029,small_airport,Gjølstad Airfield,60.2666666667,12.020833333299999,495,EU,NO,NO-34,Kongsvinger,no,,,,,,,
+46502,NO-0030,small_airport,Ose Airfield,58.93967,7.692545,673,EU,NO,NO-42,Bygland,no,,,,,,,ENBY
+301829,NO-0031,small_airport,Feiring Airfield,60.512294,11.188105,440,EU,NO,NO-32,Feiring,no,,,,,,,
+308241,NO-0032,small_airport,Bøverbru Airfield,60.637222,10.677222,1348,EU,NO,NO-34,,no,,,ENBB,,,http://no.wikipedia.org/wiki/Bøverbru_lufthavn,
+308253,NO-0033,closed,Lillehammer Mjøsisen Ice Runway,61.095,10.44,400,EU,NO,NO-34,Lillehammer,no,,,,,,,"Vingnesvika, Mjøsa, Mjøsisen"
+314041,NO-0034,closed,"Longyearbyen Airport, Adventdalen",78.202486,15.8237,20,EU,NO,NO-21,Longyearbyen,no,,,,,,,Old Svalbard Airport
+315190,NO-0035,closed,Old Båtsfjord Airport,70.5996,29.6581,130,EU,NO,NO-56,Båtsfjord,no,,,,,,https://en.wikipedia.org/wiki/B%C3%A5tsfjord_Airport_(1973%E2%80%931999),
+316410,NO-0036,small_airport,Ljørdalen Flyplass,61.3561484,12.7570594,,EU,NO,NO-34,,no,,,,,,,
+316518,NO-0037,heliport,"Sandnessjøen Heliport, Hospital",66.01786,12.615999,86,EU,NO,NO-18,Sandnessjøen,no,,,ENSJ,,,,
+316639,NO-0038,small_airport,Masjok Airstrip,70.264611,28.153839,,EU,NO,NO-56,Masjok,no,,,,,,,Maskjok
+317759,NO-0039,small_airport,Huseby Airstrip,59.26724,10.810754,125,EU,NO,NO-31,Fredrikstad,no,,,,,,https://no.wikipedia.org/wiki/Huseby_flyplass,
+317760,NO-0040,small_airport,Veum Airstrip,59.260035,10.92897,75,EU,NO,NO-31,Fredrikstad,no,,,,,,https://no.wikipedia.org/wiki/Veum_flyplass,
+317761,NO-0041,small_airport,Spydeberg Airstrip,59.664309,11.120753,500,EU,NO,NO-31,Spydeberg,no,,,,,,https://no.wikipedia.org/wiki/Spydeberg_flyplass,
+318070,NO-0042,small_airport,Rompene Airfield,60.928665,5.160522,138,EU,NO,NO-46,Dalsøyra,no,,,,,http://www.hardangermikrofly.com/gulen.html,,
+318071,NO-0043,closed,Ripel Airstrip,59.937908,5.990483,157,EU,NO,NO-46,Dimmelsvik,no,,,,,,,
+318217,NO-0044,heliport,Haukeland Universitetssykehus Heliport,60.373145,5.358187,,EU,NO,NO-46,Bergen,no,,,ENBX,,,,
+318218,NO-0045,heliport,Østfold Hospital Heliport,59.318877,11.023754,213,EU,NO,NO-31,Kalnes,no,,,,,https://www.sykehuset-ostfold.no/,,
+318219,NO-0046,closed,Kjøllefjord Airport,70.940661,27.348868,324,EU,NO,NO-56,Kjøllefjord,no,,,,,,https://en.wikipedia.org/wiki/Kj%C3%B8llefjord_Airport,
+319094,NO-0047,heliport,"Bykle Heliport, Hovden",59.52691,7.368471,,EU,NO,NO-42,Bykle,no,,,,,,,
+319100,NO-0048,heliport,Stangnes Heliport,68.779639,16.595484,9,EU,NO,NO-55,Harstad,no,,,ENHR,,,,Stággogeahči
+319102,NO-0049,heliport,Harstad Hospital Heliport,68.795716,16.525347,202,EU,NO,NO-55,Harstad,no,,,,,,,
+319106,NO-0050,heliport,"Kinsarvik Heliport, Husemoen",60.361583,6.740877,,EU,NO,NO-46,Kinsarvik,no,,,,,,,
+319107,NO-0051,heliport,"Kristiansand Heliport, Hospital",58.164124,7.981816,,EU,NO,NO-42,Kristiansand,no,,,,,,,
+319108,NO-0052,heliport,"Kristiansund Heliport, Hospital",63.107631,7.723485,,EU,NO,NO-15,Kristiansund,no,,,,,,,
+319111,NO-0053,heliport,"Molde Heliport, Hospital",62.737088,7.135475,,EU,NO,NO-15,Molde,no,,,,,,,
+319133,NO-0054,small_airport,Stryn Airstrip,61.910104,6.755442,,EU,NO,NO-46,Stryn,no,,,,,,,
+319148,NO-0055,heliport,Suldal Heliport,59.483614,6.272332,39,EU,NO,NO-11,Suldal,no,,,ENSC,,,,
+319149,NO-0056,heliport,Stryn Heliport,61.899094,6.619118,,EU,NO,NO-46,Stryn,no,,,ENLG,,,,
+319150,NO-0057,heliport,"Tønsberg Heliport, Hospital",59.273235,10.41618,130,EU,NO,NO-39,Tønsberg,no,,,ENTH,,,,
+319151,NO-0058,heliport,Northern Norway University Hospital Heliport,69.683925,18.984699,120,EU,NO,NO-56,Tromsø,no,,,ENTU,,,"https://en.wikipedia.org/wiki/Troms%C3%B8_Heliport,_University_Hospital",
+319355,NO-0059,small_airport,Setermoen Airstrip,68.856128,18.350973,271,EU,NO,NO-55,Setermoen,no,,,,,,,
+319356,NO-0060,small_airport,Overhalla Airstrip,64.528154,11.989258,,EU,NO,NO-50,Overhalla,no,,,,,,,
+319357,NO-0061,small_airport,Eidsberg Airstrip,59.535537,11.243937,252,EU,NO,NO-31,Eidsberg,no,,,,,,,
+319358,NO-0062,small_airport,Trøgstad Airfield,59.68386,11.295353,,EU,NO,NO-31,Indre Østfold,no,,,,,,,
+320232,NO-0063,small_airport,Gjerstad Gård Airstrip,60.2574,11.7511,,EU,NO,NO-34,Skarnes,no,,,,,http://www.xn--gjerstadgrd-58a.no/,,
+320943,NO-0064,small_airport,Svenningdal Airstrip,65.442929,13.407617,,EU,NO,NO-18,,no,,,,,,,
+320989,NO-0065,heliport,Haakonsvern Heliport,60.332448,5.232265,,EU,NO,NO-46,Bergen,no,,,,,,,
+322518,NO-0066,heliport,Kårstø Heliport,59.279738,5.527145,,EU,NO,NO-11,Kårstø,no,,,,,,,
+322796,NO-0067,closed,Herdla Airport,60.578382,4.960047,,EU,NO,NO-46,Bergen,no,,,,,,https://en.wikipedia.org/wiki/Herdla_Airport,
+322797,NO-0068,seaplane_base,"Bergen Seaplane Base, Sandviken",60.408154,5.319931,,EU,NO,NO-46,Bergen,no,,,,,,"https://en.wikipedia.org/wiki/Bergen_Airport,_Sandviken",
+322798,NO-0069,heliport,"Bergen Heliport, Sandviken",60.409302,5.317071,,EU,NO,NO-46,Bergen,no,,,,,,"https://en.wikipedia.org/wiki/Bergen_Airport,_Sandviken",
+322981,NO-0070,small_airport,Gulli Airstrip,60.133915,11.453247,500,EU,NO,NO-32,Nes,no,,,,,,https://no.wikipedia.org/wiki/Gulli_flyplass,
+325185,NO-0071,closed,Hurdal Airstrip,60.361748,11.091508,1125,EU,NO,NO-32,Hurdal,no,,,,,,,
+329238,NO-0072,heliport,Airlift Ljosland,58.7899624,7.3558677,,EU,NO,NO-42,Ljosland,no,,,,,,,
+326391,NO-0073,small_airport,Ballangen Airfield,68.33635,16.830884,30,EU,NO,NO-18,Ballangen,no,,,,,,,
+332095,NO-0074,small_airport,Villmobakken Airstrip,70.212163,19.623508,,EU,NO,NO-55,Vanna Island,no,,,,,,,
+328685,NO-0075,closed,Gamvik Airport,71.078925,28.225927,79,EU,NO,NO-56,Gamvik,no,,,,,,https://en.wikipedia.org/wiki/Gamvik_Airport,Slettnes
+329250,NO-0076,heliport,Djupvik Heliport,68.451455,17.532497,,EU,NO,NO-18,Narvik,no,,,,,,,
+332157,NO-0077,small_airport,Gairasmoen Airstrip,69.958841,24.963589,236,EU,NO,NO-56,Porsanger,no,,,,,,,
+332210,NO-0078,small_airport,Maggi Beach Airstrip,69.457328,25.460852,417,EU,NO,NO-56,,no,,,,,,,
+332211,NO-0079,small_airport,Veslemoen Airstrip,70.290018,24.110275,734,EU,NO,NO-56,Hammerfest,no,,,,,,,
+332212,NO-0080,small_airport,Ravnastua Airstrip,69.527306,24.95613,1091,EU,NO,NO-56,Karasjok,no,,,,,,,Gárdin
+332374,NO-0081,heliport,Tana Bru Heliport,70.200968,28.192003,,EU,NO,NO-56,,no,,,,,,,
+332946,NO-0082,small_airport,Skogn Airstrip,63.695596,11.226196,226,EU,NO,NO-50,Skogn,no,,,,,,,
+332947,NO-0083,small_airport,Skarva Airfield,63.845275,11.344714,,EU,NO,NO-50,,no,,,,,,,
+333671,NO-0084,small_airport,Åsegardmoen Airfield,68.790262,16.447434,325,EU,NO,NO-55,Harstad,no,,,,,,,
+334040,NO-0085,small_airport,Lier Airfield,59.884192,10.280081,397,EU,NO,NO-33,Sylling,no,,,,,,,
+336495,NO-0086,small_airport,Askestad Airstrip,59.74945,10.353466,515,EU,NO,NO-32,,no,,,,,,,
+336883,NO-0087,heliport,Hovland Hovedgaard Heliport,60.262379,5.244887,46,EU,NO,NO-46,Hjellestad,no,,,,,,,
+337058,NO-0088,heliport,National Police Heliport,59.803891,10.840657,499,EU,NO,NO-32,Oslo,no,,,ENTX,,https://egnos.gsc-europa.eu/documents/norwegian-national-police-air-support-unit-entx,,Politiets nasjonale beredskapssenter
+337924,NO-0089,heliport,Hegglandsdalen Flyplass,60.21776,5.52723,,EU,NO,NO-46,,no,,,,,,,
+344033,NO-0090,small_airport,Løten Forest Airstrip,60.81586,11.40666,,EU,NO,NO-34,,no,,,,,,,
+344170,NO-0091,small_airport,Hjerkinn flyplass,62.19536,9.63733,,EU,NO,NO-34,,no,,,,,,https://no.wikipedia.org/wiki/Hjerkinn_flyplass,Hjerkinnsholen
+345031,NO-0092,small_airport,Skitnerød flyplass,58.98093,9.84491,3,EU,NO,NO-39,,no,,,,,,,
+345600,NO-0093,small_airport,Ruteig Airstrip,59.47519,10.19461,302,EU,NO,NO-39,,no,,,,,,,
+346206,NO-0094,small_airport,Blestergrende Airstrip,62.079959,9.060599,,EU,NO,NO-34,,no,,,,,,,
+346268,NO-0095,small_airport,Nord-Herøy Island Airstrip,65.98784,12.30965,,EU,NO,NO-18,,no,,,,,,,
+346542,NO-0096,seaplane_base,"Sola Sjø, Sømmevågen",58.89914,5.63323,,EU,NO,NO-11,,no,,,,,,,
+346800,NO-0097,small_airport,Haslemoen Flyplass,60.653396,11.910337,575,EU,NO,NO-34,Våler,no,,,,,,https://en.wikipedia.org/wiki/Haslemoen_Airstrip,
+348264,NO-0098,closed,Ålesund Sørneset Seaplane Base,62.46868,6.2264,,EU,NO,NO-15,Ålesund,no,,,,,,"https://en.wikipedia.org/wiki/%C3%85lesund_Airport,_S%C3%B8rneset",
+28117,NO-0099,closed,"Oslo, Fornebu Airport",59.895802,10.6172,56,EU,NO,NO-32,Oslo,no,,,,,,https://en.wikipedia.org/wiki/Oslo_Airport%2C_Fornebu,"ENFB, FBU"
+352332,NO-0100,small_airport,Storsjøen Ice,60.40975,11.620789,433,EU,NO,NO-34,Nord-Odal,no,,,,,https://www.facebook.com/groups/608370225975537,,"winter, ice"
+575529,NO-0101,small_airport,Stadsbygd Airfield,63.526099,10.034609,288,EU,NO,NO-50,Stadsbygd,no,,,,,,,
+510124,NO-0102,seaplane_base,Notodden sjøflyplass - Heddalsvatnet,59.55941,9.22422,52,EU,NO,NO-40,Notodden,no,,,,,http://www.notodden-flyplass.no/,,
+510126,NO-0103,seaplane_base,Bykle sjøflyplass - Hovden,59.52733,7.358815,2307,EU,NO,NO-42,,no,,,,,,"https://no.wikipedia.org/wiki/Bykle_sj%C3%B8flyplass,_Hovden",
+510127,NO-0104,seaplane_base,Vuottašjávri sjøflyplass,69.348978,24.019642,1093,EU,NO,NO-56,Kautokeino,no,,,,,,,
+510128,NO-0105,seaplane_base,Fagernes flyplass - Strandefjorden,60.98326,9.23538,1164,EU,NO,NO-34,Fagernes,no,,,,,,"https://no.wikipedia.org/wiki/Fagernes_flyplass,_Strandefjorden",
+512170,NO-0106,heliport,Borgund heliport,61.05802,7.81709,,EU,NO,NO-46,"Lo, Borgund",no,,,,,,,
+512889,NO-0107,heliport,Gjøvik heliport,60.803812,10.679162,,EU,NO,NO-34,,no,,,,,,,
+515318,NO-0108,heliport,LHL Gardermoen Hospital Heliport,60.16511,11.16508,675,EU,NO,NO-32,Jessheim,no,,,,,,,
+533173,NO-0109,small_airport,Frosta Airstrip,63.61335,10.76058,,EU,NO,NO-50,,no,,,,,,,
+29259,NO-0110,closed,Frigg QP Platform,59.8782997131,2.06500005722,,EU,NO,NO-XX,,no,,,,,,,"ENFR, ENFR"
+29266,NO-0111,closed,Narvik Framnes Airport,68.436897,17.3867,95,EU,NO,NO-18,Narvik,no,,,,,https://avinor.no/en/airport/narvik-airport/,https://en.wikipedia.org/wiki/Narvik_Airport%2C_Framnes,"Narvik lufthavn, Framnes, ENNK, NVK"
+29276,NO-0112,closed,Huldra Platform,60.855301,2.64861,,EU,NO,NO-XX,,no,,,,,,,"ENQU, Removed"
+29285,NO-0113,closed,Veslefrikk B FPU,60.7822,2.89611,,EU,NO,NO-XX,,no,,,,,,,"ENVF, Removed"
+29286,NO-0114,closed,Valhall A Platform,56.278099,3.39278,,EU,NO,NO-XX,,no,,,,,,,"ENVH, Removed"
+29289,NO-0115,closed,Cod Platform,57.068901,2.43333,,EU,NO,NO-XX,,no,,,,,,,ENXC
+29291,NO-0116,closed,Edda Platform,56.464199,3.10306,,EU,NO,NO-XX,,no,,,,,,,"ENXE, Removed"
+29292,NO-0117,closed,Albuskjell F Platform,56.619999,3.0525,,EU,NO,NO-XX,,no,,,,,,,"ENXF, Removed"
+29293,NO-0118,closed,Gyda Platform,56.904202,3.08361,,EU,NO,NO-XX,,no,,,,,,,"ENXG, Removed"
+29299,NO-0119,closed,Jotun A FPSO,59.4506,2.36528,,EU,NO,NO-XX,Block 25/8 - Jotun field,no,,,,,,,"ENXN, Removed, 202007XX, Refurbished, Relocated"
+29301,NO-0120,closed,Petrojarl Varg FPSO,58.0783,1.91,,EU,NO,NO-XX,,no,,,,,,,"ENXP, Removed"
+29302,NO-0121,closed,Frigg DP2 Platform,59.8856010437,2.07083010674,,EU,NO,NO-XX,,no,,,,,,,"ENXQ, ENXQ"
+29304,NO-0122,closed,Albuskjell A Platform,56.6422,2.93861,,EU,NO,NO-XX,,no,,,,,,,"ENXS, Removed"
+29306,NO-0123,closed,Jotun B Platform,59.4506,2.36528,,EU,NO,NO-XX,,no,,,,,,,"ENXU, Removed"
+29307,NO-0124,closed,Varg Platform,58.077202,1.88889,,EU,NO,NO-XX,,no,,,,,,,"ENXV, Removed"
+29308,NO-0125,closed,POLARIS FIR,57.6236,2.84722,,EU,NO,NO-XX,,no,,,,,,,"ENOR, ENXX"
+30517,NO-0126,closed,Værøy STOLport,67.68920135498,12.680000305176,36,EU,NO,NO-18,Værøy,no,,,,,,https://en.wikipedia.org/wiki/V%C3%A6r%C3%B8y_Heliport,"ENVY, ENVY"
+42222,NO-0127,closed,Svea Airport,77.896944,16.725,32,EU,NO,NO-21,Sveagruva,no,,,,,,https://en.wikipedia.org/wiki/Svea_Airport,ENSA
+597398,NO-0128,heliport,Jotun FPSO,59.241167,2.3945,,EU,NO,NO-XX,Block 25/11 - Balder field,no,,,,ENXN,,,"ENXN, Oil&Gas"
+598385,NO-0129,closed,Petrojarl Knarr Helideck,61.781944,2.831944,116,EU,NO,NO-XX,Norwegian Sea,no,,,,,https://alterainfra.com/vessels/petrojarl-knarr,,ENQP
+613577,NO-0130,small_airport,Torød Airstrip,59.183346,10.405103,190,EU,NO,NO-39,Torød,no,,,,,,,
+42718,SE-0001,small_airport,Trosa Troslanda airfield,58.898617,17.498474,26,EU,SE,SE-D,,no,,,,,http://www.trosaflygklubb.se/,,
+42719,SE-0002,small_airport,Stegeborg,58.433696,16.606826,7,EU,SE,SE-E,,no,ESVE,,ESVE,,https://web.archive.org/web/20080906220902/http://www.stegeborg.se:80/flygfalt.html,,
+42720,SE-0003,small_airport,Bollnäs,61.356201171875,16.328800201416016,270,EU,SE,SE-X,Bollnäs,no,,,,,http://www.bollnasflygklubb.se/flygf%C3%A4ltsinformation2,,
+46509,SE-0004,small_airport,Norberg,60.107157287899994,15.950399637199999,,EU,SE,SE-W,,no,,,,,,,
+299971,SE-0005,small_airport,Åre / Molanda,63.3283291729,13.425722122199998,1047,EU,SE,SE-Z,,no,,,,,,,
+300948,SE-0006,small_airport,Alvesta Smålanda Airfield,56.925822,14.542294,450,EU,SE,SE-G,Alvesta,no,,,,,http://www.smalanda.se/,,
+301001,SE-0007,small_airport,Staffanstorp Bjällerup Field,55.658778,13.264961,,EU,SE,SE-M,Staffanstorp,no,,,,,,,
+314590,SE-0008,small_airport,Kattleberg Airfield,57.978928,12.143033,,EU,SE,SE-Q,Älvängen,no,,,,,,,
+315918,SE-0009,small_airport,Långtora Airfield,59.747445,17.145188,15,EU,SE,SE-U,Enköping,no,ESVL,,ESVL,,,https://sv.wikipedia.org/wiki/L%C3%A5ngtora_flygf%C3%A4lt,
+316386,SE-0010,small_airport,Vallentuna flygfält,59.541786,18.038661,43,EU,SE,SE-AB,,no,,,,,,,
+316407,SE-0011,seaplane_base,Täby Sjöflygklubb,59.448046,18.136212,,EU,SE,SE-AB,,no,,,,,http://www.tsk.nu,,
+316456,SE-0012,heliport,Kvikkjokk Heliport,66.9418987,17.7391567,,EU,SE,SE-BD,,no,,,,,,,
+316457,SE-0013,small_airport,Majfält-Ovansjö,62.235628,17.384825,108,EU,SE,SE-Y,,no,,,,,https://www.facebook.com/SundsvallsFlygklubb/,,Majfält
+316462,SE-0014,small_airport,Ålåsen Airfield,63.865698,14.608111,,EU,SE,SE-Z,Ålåsen,no,,,,,,,
+316483,SE-0015,small_airport,Orrlanda Flygfält,63.0928328,14.4414464,,EU,SE,SE-Z,,no,,,,,,,
+355045,SE-0016,small_airport,Nyholm Airstrip,64.86937,20.44866,,EU,SE,SE-AC,,no,,,,,,,
+316544,SE-0017,small_airport,Frostlanda Airfield,64.482053,14.104497,,EU,SE,SE-Z,Gäddede,no,,,,,,,Frostlanda
+316849,SE-0018,small_airport,Frölunda Airfield,59.456951,17.707942,49,EU,SE,SE-AB,,no,,,,,,,
+319198,SE-0019,heliport,Karolinska University Hospital Heliport,59.351101,18.035163,,EU,SE,SE-AB,Solna,no,ESHK,,ESHK,,,,
+320294,SE-0020,small_airport,Bänkås Hoppfält,62.389086,17.452807,,EU,SE,SE-Y,Sundsvall,no,,,,,,,Sundsvalls Fallskärmsklubb
+320296,SE-0021,small_airport,Finnskoga/Backa Airfield,60.553495,13.102787,,EU,SE,SE-S,Backa,no,,,,,,,
+320848,SE-0022,small_airport,Vassunda Private Airfield,59.721673,17.719996,13,EU,SE,SE-U,Vassunda,no,,,,,,,
+320916,SE-0023,small_airport,Baggböle Airstrip,62.1908112,17.2688212,,EU,SE,SE-Y,,no,,,,,,,
+320917,SE-0024,small_airport,Älvdalens flygklubb,61.213966,14.043191,718,EU,SE,SE-W,Älvdalen,no,,,,,http://www.alvdalsflyg.se,,
+320942,SE-0025,small_airport,Flykälen Airfield,63.867146,15.03912,,EU,SE,SE-Z,Flykälen,no,,,,,,,
+320951,SE-0026,small_airport,Finspångs flygfält,58.73342,15.603996,164,EU,SE,SE-E,,no,,,,,http://gliding.se,,Linköpings Segelflygklubb
+322241,SE-0027,small_airport,Flygebyns hoppövningsfält,58.6033945,14.4544131,,EU,SE,SE-Q,,no,,,,,,,
+323060,SE-0028,small_airport,Charlottenberg Airstrip,59.8942235,12.2722539,,EU,SE,SE-S,Charlottenberg,no,,,,,,,
+323061,SE-0029,small_airport,Dorotea Airfield,64.265398,16.490822,,EU,SE,SE-AC,Dorotea,no,,,,,,,
+323062,SE-0030,small_airport,Finlanda Airfield,63.911887,16.322891,,EU,SE,SE-Z,Rossön,no,,,,,,,
+323121,SE-0031,small_airport,Kolåsens flygfält,63.764233,12.909206,,EU,SE,SE-Z,Kolåsen,no,,,,,,,
+323298,SE-0032,small_airport,Porjus flygfält,66.963289,19.833215,1281,EU,SE,SE-BD,Porjus,no,,,,,,,
+323345,SE-0033,closed,Vindeln Flygfält,64.2676824,19.6187966,,EU,SE,SE-AC,,no,,,,,,,
+323351,SE-0034,closed,Malå flygfält,65.2133586,18.6844303,,EU,SE,SE-AC,Malå,no,,,,,,,
+323412,SE-0035,small_airport,Överlanda Airfield,62.958041,18.047853,,EU,SE,SE-Y,Överlanda,no,,,,,,,
+323633,SE-0036,closed,Suddesjaur,65.913351,19.1643,1130,EU,SE,SE-BD,Suddesjaur,no,,,,,,,
+323638,SE-0037,closed,Storberg,65.4881278,18.9268684,,EU,SE,SE-BD,Storberg,no,,,,,,,
+323647,SE-0038,closed,Stalons flygfält,64.950554,15.826759,,EU,SE,SE-AC,Stalon,no,,,,,,,
+323669,SE-0039,small_airport,Tjautjasjaure Airstrip,67.3275684,20.7439752,,EU,SE,SE-BD,Tjautjas,no,,,,,,,
+323670,SE-0040,small_airport,Kokhedsfältet Airstrip,66.1504889,21.0352497,,EU,SE,SE-BD,,no,,,,,,,
+323741,SE-0041,closed,Satter Airstrip,66.88023,21.91066,,EU,SE,SE-BD,Satter,no,,,,,,,
+323800,SE-0042,small_airport,Pålsträsket Airstrip,65.639347,21.231589,,EU,SE,SE-BD,Pålsträsk,no,,,,,,,
+323801,SE-0043,closed,Junosuando,67.4211943,22.3986822,,EU,SE,SE-BD,,no,,,,,,,
+323849,SE-0044,small_airport,Vuollerim Airstrip,66.4344129,20.6340556,,EU,SE,SE-BD,Vuollerim,no,,,,,,,
+324583,SE-0045,small_airport,Sala flygfält,59.895125,16.630146,170,EU,SE,SE-U,Sala,no,,,,,,,
+324727,SE-0046,small_airport,Gimo gräsfält,60.177022,18.194143,46,EU,SE,SE-C,Gimo,no,,,,,,,
+325119,SE-0047,small_airport,Åviken Fly Camp,63.212778,18.749167,43,EU,SE,SE-Y,Örnsköldsvik,no,,,ESNF,,https://www.aviken.se/,,
+325550,SE-0048,small_airport,Duvhed flygfält UL,57.443448,12.164868,20,EU,SE,SE-N,,no,,,,,,,
+327325,SE-0049,small_airport,Timmele Airfield,57.872988,13.430448,,EU,SE,SE-Q,Timmele,no,,,,,,,
+328612,SE-0050,heliport,Myttinge Heliport,59.394406,18.4707801,,EU,SE,SE-AB,,no,,,,,,,
+328677,SE-0051,small_airport,Degerfors Grenlanda Airfield,59.102878,14.300332,375,EU,SE,SE-T,Degerfors,no,,,,,,,
+328694,SE-0052,small_airport,Bergs Airstrip,62.7788937,14.4059394,,EU,SE,SE-Z,Berg,no,,,,,,,
+329158,SE-0053,heliport,Esrange Heliport,67.8920296,21.0855448,,EU,SE,SE-BD,,no,,,,,,,
+329832,SE-0054,heliport,Ritsem Heliport,67.7169666,17.4794345,,EU,SE,SE-BD,,no,,,,,,,
+331586,SE-0055,small_airport,Hornlanda,57.866397,15.84486,345,EU,SE,SE-E,,no,,,,,http://www.hornlanda.se,,
+331895,SE-0056,small_airport,Stöde / Prästbordet flygfält,62.408119,16.531705,200,EU,SE,SE-Y,Sundsvall,no,,,,,http://www.sundsvallssegelflygklubb.se/,,
+332639,SE-0057,small_airport,Lindholmen flygfält,59.58588,18.161001,75,EU,SE,SE-AB,Lindholmen,no,,,,,,,
+334104,SE-0058,small_airport,Kronobergshed Airfield,56.974778,14.566527,,EU,SE,SE-G,,no,,,,,https://kronobergshedsflyg.se,,
+334370,SE-0059,small_airport,Ödestugu Glider Field,57.60187,14.28645,,EU,SE,SE-F,,no,,,,,http://jsfk.com/,,
+337293,SE-0060,small_airport,Kvarnhem Flygfält,55.80065,13.6221,,EU,SE,SE-M,,no,,,,,,,
+349720,SE-0061,small_airport,Åkersberga Airfield,59.520106,18.239751,26,EU,SE,SE-AB,Åkersberga,no,,,,,,,
+345458,SE-0062,small_airport,Hellby Säteri Private Airstrip,59.71731,16.62933,,EU,SE,SE-U,,no,,,,,,,
+345459,SE-0063,small_airport,Hedemora Flygfält,60.239545,15.98397,,EU,SE,SE-W,,no,,,,,,,
+345620,SE-0064,small_airport,Nyby Private Airstrip,59.87213,16.41971,,EU,SE,SE-U,Nyby,no,,,,,,,
+346055,SE-0065,small_airport,Stockholm - Hova,59.674664,17.77854,,EU,SE,SE-AB,,no,,,,,,,
+346203,SE-0066,small_airport,Motala flygklubb,58.49494,15.1024,338,EU,SE,SE-E,Skärstad,no,,,,,,,
+346204,SE-0067,small_airport,Örnlanda Airstrip,60.32916,15.78226,,EU,SE,SE-W,,no,,,,,,,
+346837,SE-0068,small_airport,Pirttivuopio ice runway,67.867556,19.220967,,EU,SE,SE-BD,,no,,,,,,,
+347229,SE-0069,small_airport,Skeppsdal Airstrip,59.49633,18.42299,13,EU,SE,SE-AB,,no,,,,,,,
+347230,SE-0070,small_airport,Sticksjö Private Airstrip,59.31151,15.47868,,EU,SE,SE-T,,no,,,,,,,
+347699,SE-0071,small_airport,Bergby Airstrip,59.76502,18.62201,,EU,SE,SE-AB,Bergby (Norrtälje),no,,,,,,,
+348871,SE-0072,small_airport,Bleckåsen Airstrip,63.387264,13.760569,,EU,SE,SE-Z,,no,,,,,,,
+348974,SE-0073,small_airport,Väster Private Airstrip,55.52905,12.92175,,EU,SE,SE-M,Malmö,no,,,,,,,
+349442,SE-0074,small_airport,Muskö Airstrip,59.00512,18.11521,,EU,SE,SE-AB,Muskö,no,,,,,,,
+29338,SE-0075,closed,Strängnäs Air Base,59.3138,17.1091,115,EU,SE,SE-D,Strängnäs,no,,,,,https://web.archive.org/web/20190911041112/http://www.bunkertours.se/flygvapnet/?wppa-occur=1&wppa-cover=0&wppa-album=10,https://en.wikipedia.org/wiki/Bas_60#List_of_Bas_60_air_bases,"old_ESKS, Anl 175"
+355140,SE-0076,small_airport,Ragglanda Airfield,57.86829,14.338317,481,EU,SE,SE-F,Huskvarna,no,,,,,,,
+355141,SE-0077,closed,Slageryd Airfield,57.312966,14.954281,830,EU,SE,SE-F,Vetlanda,no,,,,,,,
+355356,SE-0078,heliport,Göviken Heliport,63.19274,14.63098,967,EU,SE,SE-Z,831 52 Östersund,no,,,,,,,
+355358,SE-0079,heliport,Babcock Scandinavian Air Ambulance AB,63.19142,14.63069,971,EU,SE,SE-Z,831 52 Östersund,no,,,,,,,
+430566,SE-0080,small_airport,Tallåsen Airstrip,62.87396,17.35913,,EU,SE,SE-Y,,no,,,,,,,
+520544,SE-0081,heliport,Tärnaby Heliport,65.71402,15.21674,,EU,SE,SE-AC,,no,,,,,,,
+530877,SE-0082,small_airport,Lagan Private Airstrip,56.5174,12.97121,,EU,SE,SE-N,Lagan,no,,,,,,,
+558469,SE-0083,small_airport,Ekeryd - Ekelanda private airstrip,56.596257,13.490785,,EU,SE,SE-G,Ekelanda,no,,,,,,,
+561962,SE-0084,small_airport,Rotnäset Airstrip,64.45328,15.57484,,EU,SE,SE-Z,,no,,,,,,,
+2644,SE-0085,closed,Bråvalla Air Base,58.610901,16.1036,,EU,SE,SE-E,,no,,,,,,,ESCK
+2657,SE-0086,closed,Barkarby Airport,59.414474,17.882137,,EU,SE,SE-AB,,no,,,,,,https://en.wikipedia.org/wiki/Barkarby_Airport,ESKB
+2662,SE-0087,closed,Emmaboda Airfield,56.610802,15.6048,,EU,SE,SE-H,Emmaboda,no,,,,,,,ESMA
+2677,SE-0088,small_airport,Hudiksvall Airport,61.768087,17.080715,93,EU,SE,SE-X,Hudiksvall,no,ESNH,HUV,ESNH,,,https://en.wikipedia.org/wiki/Hudiksvall_Airport,
+2688,SE-0089,closed,Sättna Airport,62.4814,17.002899,,EU,SE,SE-Y,,no,,,,,,,ESNT
+29312,SE-0090,closed,Hasslosa Air Base,58.409698486328,13.26309967041,,EU,SE,SE-Q,Hasslosa,no,,,,,,,"ESFH, ESFH"
+29313,SE-0091,closed,Knislinge Air Base,56.1871986389,14.136300087,,EU,SE,SE-M,Knislinge,no,,,,,,,"ESFI, ESFI"
+29314,SE-0092,closed,Sjöbo Air Base,55.648998260498,13.626099586487,,EU,SE,SE-M,Sjöbo,no,,,,,,,"ESFJ, ESFJ"
+29315,SE-0093,closed,Moholm Air Base,58.5975,14.1109,,EU,SE,SE-Q,Moholm,no,,,,,,http://sv.wikipedia.org/Moholm-Bällefors_flygbas,"ESFM, ESFM"
+29316,SE-0094,closed,Kosta Air Base,56.844501,15.4528,,EU,SE,SE-G,,no,,,,,,,ESFQ
+29318,SE-0095,closed,Urasa Air Base,56.6814002991,14.9467000961,,EU,SE,SE-G,Växjö,no,,,,,,http://sv.wikipedia.org/wiki/Ur%C3%A5sa_flygbas,"ESFU, ESFU"
+29319,SE-0096,closed,Byholma Air Base,56.7834014893,13.6014003754,,EU,SE,SE-G,Byholma,no,,,,,,http://sv.wikipedia.org/wiki/Byholma_flygbas,"ESFY, ESFY"
+29341,SE-0097,closed,Björkvik Air Base,58.790798,16.571199,,EU,SE,SE-D,Björkvik,no,,,,,,,ESKX
+29349,SE-0098,closed,Trelleborg Airfield,55.383301,13.031,,EU,SE,SE-M,Trelleborg,no,,,,,,,"Maglarp Airport, ESMR"
+29351,SE-0099,closed,Tingsryd Airport,56.5331,14.9641,,EU,SE,SE-G,Tingsryd,no,,,,,,,ESMW
+29356,SE-0100,closed,Färila Air Base,61.897999,15.7053,676,EU,SE,SE-X,Färila,no,,,,,,https://sv.wikipedia.org/wiki/F%C3%A4rila_flygbas,"ESNF, Föne"
+29357,SE-0101,closed,Kubbe Air Base,63.632499694824,17.936000823975,,EU,SE,SE-Y,Kubbe,no,,,,,,,"ESNI, ESNI"
+29360,SE-0102,closed,Boden Army Air Base,65.810302734375,21.691299438477,,EU,SE,SE-BD,Boden,no,,,,,,,"ESPG, ESPG"
+29361,SE-0103,closed,Hede Air Base,65.838302612305,21.468799591064,,EU,SE,SE-BD,,no,,,,,,,"ESPJ, ESPJ"
+29372,SE-0104,closed,Tomelilla Airfield,55.543301,14.0009,,EU,SE,SE-M,Tomelilla,no,,,,,,,"ESTO, ESTO"
+29373,SE-0105,closed,Åmsele Air Base,64.570602416992,19.314100265503,,EU,SE,SE-AC,Åmsele,no,,,,,,,"ESUA, ESUA"
+29376,SE-0106,closed,Fällfors Air Base,65.107597351074,20.761100769043,,EU,SE,SE-AC,Fällfors,no,,,,,,,"ESUF, ESUF"
+29920,SE-0107,closed,Grönhögen Airport,56.275002,16.42,10,EU,SE,SE-H,,no,,,,,,,ESTG
+29938,SE-0108,closed,Hässleholm Vankivar Airport,56.184700012207,13.75030040741,180,EU,SE,SE-M,Hässleholm,no,,,,,,,"ESMD, ESMD"
+30015,SE-0109,closed,Karlstad South Airport,59.3591995239,13.4660997391,148,EU,SE,SE-S,Karlstad,no,,,,,,,"ESSQ, ESSQ"
+30091,SE-0110,closed,Lund Airfield,55.684399,13.2108,79,EU,SE,SE-M,Lund,no,,,,,http://www.lundsflygklubb.se/,,"Hasslanda Airfield, ESMN"
+30439,SE-0111,closed,Stockholm Tullinge Airport,59.179401397705,17.907800674438,180,EU,SE,SE-AB,Stockholm,no,,,,,,,"ESCN, ESCN"
+31020,SE-0112,closed,Nyge Airport,58.7456016541,17.0489006042,7,EU,SE,SE-D,Nyköping,no,,,,,,,"ESCY, ESCY"
+595592,SE-0113,heliport,Kallax Flyg Heliport,68.34579,18.83074,1332,EU,SE,SE-BD,Abisko,no,,,,,,,
+596437,SE-0114,small_airport,Esgrene Field,58.132092,11.775177,20,EU,SE,SE-Q,"Svanesund, Ourst",no,,,,,http://orustfly.com/,,Burås/Grenegård
+597819,SE-0115,closed,Göteborg Torslanda,57.70761,11.77764,,EU,SE,SE-Q,,no,,,,,,https://en.wikipedia.org/wiki/Torslanda_Airport,"ESGB, GOT"
+599651,SE-0116,heliport,Gotska Sandön Heliport,58.391302,19.191707,,EU,SE,SE-I,Gotska Sandön,no,,,,,,,
+608242,SE-0117,small_airport,Fridhem Farm Airstrip,55.42708,13.0087,,EU,SE,SE-M,,no,,,,,,,
+608336,SE-0118,heliport,Fjällflygarna AB,66.274352,16.68746,,EU,SE,SE-BD,Adolfström,no,,,,,https://fjallflygarna.se,,
+610308,SE-0119,small_airport,Finnberga Gård Private Airstrip,59.64915,18.17146,,EU,SE,SE-AB,,no,,,,,,,
+610546,SE-0120,medium_airport,Gävle–Sandviken Airport,60.594444,16.951111,,EU,SE,SE-U-A,Sandviken,no,,GVX,,GVX,,https://en.wikipedia.org/wiki/G%C3%A4vle%E2%80%93Sandviken_Airport,
+611072,SE-0121,closed,Malmö Bulltofta Airport,55.602824,13.063227,,EU,SE,SE-M,Malmö,no,,,,,,https://en.wikipedia.org/wiki/Malm%C3%B6_Bulltofta_Airport,"ESMM, MMA"
+613776,SE-0122,small_airport,Skellefteå Droneport,64.7276,20.95314,,EU,SE,SE-AC,,no,,,,,,,
