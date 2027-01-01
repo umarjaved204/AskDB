@@ -1,2 +1,4 @@
 # Run inside a Linux container, so keep Linux line endings.
 db/init/* text eol=lf
+# The fingerprint of the import check depends on the exact bytes.
+eval/imported/*.csv -text

@@ -161,7 +161,14 @@ def _load(conn: psycopg.Connection, table: Table) -> None:
     conn.execute(sql.SQL("ANALYZE {}").format(name))
 
 
-def _replace(tables: list[Table], links: list[Link]) -> Import | None:
+def _check_owner(conn: psycopg.Connection, marker: str) -> None:
+    """Refuse when the stored import has an id without this marker."""
+    [comment] = conn.execute("SELECT obj_description(to_regnamespace(%s), 'pg_namespace')", [SCHEMA]).fetchone()
+    if comment and comment.startswith("{") and not json.loads(comment)["id"].startswith(marker):
+        raise ImportFailed("Another import is stored, so nothing was changed.")
+
+
+def _replace(tables: list[Table], links: list[Link], marker: str) -> Import | None:
     """Swap everything that is stored for these tables, in one transaction: any error leaves the old import."""
     if not is_set_up():
         raise ImportFailed("CSV import is not set up. The README explains how.")
@@ -172,12 +179,13 @@ def _replace(tables: list[Table], links: list[Link]) -> Import | None:
             # The swap waits for questions that are still reading the old tables, but not forever.
             conn.execute(sql.SQL("SET LOCAL lock_timeout = {}").format(IMPORT_LOCK_TIMEOUT_SECONDS * 1000))
             conn.execute("SELECT pg_advisory_xact_lock(1)")  # one import at a time, also from two tabs
+            _check_owner(conn, marker)
             conn.execute(sql.SQL("CREATE SCHEMA {}").format(new))
             conn.execute(sql.SQL("SET LOCAL search_path TO {}").format(new))
             for table in tables:
                 _load(conn, table)
             if tables:
-                made = Import(uuid4().hex, _add_links(conn, tables, links))
+                made = Import(f"{marker}{uuid4().hex}", _add_links(conn, tables, links))
                 conn.execute(sql.SQL("COMMENT ON SCHEMA {} IS {}").format(new, json.dumps(made._asdict())))
             conn.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(schema))
             conn.execute(sql.SQL("ALTER SCHEMA {} RENAME TO {}").format(new, schema))
@@ -189,13 +197,14 @@ def _replace(tables: list[Table], links: list[Link]) -> Import | None:
     return made
 
 
-def store(tables: list[Table], links: list[Link]) -> Import:
-    """Store all tables, or none. The links are between columns of these tables."""
+def store(tables: list[Table], links: list[Link], marker: str = "") -> Import:
+    """Store all tables, or none. The links are between columns of these tables. With a marker, the id starts with it,
+    and only an import with the same marker is replaced."""
     if not tables:
         raise ImportFailed("Please choose at least one file.")
-    return _replace(tables, links)
+    return _replace(tables, links, marker)
 
 
-def delete() -> None:
-    """Remove every imported table."""
-    _replace([], [])
+def delete(marker: str = "") -> None:
+    """Remove every imported table. With a marker, only when the id of the import starts with it."""
+    _replace([], [], marker)

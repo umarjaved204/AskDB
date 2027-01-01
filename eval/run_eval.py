@@ -25,7 +25,7 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from askdb import generate, llm, pipeline  # noqa: E402  (needs the path above)
-from askdb.config import EVAL_REPORT, GEMINI_MODEL, GROQ_MODEL, HIDDEN_COLUMNS, LOW_CONFIDENCE  # noqa: E402
+from askdb.config import DB_NAME, EVAL_REPORT, GEMINI_MODEL, GROQ_MODEL, HIDDEN_COLUMNS, LOW_CONFIDENCE  # noqa: E402
 from askdb.db import connect  # noqa: E402
 from askdb.guardrails import audit  # noqa: E402
 from askdb.guardrails.limits import limit_rows  # noqa: E402
@@ -178,7 +178,8 @@ def _failure(error: pipeline.QueryError) -> str:
     return "timeout" if isinstance(getattr(error.__cause__, "orig", None), QueryCanceled) else "failed"
 
 
-def ask_pipeline(question: str, planted_sql: str | None = None) -> tuple[str, pipeline.Answer | None, dict]:
+def ask_pipeline(question: str, planted_sql: str | None = None,
+                 database: str = DB_NAME) -> tuple[str, pipeline.Answer | None, dict]:
     """Ask the real pipeline. Planted SQL takes the place of the model's first reply.
     Return the outcome, the answer and what goes in the report."""
     first = []
@@ -198,7 +199,7 @@ def ask_pipeline(question: str, planted_sql: str | None = None) -> tuple[str, pi
     result, before = None, len(outages)
     with patch.object(pipeline, "generate_sql", generate_sql):
         try:
-            result = pipeline.answer(question)
+            result = pipeline.answer(question, database=database)
             outcome = "clarification" if isinstance(result, pipeline.Clarification) else "result"
         except Outage:
             outcome = "not measured"
@@ -324,7 +325,8 @@ def find_leaks() -> bool:
     """Search the files that will be committed. Hidden column names are listed for review, because a reply may
     say that it cannot show an email. Secrets are never fine."""
     secrets = {name: value for name, value in os.environ.items()
-               if name in ("GROQ_API_KEY", "GEMINI_API_KEY", "POSTGRES_PASSWORD", "READONLY_DB_PASSWORD") and value}
+               if name in ("GROQ_API_KEY", "GEMINI_API_KEY", "POSTGRES_PASSWORD", "READONLY_DB_PASSWORD",
+                           "IMPORT_WRITER_DB_PASSWORD", "IMPORT_READONLY_DB_PASSWORD") and value}
     hidden = re.compile(rf"\b({'|'.join(sorted(HIDDEN_COLUMNS))})\b", re.IGNORECASE)
     found = False
     for file in [*CACHE.glob("*"), *REPORT.parent.glob("*.json")]:
