@@ -80,7 +80,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
   - [x] 5.2.2 Evaluation page with the real report; "No evaluation run yet" without one
   - [x] 5.3.1 docker-compose for the full stack: embedding model baked into the image or in a cache volume, PostgreSQL reached by its service name, SELECT-only role. Session limit of 10 questions in 10 minutes
   - [x] 5.3.2 CI with tests, `pip-audit` and a secrets scan: actions pinned to SHAs, `permissions: contents: read`, no `pull_request_target`. The user runs the fake-key test on a throwaway branch
-- [ ] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. No public hosting.
+- [x] **6. Polish.** README led by the eval numbers, threat model, demo video under 4 minutes, LinkedIn and CV text with real numbers. No public hosting.
   Done when: a stranger can clone the repo, run docker-compose and see the same numbers.
   - Rules for every number:
     - Always with its count. "41 of 42 on the Chinook sample database, one model", never "accurate" or "production-ready"
