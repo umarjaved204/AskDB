@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS heliport_count\nFROM airports\nWHERE LOWER(type) = LOWER('heliport')\n  AND LOWER(iso_country) = LOWER('NO');","explanation":"Counts the number of airports whose type is heliport and that are located in Norway.","confidence":0.99,"tables":["airports"],"columns":["airports.type","airports.iso_country"]}

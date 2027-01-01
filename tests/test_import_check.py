@@ -104,6 +104,20 @@ def test_normalise():
         ["2", "2.5", "a", None], ["0", "1.01", "007", None], ["true", "100", None, "x"]]
 
 
+def test_the_saved_report_belongs_to_these_files_and_the_readme_has_its_numbers():
+    report = json.loads(check.REPORT.read_text(encoding="utf-8"))
+    assert report["questions_hash"] == check.hash_questions(CASES)
+    assert report["files_fingerprint"] == check.read_tables()[2]
+    assert [result["question"] for result in report["questions"]] == [case["question"] for case in CASES]
+    readme = (run_eval.ROOT / "README.md").read_text(encoding="utf-8")
+    table = readme.split("## A small check on other data")[1].split("## Repeat")[0]
+    shown = [line.split("|")[2].strip() for line in table.splitlines() if line.startswith("|")][2:]
+    for name, kind, number in zip(report["metrics"], ("rows", "clarification", "unanswerable"), shown, strict=True):
+        right = [result["right"] for result in report["questions"] if result["expects"] == kind]
+        assert report["metrics"][name] == {"count": sum(right), "total": len(right)}
+        assert number == f"{sum(right)} of {len(right)}"
+
+
 def test_no_links_are_found():
     assert imports.suggest_links(check.read_tables()[0]) == []
 

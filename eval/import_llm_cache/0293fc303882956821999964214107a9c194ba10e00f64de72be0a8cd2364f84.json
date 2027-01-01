@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT count(*) FROM runways WHERE LOWER(surface) LIKE '%concrete%'","explanation":"Counts the number of runways with a concrete surface, using LOWER(surface) to ensure case-insensitive matching.","confidence":1.0,"tables":["runways"],"columns":["runways.id"]}

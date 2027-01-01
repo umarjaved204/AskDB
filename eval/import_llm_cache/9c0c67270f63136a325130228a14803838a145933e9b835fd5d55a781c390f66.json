@@ -1,0 +1,1 @@
+{"differences":["Answered orders countries from longest to shortest, while asked does not require ordering","Answered may not specify unit (feet) whereas asked explicitly wants feet","Answered may include countries without runways, while asked wants to leave those out"],"verdict":"partly"}

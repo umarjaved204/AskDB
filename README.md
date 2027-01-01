@@ -35,6 +35,23 @@ How to read this:
 
 These are small test sets on one database. They do not show how AskDB would do on yours.
 
+## A small check on other data
+
+AskDB can also [import your own CSV files](#database-for-the-csv-import). To test that, 15 questions were asked once about five files from OurAirports, cut to the Nordic countries. The questions and expected answers were fixed before the run, and nothing was changed after it. These numbers are separate from the ones above.
+
+| What was measured | Result |
+|---|---|
+| Correct answers (execution match) | 10 of 11 |
+| Ambiguous questions that got a clarification | 2 of 2 |
+| Unanswerable questions declined | 2 of 2 |
+
+- **The wrong answer came without a warning.** "How many runways have a concrete surface, including closed runways?" gave 5 instead of 8. The data says both `Concrete` and `CON`, and the model looked only for the first. The second model did the same, so the two agreed, and the score was 82 of 100.
+- **Models never see the values in imported files**, so they guess codes such as `large_airport`. OurAirports is public, so they may know its codes from training. Private files could do worse.
+- **No links between the files were found**, because AskDB only suggests them for columns that end in `_id`. The models worked out the joins from the names, and the result checks that need links did not run.
+- **The confidence score is not validated on imports.**
+
+The [saved report](eval/reports/import_check.json) has every question with its SQL. The [data note](eval/imported/README.md) names the source and how the files were cut. Unlike the eval above, this check has no replay.
+
 ## Repeat the numbers
 
 You need Docker, but no API keys. Get the code:
@@ -100,7 +117,7 @@ flowchart TD
 - **Second version:** another model answers the same question, and the results are compared
 - **Result checks:** plain code looks for signs of trouble, such as rows counted twice or mostly empty columns
 
-The [threat model](docs/threat-model.md) lists 16 risks, each with its control, its proof and what remains.
+The [threat model](docs/threat-model.md) lists 20 risks, each with its control, its proof and what remains.
 
 | Part | Built with |
 |---|---|
@@ -240,6 +257,7 @@ Every pull request and every push to `main` runs the tests, the eval replay from
 - **The idea and the main parts** come from Project 8 of the BASWE guide: guardrails, back-translation, the confidence score and the evaluation suite. Free services replace the paid ones.
 - **My own work beyond the guide:** the eval replay without API keys, the 20 planted errors with a false alarm rate, the comparison before and after the fix with a cause for each change, the separate check with 10 new questions, and attack cases that each name the guardrail that must stop them.
 - **Sample data:** the [Chinook database](https://github.com/lerocha/chinook-database) 1.4.5 by Luis Rocha, under its [MIT license](db/CHINOOK_LICENSE.md).
+- **Data for the import check:** [OurAirports](https://ourairports.com/data/), by David Megginson and its contributors, released to the public domain.
 
 ## License
 

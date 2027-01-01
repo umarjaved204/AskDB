@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT COUNT(*) AS concrete_runway_count\nFROM runways\nWHERE LOWER(surface) = LOWER('Concrete');","explanation":"Counts all runways whose surface type is concrete, regardless of whether they are closed.","confidence":0.99,"tables":["runways"],"columns":["runways.surface"]}
