@@ -1,0 +1,1 @@
+{"answerable":false,"interpretations":[],"sql":"SELECT NULL;","explanation":"The schema does not contain any column that stores the opening year of an airport, so the question cannot be answered.","confidence":1.0,"tables":[],"columns":[]}

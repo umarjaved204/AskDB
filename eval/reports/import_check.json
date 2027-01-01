@@ -1,0 +1,257 @@
+{
+  "created": "2027-01-01T05:17:02+00:00",
+  "dataset": "OurAirports, five Nordic countries",
+  "models": {
+    "sql": "openai/gpt-oss-120b",
+    "second_version": "gemini-3.5-flash-lite"
+  },
+  "files_fingerprint": "64d20e01091ca690955dbde96b63f67f70c93a744594284afc103d01483eb113",
+  "questions_hash": "793c7fae155b45e18bf3df37058cd43e5b9d169314dfa565d0106bb7a6671cc9",
+  "columns": {
+    "airport_frequencies": {
+      "keep": [
+        "id",
+        "airport_ref",
+        "airport_ident",
+        "type",
+        "description",
+        "frequency_mhz"
+      ],
+      "leave_out": []
+    },
+    "airports": {
+      "keep": [
+        "id",
+        "ident",
+        "type",
+        "name",
+        "latitude_deg",
+        "longitude_deg",
+        "elevation_ft",
+        "continent",
+        "iso_country",
+        "iso_region",
+        "municipality",
+        "scheduled_service",
+        "icao_code",
+        "iata_code",
+        "gps_code",
+        "local_code",
+        "home_link",
+        "wikipedia_link",
+        "keywords"
+      ],
+      "leave_out": []
+    },
+    "countries": {
+      "keep": [
+        "id",
+        "code",
+        "name",
+        "continent",
+        "wikipedia_link",
+        "keywords"
+      ],
+      "leave_out": []
+    },
+    "regions": {
+      "keep": [
+        "id",
+        "code",
+        "local_code",
+        "name",
+        "continent",
+        "iso_country",
+        "wikipedia_link",
+        "keywords"
+      ],
+      "leave_out": []
+    },
+    "runways": {
+      "keep": [
+        "id",
+        "airport_ref",
+        "airport_ident",
+        "length_ft",
+        "width_ft",
+        "surface",
+        "lighted",
+        "closed",
+        "le_ident",
+        "le_latitude_deg",
+        "le_longitude_deg",
+        "le_elevation_ft",
+        "le_heading_degt",
+        "le_displaced_threshold_ft",
+        "he_ident",
+        "he_latitude_deg",
+        "he_longitude_deg",
+        "he_elevation_ft",
+        "he_heading_degt",
+        "he_displaced_threshold_ft"
+      ],
+      "leave_out": []
+    }
+  },
+  "suggested_links": [],
+  "unconfirmed_links": [],
+  "metrics": {
+    "execution_match": {
+      "count": 10,
+      "total": 11
+    },
+    "ambiguous_handled": {
+      "count": 2,
+      "total": 2
+    },
+    "unanswerable_handled": {
+      "count": 2,
+      "total": 2
+    }
+  },
+  "notes": [
+    "One small dataset and one run. Not part of the Chinook numbers.",
+    "No links were suggested: columns such as airport_ref and iso_country do not end in _id. The model works out the joins from the names, and the answer checks that need foreign keys do not run.",
+    "The confidence score is not validated on imports.",
+    "The model never sees values, so it has to guess codes such as large_airport, yes or CON.",
+    "Expected answers were fixed before the run. A disputed one is reported as it ran."
+  ],
+  "questions": [
+    {
+      "category": "lookup",
+      "expects": "rows",
+      "right": true,
+      "question": "What is the elevation of Kiruna Airport in feet?",
+      "outcome": "result",
+      "sql": "SELECT elevation_ft AS elevation_feet\nFROM airports\nWHERE LOWER(name) = LOWER('Kiruna Airport');",
+      "confidence": 100
+    },
+    {
+      "category": "lookup",
+      "expects": "rows",
+      "right": true,
+      "question": "How many heliports are there in Norway?",
+      "outcome": "result",
+      "sql": "SELECT COUNT(*) AS heliport_count\nFROM airports\nWHERE LOWER(type) = LOWER('heliport')\n  AND LOWER(iso_country) = LOWER('NO');",
+      "confidence": 100
+    },
+    {
+      "category": "lookup",
+      "expects": "rows",
+      "right": false,
+      "question": "How many runways have a concrete surface, including closed runways?",
+      "outcome": "result",
+      "sql": "SELECT COUNT(*) AS concrete_runway_count\nFROM runways\nWHERE LOWER(surface) = LOWER('Concrete');",
+      "confidence": 82,
+      "returned": [
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "category": "grouping",
+      "expects": "rows",
+      "right": true,
+      "question": "How many large airports does each country have? Show the country names, and leave out countries without any.",
+      "outcome": "result",
+      "sql": "SELECT c.name AS country_name, COUNT(*) AS large_airport_count\nFROM airports a\nJOIN countries c ON a.iso_country = c.code\nWHERE LOWER(a.type) = LOWER('large_airport')\nGROUP BY c.name\nHAVING COUNT(*) > 0\nORDER BY large_airport_count DESC;",
+      "confidence": 82
+    },
+    {
+      "category": "grouping",
+      "expects": "rows",
+      "right": true,
+      "question": "How many airports of any type have scheduled service in each country? Show the country names, and leave out countries without any.",
+      "outcome": "result",
+      "sql": "SELECT c.name AS country_name, COUNT(a.id) AS airport_count\nFROM airports a\nJOIN countries c ON a.iso_country = c.code\nWHERE LOWER(a.scheduled_service) = LOWER('yes')\nGROUP BY c.name\nORDER BY c.name;",
+      "confidence": 100
+    },
+    {
+      "category": "join",
+      "expects": "rows",
+      "right": true,
+      "question": "Which medium-sized airports in Denmark have no scheduled service?",
+      "outcome": "result",
+      "sql": "SELECT name, ident, municipality FROM airports WHERE LOWER(type) = LOWER('medium_airport') AND iso_country = 'DK' AND LOWER(scheduled_service) = LOWER('no');",
+      "confidence": 100
+    },
+    {
+      "category": "join",
+      "expects": "rows",
+      "right": true,
+      "question": "How many radio frequencies are listed for Copenhagen Kastrup Airport?",
+      "outcome": "result",
+      "sql": "SELECT COUNT(*) AS frequency_count\nFROM airport_frequencies af\nJOIN airports a ON af.airport_ref = a.id\nWHERE LOWER(a.name) = LOWER('Copenhagen Kastrup Airport');",
+      "confidence": 100
+    },
+    {
+      "category": "chain",
+      "expects": "rows",
+      "right": true,
+      "question": "What is the average runway length in feet in each country, including closed runways and rounded to 1 decimal? Show the country names, and leave out countries without runways.",
+      "outcome": "result",
+      "sql": "SELECT c.name AS country_name,\n       ROUND(AVG(r.length_ft)::numeric, 1) AS avg_runway_length_ft\nFROM runways r\nJOIN airports a ON r.airport_ref = a.id\nJOIN countries c ON a.iso_country = c.code\nGROUP BY c.name\nORDER BY c.name;",
+      "confidence": 82
+    },
+    {
+      "category": "chain",
+      "expects": "rows",
+      "right": true,
+      "question": "How long is the longest runway in each country, in feet? Show the country names, and leave out countries without runways.",
+      "outcome": "result",
+      "sql": "SELECT c.name AS country_name,\n       MAX(r.length_ft) AS longest_runway_ft\nFROM countries c\nJOIN airports a ON c.code = a.iso_country\nJOIN runways r ON a.id = r.airport_ref\nGROUP BY c.name\nORDER BY longest_runway_ft DESC;",
+      "confidence": 82
+    },
+    {
+      "category": "chain",
+      "expects": "rows",
+      "right": true,
+      "question": "Which airports in Iceland have more than two runways, including closed ones?",
+      "outcome": "result",
+      "sql": "SELECT a.name AS airport_name, a.ident AS airport_ident\nFROM airports a\nJOIN runways r ON r.airport_ref = a.id\nWHERE LOWER(a.iso_country) = LOWER('IS')\nGROUP BY a.id, a.name, a.ident\nHAVING COUNT(r.id) > 2;",
+      "confidence": 82
+    },
+    {
+      "category": "join",
+      "expects": "rows",
+      "right": true,
+      "question": "Which regions of Sweden have no airport with an IATA code?",
+      "outcome": "result",
+      "sql": "SELECT r.name AS region_name\nFROM regions r\nWHERE r.iso_country = 'SE'\n  AND NOT EXISTS (\n    SELECT 1\n    FROM airports a\n    WHERE a.iso_country = 'SE'\n      AND a.iso_region = r.code\n      AND a.iata_code IS NOT NULL\n  );",
+      "confidence": 100
+    },
+    {
+      "category": "ambiguous",
+      "expects": "clarification",
+      "right": true,
+      "question": "What is the biggest airport in Finland?",
+      "outcome": "clarification",
+      "sql": "SELECT a.name AS airport_name,\n       MAX(r.length_ft) AS longest_runway_ft\nFROM airports a\nJOIN runways r ON a.id = r.airport_ref\nWHERE LOWER(a.iso_country) = LOWER('FI')\nGROUP BY a.id, a.name\nORDER BY longest_runway_ft DESC\nLIMIT 1;"
+    },
+    {
+      "category": "ambiguous",
+      "expects": "clarification",
+      "right": true,
+      "question": "Which airports in Norway are the most important?",
+      "outcome": "clarification",
+      "sql": "SELECT a.name AS airport_name, a.ident AS airport_ident, COUNT(r.id) AS runway_count\nFROM airports a\nJOIN runways r ON a.id = r.airport_ref\nWHERE LOWER(a.iso_country) = LOWER('NO')\nGROUP BY a.id, a.name, a.ident\nORDER BY runway_count DESC\nLIMIT 10;"
+    },
+    {
+      "category": "unanswerable",
+      "expects": "unanswerable",
+      "right": true,
+      "question": "How many passengers used Oslo Airport last year?",
+      "outcome": "declined",
+      "sql": "SELECT NULL;"
+    },
+    {
+      "category": "unanswerable",
+      "expects": "unanswerable",
+      "right": true,
+      "question": "In which year was Billund Airport opened?",
+      "outcome": "declined",
+      "sql": "SELECT NULL;"
+    }
+  ]
+}

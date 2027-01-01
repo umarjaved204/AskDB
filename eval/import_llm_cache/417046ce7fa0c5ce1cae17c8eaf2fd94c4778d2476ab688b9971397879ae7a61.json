@@ -1,0 +1,1 @@
+{"differences":["Asked excludes countries with zero large airports; answered does not specify this filter","Answered requires sorting the results from highest to lowest count, which was not requested in asked"],"verdict":"partly"}

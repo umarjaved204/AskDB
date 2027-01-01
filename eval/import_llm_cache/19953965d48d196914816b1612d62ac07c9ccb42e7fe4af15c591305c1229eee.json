@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT elevation_ft AS elevation_feet\nFROM airports\nWHERE LOWER(name) = LOWER('Kiruna Airport');","explanation":"Selects the elevation in feet for the airport whose name is Kiruna Airport.","confidence":0.99,"tables":["airports"],"columns":["airports.elevation_ft"]}

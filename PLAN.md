@@ -101,7 +101,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - Credit to the BASWE guide, and what is the author's own work beyond it. The Chinook dataset with its license
     - MIT `LICENSE` file. The repo goes public only after this milestone, by the user
   - [x] 6.4 Demo script under 4 minutes, LinkedIn and CV text, with numbers from `report.json` only and the same credits. The user records the video and posts the texts
-- [ ] **7. Import your own data.** Upload CSV files in the app and ask questions about them. Chinook stays the default and the only measured database.
+- [x] **7. Import your own data.** Upload CSV files in the app and ask questions about them. Chinook stays the default and the only measured database.
   Done when: a user can import CSV files, ask about them and delete them, and the Chinook eval replay still matches exactly.
   - Rules:
     - Local use by one person, like the rest of the app. One import at a time: a new one replaces the old one after a confirmation
@@ -138,7 +138,7 @@ Built before this plan and moved to PostgreSQL in 0.2: read-only connection, sch
     - No feedback buttons on imports: the marks are only used for Chinook's examples and eval cases
     - The cached schema of an import belongs to its id, so that a deleted one is never shown
     - CSV export, for Chinook too: text cells and column names that start with `=`, `+`, `-` or `@` are escaped, so that a spreadsheet does not run them. Numbers such as -5 stay numbers. With a test
-  - [ ] 7.6 Small check on one other dataset, with its license named: 15 questions with verified answers, committed before the first run. No tuning after seeing the misses. Reported separately with counts and never added to the Chinook numbers. Threat model and README updated
+  - [x] 7.6 Small check on one other dataset, with its license named: 15 questions with verified answers, committed before the first run. No tuning after seeing the misses. Reported separately with counts and never added to the Chinook numbers. Threat model and README updated
   - Not included: Excel files, `.sql` dumps, connecting to other databases, several imports at once, imports through the API, public hosting
 
 ## Frontend requirements

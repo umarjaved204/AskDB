@@ -1,0 +1,1 @@
+{"answerable":true,"interpretations":[],"sql":"SELECT elevation_ft FROM airports WHERE name ILIKE '%Kiruna Airport%'","explanation":"Finds the elevation in feet for Kiruna Airport by searching the airports table for its name.","confidence":1.0,"tables":["airports"],"columns":["airports.elevation_ft"]}
